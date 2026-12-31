@@ -69,3 +69,4 @@ The full example with the setup is in [the basics](basics.en.md).
 - [EF Core migrations](../../../entity-framework-core/modules/06-migrations/overview.en.md)
 - [Migrations in production](../../../entity-framework-core/modules/18-migrations-in-production/overview.en.md)
 - [Migrations in Rust](../../../rust-databases/modules/04-migrations/overview.en.md)
+- [07 · Migrations (Go databases)](../../../go-databases/modules/07-migrations/overview.en.md)

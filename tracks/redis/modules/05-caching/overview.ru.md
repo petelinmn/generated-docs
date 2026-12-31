@@ -69,3 +69,4 @@ OK
 Кэш в коде на Python и кэш на стороне клиента: [redis-py](../../libraries/redis-py/overview.ru.md).
 - [10 · Redis и кэш (Rust databases)](../../../rust-databases/modules/10-redis-and-caching/overview.ru.md)
 - [09 · Middleware, сигналы, кэш (Django)](../../../django/modules/09-middleware-signals-cache/overview.ru.md)
+- [11 · Redis и кэширование (Go databases)](../../../go-databases/modules/11-redis-and-caching/overview.ru.md)

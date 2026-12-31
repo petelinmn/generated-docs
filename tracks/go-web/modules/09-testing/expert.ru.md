@@ -55,11 +55,11 @@ func BenchmarkList(b *testing.B) {
 ```
 
 ```bash
-go test -bench=. . | grep Benchmark
+go test -bench=. .
 ```
 
 ```text
-BenchmarkList-20    	   29908	     43079 ns/op	    6761 B/op	      12 allocs/op
+BenchmarkList-20    	   67621	     17080 ns/op	    6759 B/op	      12 allocs/op
 ```
 
 `b.Loop()` сам выбирает число повторов и не даёт компилятору выбросить работу. Одно число мало что значит: сравнивают серии `-count=10` старой и новой версии программой `benchstat`, она покажет, больше ли разница, чем шум.

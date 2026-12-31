@@ -94,3 +94,81 @@ A program creating source code before compilation. [More](modules/05-sqlc/basics
 <!-- match: sqlc -->
 
 A generator of typed Go code from SQL queries and a schema. [More](modules/05-sqlc/basics.en.md)
+
+## goose
+
+<!-- match: `goose` -->
+
+A migrator in Go: SQL files in order and a table of completed versions. [More](modules/07-migrations/basics.en.md)
+
+## Schema migration
+
+<!-- match: migration, migrations -->
+
+A file with a schema change that is applied to every database once. [More](modules/07-migrations/basics.en.md)
+
+## Expand and contract
+
+<!-- match: expand, move, contract -->
+
+A way to change a schema without a stop: add the new, move the data, remove the old. [More](modules/07-migrations/advanced.en.md)
+
+## Template database
+
+<!-- match: template database, by a template, `TEMPLATE` -->
+
+A ready PostgreSQL database from which copies for tests are made fast. [More](modules/08-testing/basics.en.md)
+
+## testcontainers
+
+<!-- match: testcontainers -->
+
+A library that starts a needed server in a container right from a test. [More](modules/08-testing/advanced.en.md)
+
+## N+1
+
+<!-- match: =N+1 -->
+
+A query for a list and one more query for every element of it. [More](modules/09-bulk-and-performance/basics.en.md)
+
+## CopyFrom
+
+<!-- match: `CopyFrom`, `COPY` -->
+
+A bulk insert as a stream of rows without parsing separate SQL commands. [More](modules/09-bulk-and-performance/basics.en.md)
+
+## Keyset pagination
+
+<!-- match: keyset pagination, paged by the key -->
+
+The next page is found by the last key and not by skipping rows. [More](modules/09-bulk-and-performance/advanced.en.md)
+
+## Repository
+
+<!-- match: repository, store -->
+
+A package that hides SQL behind methods in the language of the domain. [More](modules/10-design/basics.en.md)
+
+## Transactional outbox
+
+<!-- match: transactional outbox, outbox -->
+
+A message is saved in one transaction with the data and sent by a separate task. [More](modules/10-design/advanced.en.md)
+
+## Cache-aside
+
+<!-- match: cache-aside -->
+
+The program reads the cache, on a miss takes the answer from the database and writes it into the cache itself. [More](modules/11-redis-and-caching/basics.en.md)
+
+## Cache stampede
+
+<!-- match: stampede, cache stampede -->
+
+Many requests recompute one expired key at the same time. [More](modules/11-redis-and-caching/advanced.en.md)
+
+## singleflight
+
+<!-- match: `singleflight` -->
+
+Joins simultaneous equal calls: one works, everybody gets the answer. [More](modules/11-redis-and-caching/advanced.en.md)

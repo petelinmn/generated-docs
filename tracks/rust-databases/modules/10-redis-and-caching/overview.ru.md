@@ -87,3 +87,4 @@ removed 2
 - [Кэширование (Redis)](../../../redis/modules/05-caching/overview.ru.md)
 - [Кэширование (проектирование систем)](../../../system-design/modules/03-caching/overview.ru.md)
 - [Проектирование асинхронных программ](../../../rust-async/modules/12-design-patterns/overview.ru.md)
+- [11 · Redis и кэширование (Go databases)](../../../go-databases/modules/11-redis-and-caching/overview.ru.md)

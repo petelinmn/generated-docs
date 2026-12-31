@@ -100,3 +100,4 @@ Execution Time: 0.095 ms
 - [Oracle: диагностика производительности](../../../oracle/modules/10-performance-diagnostics/overview.ru.md)
 - [09 · Производительность (Rust databases)](../../../rust-databases/modules/09-performance/overview.ru.md)
 - [13 · Производительность и пул (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.ru.md)
+- [09 · Массовые операции и производительность (Go databases)](../../../go-databases/modules/09-bulk-and-performance/overview.ru.md)

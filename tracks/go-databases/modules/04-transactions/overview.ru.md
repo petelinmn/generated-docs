@@ -130,3 +130,5 @@ left: 2 orders: 1
 - [sqlc](../05-sqlc/overview.ru.md)
 - [Транзакции и изоляция](../../../sql/modules/12-transactions-and-isolation/overview.ru.md)
 - [03 · Транзакции (Rust databases)](../../../rust-databases/modules/03-transactions/overview.ru.md)
+- [07 · Миграции (Go databases)](../07-migrations/overview.ru.md)
+- [10 · Слой доступа к данным (Go databases)](../10-design/overview.ru.md)

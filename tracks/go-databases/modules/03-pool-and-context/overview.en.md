@@ -123,3 +123,4 @@ about 3 rounds of 200ms: true
 - [Synchronisation and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [PostgreSQL](../../../postgresql/overview.en.md)
 - [Middleware](../../../go-web/modules/03-middleware/overview.en.md)
+- [11 · Redis and caching (Go databases)](../11-redis-and-caching/overview.en.md)

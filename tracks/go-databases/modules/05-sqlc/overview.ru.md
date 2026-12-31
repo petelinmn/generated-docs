@@ -97,3 +97,4 @@ func (q *Queries) TakeStock(ctx context.Context, arg TakeStockParams) (int64, er
 - [Генерация кода в Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.ru.md)
 - [02 · Проверка запросов при компиляции (Rust databases)](../../../rust-databases/modules/02-checked-queries/overview.ru.md)
 - [05 · Diesel (Rust databases)](../../../rust-databases/modules/05-diesel/overview.ru.md)
+- [07 · Миграции (Go databases)](../07-migrations/overview.ru.md)

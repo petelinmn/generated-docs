@@ -115,3 +115,4 @@ $ go run .
 - [Databases in Python](../../../python/modules/20-databases/overview.en.md)
 - [Data access patterns](../../../software-design/modules/09-data-access-patterns/overview.en.md)
 - [01 · database/sql (Go databases)](../../../go-databases/modules/01-database-sql/overview.en.md)
+- [10 · The data access layer (Go databases)](../../../go-databases/modules/10-design/overview.en.md)

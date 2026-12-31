@@ -55,11 +55,11 @@ func BenchmarkList(b *testing.B) {
 ```
 
 ```bash
-go test -bench=. . | grep Benchmark
+go test -bench=. .
 ```
 
 ```text
-BenchmarkList-20    	   29908	     43079 ns/op	    6761 B/op	      12 allocs/op
+BenchmarkList-20    	   67621	     17080 ns/op	    6759 B/op	      12 allocs/op
 ```
 
 `b.Loop()` chooses the number of repeats itself and does not let the compiler throw the work away. One number means little: series of `-count=10` of the old and the new version are compared with the program `benchstat`, it shows whether the difference is larger than the noise.

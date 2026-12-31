@@ -69,3 +69,4 @@ OK
 Caching in Python code and client-side caching: [redis-py](../../libraries/redis-py/overview.en.md).
 - [10 · Redis and caching (Rust databases)](../../../rust-databases/modules/10-redis-and-caching/overview.en.md)
 - [09 · Middleware, signals, cache (Django)](../../../django/modules/09-middleware-signals-cache/overview.en.md)
+- [11 · Redis and caching (Go databases)](../../../go-databases/modules/11-redis-and-caching/overview.en.md)

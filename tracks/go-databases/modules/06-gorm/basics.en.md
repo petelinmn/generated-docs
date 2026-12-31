@@ -217,7 +217,7 @@ GORM returns `ErrMissingWhereClause`: deleting a whole table without a condition
 - A missing record is an error only for `First`, `Take`, `Last`.
 - It pays to look at the SQL.
 
-**Next:** the schema changes along with the code, and `AutoMigrate` is not enough for that: [module 07 in the roadmap](../../overview.en.md).
+**Next:** the schema changes along with the code, and `AutoMigrate` is not enough for that: [module 07](../07-migrations/overview.en.md).
 
 ## Related materials
 

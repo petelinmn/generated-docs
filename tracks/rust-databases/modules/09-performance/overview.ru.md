@@ -103,3 +103,4 @@ async fn main() -> sqlx::Result<()> {
 - [Индексы PostgreSQL](../../../postgresql/modules/05-indexes/overview.ru.md)
 - [Стратегии загрузки (SQLAlchemy)](../../../sqlalchemy/modules/06-loading-strategies/overview.ru.md)
 - [13 · Производительность и пул (SQLAlchemy)](../../../sqlalchemy/modules/13-performance-and-pooling/overview.ru.md)
+- [09 · Массовые операции и производительность (Go databases)](../../../go-databases/modules/09-bulk-and-performance/overview.ru.md)

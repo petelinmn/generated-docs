@@ -175,8 +175,8 @@ go test -cover -run TestTea .
     --- PASS: TestTea/not_a_number (0.00s)
     --- PASS: TestTea/broken_store (0.00s)
 PASS
-ok  	demo/shop	0.2s
-ok  	demo/shop	0.2s	coverage: 61.9% of statements
+ok  	demo/shop	(cached)
+ok  	demo/shop	(cached)	coverage: 61.9% of statements
 ```
 
 Walkthrough:
@@ -227,7 +227,7 @@ func TestOverTheNetwork(t *testing.T) {
     server_test.go:30: 200 OK {"id":7,"name":"Sencha","price":450}
 --- PASS: TestOverTheNetwork (0.00s)
 PASS
-ok  	demo/shop	0.2s
+ok  	demo/shop	(cached)
 ```
 
 `NewServer` listens on a random port, `t.Cleanup` closes it even when the test fails. `t.Context()` is cancelled at the end of the test. Such a test is needed for a client, cookies, redirects, streams and middleware that changes the connection. The rest is cheaper to check with a recorder.

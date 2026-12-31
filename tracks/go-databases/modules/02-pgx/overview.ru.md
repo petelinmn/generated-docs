@@ -133,3 +133,5 @@ true no rows in result set
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
 - [Обобщения и итераторы](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
 - [01 · sqlx: запросы и пул (Rust databases)](../../../rust-databases/modules/01-sqlx-basics/overview.ru.md)
+- [09 · Массовые операции и производительность (Go databases)](../09-bulk-and-performance/overview.ru.md)
+- [08 · Тестирование (Go databases)](../08-testing/overview.ru.md)

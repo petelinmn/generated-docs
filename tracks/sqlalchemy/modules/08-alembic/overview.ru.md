@@ -69,3 +69,4 @@ alembic downgrade -1                             # go one step back
 - [Миграции EF Core](../../../entity-framework-core/modules/06-migrations/overview.ru.md)
 - [Миграции в рабочей среде](../../../entity-framework-core/modules/18-migrations-in-production/overview.ru.md)
 - [Миграции в Rust](../../../rust-databases/modules/04-migrations/overview.ru.md)
+- [07 · Миграции (Go databases)](../../../go-databases/modules/07-migrations/overview.ru.md)

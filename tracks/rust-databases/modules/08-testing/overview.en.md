@@ -101,3 +101,4 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - [Migrations](../04-migrations/overview.en.md)
 - [Testing (Rust)](../../../rust/modules/07-testing/overview.en.md)
 - [Testing a service](../../../rust-web/modules/09-testing/overview.en.md)
+- [08 · Testing (Go databases)](../../../go-databases/modules/08-testing/overview.en.md)

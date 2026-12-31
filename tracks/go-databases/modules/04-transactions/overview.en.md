@@ -130,3 +130,5 @@ left: 2 orders: 1
 - [sqlc](../05-sqlc/overview.en.md)
 - [Transactions and isolation](../../../sql/modules/12-transactions-and-isolation/overview.en.md)
 - [03 · Transactions (Rust databases)](../../../rust-databases/modules/03-transactions/overview.en.md)
+- [07 · Migrations (Go databases)](../07-migrations/overview.en.md)
+- [10 · The data access layer (Go databases)](../10-design/overview.en.md)

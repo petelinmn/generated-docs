@@ -116,7 +116,7 @@ Each migration runs in a [transaction](../03-transactions/basics.en.md) together
 | as a separate delivery step | rights are split, an error shows before the rollout | one more step |
 | by hand | full control | it gets forgotten, the order is lost |
 
-A small service is fine with the first way. Counterparts: [Alembic](../../../sqlalchemy/modules/08-alembic/overview.en.md) in Python, [goose and golang-migrate](../../../go-databases/overview.en.md) in Go.
+A small service is fine with the first way. Counterparts: [Alembic](../../../sqlalchemy/modules/08-alembic/overview.en.md) in Python, [goose and golang-migrate](../../../go-databases/modules/07-migrations/overview.en.md) in Go.
 
 ## Try it yourself
 

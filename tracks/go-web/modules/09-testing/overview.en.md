@@ -88,9 +88,8 @@ func TestTea(t *testing.T) {
 ```
 
 ```bash
-gofmt -w shop_test.go
-go test -v -run TestTea . | grep -v "=== RUN" | sed 's/([0-9.]*s)/(0.00s)/; s/[0-9.]*s$/0.2s/'
-go test -cover -run TestTea . | sed 's/[0-9.]*s\t/0.2s\t/'
+go test -v -run TestTea .
+go test -cover -run TestTea .
 ```
 
 ```text
@@ -100,8 +99,8 @@ go test -cover -run TestTea . | sed 's/[0-9.]*s\t/0.2s\t/'
     --- PASS: TestTea/not_a_number (0.00s)
     --- PASS: TestTea/broken_store (0.00s)
 PASS
-ok  	demo/shop	0.2s
-ok  	demo/shop	0.2s	coverage: 61.9% of statements
+ok  	demo/shop	(cached)
+ok  	demo/shop	(cached)	coverage: 61.9% of statements
 ```
 
 ## When to use it and when not

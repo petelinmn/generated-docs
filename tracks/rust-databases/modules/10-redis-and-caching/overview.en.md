@@ -87,3 +87,4 @@ removed 2
 - [Caching (Redis)](../../../redis/modules/05-caching/overview.en.md)
 - [Caching (system design)](../../../system-design/modules/03-caching/overview.en.md)
 - [Designing asynchronous programs](../../../rust-async/modules/12-design-patterns/overview.en.md)
+- [11 · Redis and caching (Go databases)](../../../go-databases/modules/11-redis-and-caching/overview.en.md)

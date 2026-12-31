@@ -133,3 +133,5 @@ true no rows in result set
 - [Databases in Go](../../../golang/modules/13-databases/overview.en.md)
 - [Generics and iterators](../../../golang/modules/08-generics-and-iterators/overview.en.md)
 - [01 · sqlx: queries and the pool (Rust databases)](../../../rust-databases/modules/01-sqlx-basics/overview.en.md)
+- [09 · Bulk operations and performance (Go databases)](../09-bulk-and-performance/overview.en.md)
+- [08 · Testing (Go databases)](../08-testing/overview.en.md)

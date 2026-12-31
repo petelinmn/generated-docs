@@ -213,8 +213,8 @@ func TestReport(t *testing.T) {
 
 ```bash
 mkdir -p testdata
-go test . -update | sed 's/[0-9.]*s$/0.2s/'
-go test . | sed 's/[0-9.]*s$/0.2s/'
+go test . -update
+go test .
 cat testdata/report.json
 rm -r testdata
 ```
