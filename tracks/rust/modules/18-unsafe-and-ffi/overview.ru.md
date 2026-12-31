@@ -91,3 +91,4 @@ fn main() {
 - [Span и Memory](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
 - [Рефлексия, unsafe и кодогенерация в Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.ru.md)
 - [Производительность и память в Rust](../19-performance-and-memory/overview.ru.md)
+- [10 · Pin и самоссылки (Rust async)](../../../rust-async/modules/10-pin-and-self-references/overview.ru.md)

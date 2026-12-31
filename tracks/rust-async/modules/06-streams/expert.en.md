@@ -96,7 +96,7 @@ error[E0277]: `{async block@lib.rs:193:9}` cannot be unpinned
              consider using `Box::pin` if you need to access the pinned value outside of the current scope
 ```
 
-The cures are `tokio::pin!(teas)` on the stack or `Box::pin(teas)` on the heap. `collect` and `for_each` take the whole stream, and it need not be pinned for them. Details are in [module 10 in the roadmap](../../overview.en.md).
+The cures are `tokio::pin!(teas)` on the stack or `Box::pin(teas)` on the heap. `collect` and `for_each` take the whole stream, and it need not be pinned for them. Details are in [module 10](../10-pin-and-self-references/overview.en.md).
 
 ## Adapter reference
 

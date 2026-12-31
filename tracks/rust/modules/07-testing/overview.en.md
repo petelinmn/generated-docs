@@ -94,3 +94,4 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - [Testing in Go](../../../golang/modules/07-testing/overview.en.md)
 - [Unit testing in .NET](../../../csharp/modules/16-testing-unit/overview.en.md)
 - [Designing for testability](../../../software-design/modules/14-designing-for-testability/overview.en.md)
+- [09 · Testing asynchronous code (Rust async)](../../../rust-async/modules/09-testing-async/overview.en.md)

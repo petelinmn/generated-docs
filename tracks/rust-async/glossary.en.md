@@ -124,3 +124,99 @@ An asynchronous iterator: a sequence of values each of which has to be waited fo
 <!-- match: `buffer_unordered`, `buffered` -->
 
 Stream adapters that run at most a given number of futures at once. [More](modules/06-streams/advanced.en.md)
+
+## async-trait
+
+<!-- match: `async-trait`, `async_trait` -->
+
+A crate that packs a method's future into a `Box` and makes an asynchronous trait usable with `dyn`. [More](modules/08-async-traits-and-closures/basics.en.md)
+
+## AsyncFn
+
+<!-- match: `AsyncFn`, `AsyncFnMut`, `AsyncFnOnce` -->
+
+Bounds for asynchronous closures whose future may borrow what was captured. [More](modules/08-async-traits-and-closures/advanced.en.md)
+
+## Paused time
+
+<!-- match: paused time, paused clock, `start_paused` -->
+
+A Tokio clock mode for tests: time jumps to the nearest timer when all tasks wait. [More](modules/09-testing-async/basics.en.md)
+
+## loom
+
+<!-- match: `loom` -->
+
+A crate that goes through thread interleavings to find races. [More](modules/09-testing-async/expert.en.md)
+
+## Framing
+
+<!-- match: framing -->
+
+A way to pick separate messages out of a byte stream: a separator, a length, a fixed size. [More](modules/07-networking-and-io/basics.en.md)
+
+## Reactor
+
+<!-- match: reactor -->
+
+The part of a runtime that learns from the system which sockets are ready and wakes tasks. [More](modules/07-networking-and-io/expert.en.md)
+
+## Framed
+
+<!-- match: `Framed`, `FramedRead` -->
+
+A tokio-util wrapper that turns a byte stream into a stream of messages. [More](modules/07-networking-and-io/advanced.en.md)
+
+## Pin
+
+<!-- match: `Pin`, `Pin<Box>`, `pin!` -->
+
+A wrapper over a pointer: promises that the value behind it will not move. [More](modules/10-pin-and-self-references/basics.en.md)
+
+## Unpin
+
+<!-- match: `Unpin` -->
+
+A marker of types that a move does not harm even when pinned. [More](modules/10-pin-and-self-references/basics.en.md)
+
+## Projection
+
+<!-- match: projection, projections -->
+
+Going from a pinned struct to a reference to its field. [More](modules/10-pin-and-self-references/advanced.en.md)
+
+## Span
+
+<!-- match: span, spans -->
+
+A stretch of work with a name and fields to which log records are tied. [More](modules/11-diagnostics/basics.en.md)
+
+## Cooperative budget
+
+<!-- match: cooperative budget, poll budget -->
+
+The number of Tokio operations after which a task must yield the thread. [More](modules/11-diagnostics/expert.en.md)
+
+## tokio-console
+
+<!-- match: `tokio-console`, tokio-console -->
+
+A program showing live Tokio tasks and their poll times. [More](modules/11-diagnostics/advanced.en.md)
+
+## Actor handle
+
+<!-- match: actor handle, handle -->
+
+A cheap-to-copy object with methods hiding a channel to a task. [More](modules/12-design-patterns/basics.en.md)
+
+## Supervisor
+
+<!-- match: supervisor -->
+
+A task that watches another and restarts it after a failure. [More](modules/12-design-patterns/advanced.en.md)
+
+## Structured concurrency
+
+<!-- match: structured concurrency -->
+
+The rule that a child task does not outlive its creator. [More](modules/12-design-patterns/expert.en.md)

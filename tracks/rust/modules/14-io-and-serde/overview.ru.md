@@ -102,3 +102,4 @@ User { id: 1, name: "Ann", email: None }
 - [Файлы в Python](../../../python/modules/11-files-and-io/overview.ru.md)
 - [Веб-сервисы на Rust](../15-web-services/overview.ru.md)
 - [02 · Извлекатели и ответы (Rust web)](../../../rust-web/modules/02-extractors-and-responses/overview.ru.md)
+- [07 · Сеть и ввод-вывод (Rust async)](../../../rust-async/modules/07-networking-and-io/overview.ru.md)

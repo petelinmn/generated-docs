@@ -106,3 +106,4 @@ circle of area 3.1
 - [Rust closures and iterators](../10-closures-and-iterators/overview.en.md)
 - [Rust advanced type system](../16-advanced-types/overview.en.md)
 - [Rust macros](../17-macros/overview.en.md)
+- [08 · Async in traits and closures (Rust async)](../../../rust-async/modules/08-async-traits-and-closures/overview.en.md)

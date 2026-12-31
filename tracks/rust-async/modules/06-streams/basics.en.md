@@ -213,7 +213,7 @@ No: a stream is lazy, just like a future.
 - The consumer sets the pace.
 - `stream!` and `ReceiverStream` create a stream without a manual implementation.
 
-**Next:** where bytes come from: sockets and reading in parts: [module 07 in the roadmap](../../overview.en.md).
+**Next:** where bytes come from: sockets and reading in parts: [module 07](../07-networking-and-io/overview.en.md).
 
 ## Related materials
 

@@ -148,7 +148,7 @@ async fn main() {
 tea after 2 ticks, under 200 ms: true
 ```
 
-`tokio::pin!` закрепляет значение на месте. Зачем это нужно, объясняет [модуль 10 в дорожной карте](../../overview.ru.md).
+`tokio::pin!` закрепляет значение на месте. Зачем это нужно, объясняет [модуль 10](../10-pin-and-self-references/overview.ru.md).
 
 ## Порядок опроса
 

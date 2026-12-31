@@ -106,3 +106,4 @@ circle of area 3.1
 - [Замыкания и итераторы в Rust](../10-closures-and-iterators/overview.ru.md)
 - [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)
 - [Макросы в Rust](../17-macros/overview.ru.md)
+- [08 · Async в трейтах и замыканиях (Rust async)](../../../rust-async/modules/08-async-traits-and-closures/overview.ru.md)

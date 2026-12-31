@@ -96,7 +96,7 @@ error[E0277]: `{async block@lib.rs:193:9}` cannot be unpinned
              consider using `Box::pin` if you need to access the pinned value outside of the current scope
 ```
 
-Лекарства: `tokio::pin!(teas)` на стеке или `Box::pin(teas)` в куче. `collect` и `for_each` забирают поток целиком, и закреплять его для них не нужно. Подробности — в [модуле 10 в дорожной карте](../../overview.ru.md).
+Лекарства: `tokio::pin!(teas)` на стеке или `Box::pin(teas)` в куче. `collect` и `for_each` забирают поток целиком, и закреплять его для них не нужно. Подробности — в [модуле 10](../10-pin-and-self-references/overview.ru.md).
 
 ## Справочник адаптеров
 

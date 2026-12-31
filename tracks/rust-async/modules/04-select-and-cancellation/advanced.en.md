@@ -148,7 +148,7 @@ async fn main() {
 tea after 2 ticks, under 200 ms: true
 ```
 
-`tokio::pin!` pins the value in place. Why this is needed is explained in [module 10 in the roadmap](../../overview.en.md).
+`tokio::pin!` pins the value in place. Why this is needed is explained in [module 10](../10-pin-and-self-references/overview.en.md).
 
 ## The polling order
 

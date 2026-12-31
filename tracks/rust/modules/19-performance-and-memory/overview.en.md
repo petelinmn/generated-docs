@@ -118,3 +118,4 @@ collect a range: 1
 - [C# performance](../../../csharp/modules/19-performance/overview.en.md)
 - [Go performance and profiling](../../../golang/modules/17-performance-and-profiling/overview.en.md)
 - [Python performance](../../../python/modules/18-performance/overview.en.md)
+- [11 · Diagnostics and performance (Rust async)](../../../rust-async/modules/11-diagnostics/overview.en.md)

@@ -86,7 +86,7 @@ Walkthrough:
 
 - After calling `brew`, `brewing sencha` is not printed: the body has not started.
 - It ran inside `poll`. There is nothing to wait for, so the answer is `Ready` at once.
-- `pin!` fixes the future in place: `poll` requires `Pin<&mut Self>`. Why is in [module 10 in the roadmap](../../overview.en.md).
+- `pin!` fixes the future in place: `poll` requires `Pin<&mut Self>`. Why is in [module 10](../10-pin-and-self-references/overview.en.md).
 - `Waker::noop()` is a waker that does nothing.
 
 The difference from C# and JavaScript: there, calling an asynchronous function starts the work immediately.
