@@ -130,6 +130,10 @@ foreach ($f in $files) {
             if ($tag.Value -eq '</details') { $openDetails-- } else { $openDetails++ }
             if ($openDetails -lt 0) { $strayClose = $true; $openDetails = 0 }
         }
+        # Vue evaluates `{{ … }}` outside code; it is also what an unfilled template placeholder looks like.
+        if (($text -replace '<code v-pre>.*?</code>', '').Contains('{{')) {
+            $problems.Add("$rel : '{{' outside code: $line")
+        }
         if ($line -match '^#{1,6}\s' -and $text -match '(?<!\\)<[A-Za-z/!]') {
             $problems.Add("$rel : tag outside backticks in heading: $line")
         }
