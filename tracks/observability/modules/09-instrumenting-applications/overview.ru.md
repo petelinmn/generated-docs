@@ -107,3 +107,4 @@ span checkout status=Ok tags=order.items=3
 - [ASP.NET Core](../../../aspnet-core/overview.ru.md)
 - [Python](../../../python/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [11 · Наблюдаемость (Rust web)](../../../rust-web/modules/11-observability/overview.ru.md)

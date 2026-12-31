@@ -57,3 +57,4 @@ app.MapOpenApi(); // /openapi/v1.json
 - Prerequisites: [04 · Minimal APIs](../04-minimal-apis/overview.en.md)
 - Contract-based clients: [Refit](../../../csharp/libraries/refit/overview.en.md)
 - Next step: [12 · Caching](../12-caching/overview.en.md)
+- [07 · OpenAPI (Rust web)](../../../rust-web/modules/07-openapi/overview.en.md)

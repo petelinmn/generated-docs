@@ -106,3 +106,117 @@ A signed record about a user with a limited lifetime, checked without a database
 <!-- match: CORS, `CorsLayer` -->
 
 Rules by which a browser lets a page read answers from another address. [More](modules/06-authentication/advanced.en.md)
+
+## OpenAPI
+
+<!-- match: OpenAPI -->
+
+A format for a machine-readable description of an HTTP API. [More](modules/07-openapi/basics.en.md)
+
+## operationId
+
+<!-- match: `operationId` -->
+
+A unique name of an operation in an API description; client methods are named after it. [More](modules/07-openapi/basics.en.md)
+
+## utoipa
+
+<!-- match: `utoipa`, utoipa -->
+
+A crate building an OpenAPI description from Rust types and handlers. [More](modules/07-openapi/basics.en.md)
+
+## Idempotency key
+
+<!-- match: idempotency key -->
+
+A random value by which the server recognizes a repeat of the same request. [More](modules/08-http-client/advanced.en.md)
+
+## Circuit breaker
+
+<!-- match: circuit breaker, breaker -->
+
+A wrapper of a call that refuses at once after a series of failures. [More](modules/08-http-client/advanced.en.md)
+
+## Jitter
+
+<!-- match: jitter -->
+
+A random addition to the pause between retries. [More](modules/08-http-client/advanced.en.md)
+
+## oneshot (Tower)
+
+<!-- match: `oneshot` -->
+
+A method that passes one request to a service and awaits the response without a network. [More](modules/09-testing/basics.en.md)
+
+## Integration test
+
+<!-- match: integration test, integration tests -->
+
+A check of several parts together through the public API. [More](modules/09-testing/expert.en.md)
+
+## Readiness
+
+<!-- match: readiness, `/ready` -->
+
+The service's answer to whether requests may be sent to it. [More](modules/10-reliability/basics.en.md)
+
+## Liveness
+
+<!-- match: liveness, `/live` -->
+
+The answer to whether the process has hung; a negative one leads to a restart. [More](modules/10-reliability/basics.en.md)
+
+## Rate limit
+
+<!-- match: rate limit, rate limits -->
+
+A limit on the number of requests of one client per time. [More](modules/10-reliability/advanced.en.md)
+
+## Load shedding
+
+<!-- match: load shedding, `load_shed` -->
+
+An immediate refusal of extra requests instead of a queue. [More](modules/10-reliability/basics.en.md)
+
+## Request identifier
+
+<!-- match: request identifier, request id, `x-request-id` -->
+
+A number linking all log records of one request. [More](modules/11-observability/basics.en.md)
+
+## Trace
+
+<!-- match: trace, traces -->
+
+The tree of spans of one request, including those of different services. [More](modules/11-observability/advanced.en.md)
+
+## traceparent
+
+<!-- match: `traceparent` -->
+
+An HTTP header that passes the numbers of the trace and the parent span. [More](modules/11-observability/advanced.en.md)
+
+## Build profile
+
+<!-- match: build profile, build profiles, `[profile.release]` -->
+
+A set of compiler settings: optimization, debug data, size. [More](modules/12-delivery/basics.en.md)
+
+## p99
+
+<!-- match: p99 -->
+
+The latency that 99% of requests did not exceed. [More](modules/12-delivery/basics.en.md)
+
+## LTO
+
+<!-- match: LTO, `lto` -->
+
+Optimization across crate borders at link time. [More](modules/12-delivery/basics.en.md)
+
+## Coordinated omission
+
+<!-- match: coordinated omission -->
+
+Understating the latency by a generator that waits for a response before a new request. [More](modules/12-delivery/expert.en.md)

@@ -74,3 +74,4 @@ if (!lease.IsAcquired) return (false, default);
 - [Облака: serverless](../../../cloud/modules/08-serverless/overview.ru.md)
 - [Облака: надёжность и восстановление](../../../cloud/modules/13-reliability-and-disaster-recovery/overview.ru.md)
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
+- [10 · Надёжность (Rust web)](../../../rust-web/modules/10-reliability/overview.ru.md)

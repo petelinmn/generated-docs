@@ -58,3 +58,4 @@ builder.Services.AddHttpClient<CatalogClient>(c => c.BaseAddress = new Uri("http
 - Libraries: [Polly](../../../csharp/libraries/polly/overview.en.md), [Refit](../../../csharp/libraries/refit/overview.en.md)
 - Security: [SSRF](../../../application-security/modules/06-ssrf/overview.en.md)
 - Next step: [14 · Background services](../14-background-services/overview.en.md)
+- [08 · HTTP client (Rust web)](../../../rust-web/modules/08-http-client/overview.en.md)

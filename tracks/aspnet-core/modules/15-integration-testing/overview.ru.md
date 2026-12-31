@@ -60,3 +60,4 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
 
 - Пререквизиты: [04 · Minimal API](../04-minimal-apis/overview.ru.md), [интеграционные тесты в C#](../../../csharp/modules/17-testing-integration/overview.ru.md)
 - Следующий шаг: [16 · Kestrel и протоколы](../16-kestrel-and-protocols/overview.ru.md)
+- [09 · Тестирование сервиса (Rust web)](../../../rust-web/modules/09-testing/overview.ru.md)

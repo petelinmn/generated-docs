@@ -57,3 +57,4 @@ app.MapOpenApi(); // /openapi/v1.json
 - Пререквизиты: [04 · Minimal API](../04-minimal-apis/overview.ru.md)
 - Клиенты по контракту: [Refit](../../../csharp/libraries/refit/overview.ru.md)
 - Следующий шаг: [12 · Кэширование](../12-caching/overview.ru.md)
+- [07 · OpenAPI (Rust web)](../../../rust-web/modules/07-openapi/overview.ru.md)

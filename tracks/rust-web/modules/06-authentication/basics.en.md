@@ -250,7 +250,7 @@ The route becomes open. That is why protected routes are handily gathered in a s
 - An extractor makes the check mandatory.
 - "Who" and "is it allowed" are different checks.
 
-**Next:** how to describe the API so that a client knows about sign-in and errors: [module 07 in the roadmap](../../overview.en.md).
+**Next:** how to describe the API so that a client knows about sign-in and errors: [module 07](../07-openapi/overview.en.md).
 
 ## Related materials
 

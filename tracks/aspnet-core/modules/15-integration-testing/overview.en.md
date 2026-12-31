@@ -60,3 +60,4 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
 
 - Prerequisites: [04 · Minimal APIs](../04-minimal-apis/overview.en.md), [integration testing in C#](../../../csharp/modules/17-testing-integration/overview.en.md)
 - Next step: [16 · Kestrel and protocols](../16-kestrel-and-protocols/overview.en.md)
+- [09 · Testing a service (Rust web)](../../../rust-web/modules/09-testing/overview.en.md)
