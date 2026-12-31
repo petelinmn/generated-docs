@@ -82,3 +82,4 @@ True
 - Пререквизиты: [HTTP](../05-http/overview.ru.md), [HTTP/2 и HTTP/3](../07-http2-http3/overview.ru.md), [программирование сокетов](../08-sockets/overview.ru.md)
 - Дальше: [управление перегрузкой](../10-congestion-control/overview.ru.md) и остальные модули [дорожной карты](../../overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) (`asyncio`), [Linux](../../../linux/overview.ru.md)
+- [11 · WebSocket и потоки (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.ru.md)

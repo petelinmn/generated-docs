@@ -82,3 +82,4 @@ Cache-Control: max-age=315360000, public, immutable
 - [Models and migrations](../03-models-and-migrations/overview.en.md)
 - [Multi-stage builds](../../../docker/modules/07-multi-stage-and-buildkit/overview.en.md)
 - [Deployment strategies](../../../cicd/modules/11-deployment-strategies/overview.en.md)
+- [13 · Production (FastAPI)](../../../fastapi/modules/13-production/overview.en.md)

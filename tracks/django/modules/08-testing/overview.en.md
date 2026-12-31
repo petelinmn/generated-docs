@@ -99,3 +99,4 @@ class OrderPageTests(TestCase):
 - [Django REST framework](../07-rest-framework/overview.en.md)
 - [Forms and the admin](../05-forms-and-admin/overview.en.md)
 - [Integration tests in ASP.NET Core](../../../aspnet-core/modules/15-integration-testing/overview.en.md)
+- [09 · Testing (FastAPI)](../../../fastapi/modules/09-testing/overview.en.md)

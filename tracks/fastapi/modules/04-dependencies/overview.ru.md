@@ -124,3 +124,7 @@ python calls.py
 - [Ошибки и middleware](../05-errors-and-middleware/overview.ru.md)
 - [Проектирование ПО](../../../software-design/overview.ru.md)
 - [04 · Состояние и конфигурация (Rust web)](../../../rust-web/modules/04-state-and-configuration/overview.ru.md)
+- [07 · База данных (FastAPI)](../07-database/overview.ru.md)
+- [08 · Аутентификация и авторизация (FastAPI)](../08-security/overview.ru.md)
+- [09 · Тестирование (FastAPI)](../09-testing/overview.ru.md)
+- [10 · Структура приложения (FastAPI)](../10-project-structure/overview.ru.md)

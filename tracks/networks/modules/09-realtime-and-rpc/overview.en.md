@@ -82,3 +82,4 @@ True
 - Prerequisites: [HTTP](../05-http/overview.en.md), [HTTP/2 and HTTP/3](../07-http2-http3/overview.en.md), [socket programming](../08-sockets/overview.en.md)
 - Next: [congestion control](../10-congestion-control/overview.en.md) and the other modules of the [track](../../overview.en.md) roadmap
 - In other tracks: [Python](../../../python/overview.en.md) (`asyncio`), [Linux](../../../linux/overview.en.md)
+- [11 · WebSocket and streams (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.en.md)

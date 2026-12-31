@@ -119,3 +119,4 @@ python calls.py
 - [Models and responses](../03-pydantic-models/overview.en.md)
 - [Middleware in Go](../../../go-web/modules/03-middleware/overview.en.md)
 - [05 · Errors and input validation (Rust web)](../../../rust-web/modules/05-errors-and-validation/overview.en.md)
+- [12 · ASGI and FastAPI internals (FastAPI)](../12-asgi-internals/overview.en.md)

@@ -131,3 +131,5 @@ async def on main thread: True
 - [asyncio in Python](../../../python/modules/14-asyncio/overview.en.md)
 - [async/await in C#](../../../csharp/modules/10-async-await/overview.en.md)
 - [12 · Asynchrony and background tasks (Django)](../../../django/modules/12-async-and-tasks/overview.en.md)
+- [11 · WebSocket and streams (FastAPI)](../11-websockets-and-streaming/overview.en.md)
+- [13 · Production (FastAPI)](../13-production/overview.en.md)

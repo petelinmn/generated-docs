@@ -124,3 +124,7 @@ python calls.py
 - [Errors and middleware](../05-errors-and-middleware/overview.en.md)
 - [Software design](../../../software-design/overview.en.md)
 - [04 · State and configuration (Rust web)](../../../rust-web/modules/04-state-and-configuration/overview.en.md)
+- [07 · The database (FastAPI)](../07-database/overview.en.md)
+- [08 · Authentication and authorization (FastAPI)](../08-security/overview.en.md)
+- [09 · Testing (FastAPI)](../09-testing/overview.en.md)
+- [10 · Application structure (FastAPI)](../10-project-structure/overview.en.md)

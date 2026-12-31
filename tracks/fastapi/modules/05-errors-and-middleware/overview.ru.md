@@ -119,3 +119,4 @@ python calls.py
 - [Модели и ответы](../03-pydantic-models/overview.ru.md)
 - [Middleware в Go](../../../go-web/modules/03-middleware/overview.ru.md)
 - [05 · Ошибки и проверка входа (Rust web)](../../../rust-web/modules/05-errors-and-validation/overview.ru.md)
+- [12 · ASGI и устройство FastAPI (FastAPI)](../12-asgi-internals/overview.ru.md)

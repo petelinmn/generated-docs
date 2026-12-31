@@ -82,3 +82,4 @@ Cache-Control: max-age=315360000, public, immutable
 - [Модели и миграции](../03-models-and-migrations/overview.ru.md)
 - [Многоэтапная сборка](../../../docker/modules/07-multi-stage-and-buildkit/overview.ru.md)
 - [Стратегии развёртывания](../../../cicd/modules/11-deployment-strategies/overview.ru.md)
+- [13 · Эксплуатация (FastAPI)](../../../fastapi/modules/13-production/overview.ru.md)

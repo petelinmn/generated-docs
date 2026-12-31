@@ -71,3 +71,4 @@ def send_receipt(order_id):
 - [Asyncio](../../../python/modules/14-asyncio/overview.ru.md)
 - [Асинхронность в FastAPI](../../../fastapi/modules/06-async-and-concurrency/overview.ru.md)
 - [RabbitMQ](../../../rabbitmq/overview.ru.md)
+- [12 · ASGI и устройство FastAPI (FastAPI)](../../../fastapi/modules/12-asgi-internals/overview.ru.md)

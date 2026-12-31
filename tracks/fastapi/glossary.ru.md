@@ -94,3 +94,123 @@ ASGI-сервер: принимает соединения и вызывает �
 <!-- match: пул потоков, пуле потоков, пула потоков -->
 
 Набор готовых потоков, в которых выполняют блокирующий код. [Подробнее](modules/06-async-and-concurrency/basics.ru.md)
+
+## JWT
+
+<!-- match: =JWT -->
+
+Подписанный токен с данными о пользователе и сроком. Прочесть может любой, изменить незаметно — нет. [Подробнее](modules/08-security/basics.ru.md)
+
+## Хеш пароля
+
+<!-- match: хеш пароля, хеша пароля, хеширование паролей -->
+
+Необратимый медленный отпечаток пароля с солью. [Подробнее](modules/08-security/basics.ru.md)
+
+## Scope токена
+
+<!-- match: scope, scopes -->
+
+Перечень действий, разрешённых токену. [Подробнее](modules/08-security/advanced.ru.md)
+
+## Токен обновления
+
+<!-- match: токен обновления, токена обновления, токены обновления -->
+
+Долгий отзываемый токен, по которому выдают новый короткий токен доступа. [Подробнее](modules/08-security/advanced.ru.md)
+
+## Сессия базы данных
+
+<!-- match: `Session`, `AsyncSession`, `sessionmaker` -->
+
+Рабочая область одного запроса: копит изменения и фиксирует их одной транзакцией. [Подробнее](modules/07-database/basics.ru.md)
+
+## Движок SQLAlchemy
+
+<!-- match: `create_engine`, `create_async_engine` -->
+
+Объект на всё приложение: знает адрес базы и держит пул соединений. [Подробнее](modules/07-database/basics.ru.md)
+
+## Пул соединений
+
+<!-- match: пул соединений, пула соединений, `pool_size` -->
+
+Набор открытых соединений с базой, которые используются повторно. [Подробнее](modules/07-database/expert.ru.md)
+
+## APIRouter
+
+<!-- match: `APIRouter`, `include_router` -->
+
+Группа маршрутов со своим префиксом, тегами и зависимостями, подключаемая к приложению. [Подробнее](modules/10-project-structure/basics.ru.md)
+
+## Lifespan
+
+<!-- match: `lifespan` -->
+
+Функция, открывающая общие ресурсы при запуске приложения и закрывающая при остановке. [Подробнее](modules/10-project-structure/basics.ru.md)
+
+## Настройки приложения
+
+<!-- match: `BaseSettings`, `SecretStr` -->
+
+Класс, читающий переменные окружения и проверяющий их типы при запуске. [Подробнее](modules/10-project-structure/basics.ru.md)
+
+## TestClient
+
+<!-- match: `TestClient` -->
+
+Клиент для тестов: вызывает приложение в памяти, без сервера и сети. [Подробнее](modules/09-testing/basics.ru.md)
+
+## Подмена зависимости
+
+<!-- match: `dependency_overrides` -->
+
+Словарь замен: на время теста вместо настоящей зависимости вызывается другая. [Подробнее](modules/09-testing/basics.ru.md)
+
+## SSE
+
+<!-- match: =SSE, `EventSourceResponse`, `EventSource` -->
+
+Поток событий от сервера к браузеру поверх обычного HTTP с автоматическим переподключением. [Подробнее](modules/11-websockets-and-streaming/basics.ru.md)
+
+## WebSocket
+
+<!-- match: =WebSocket -->
+
+Постоянный двусторонний канал между клиентом и сервером. [Подробнее](modules/11-websockets-and-streaming/basics.ru.md)
+
+## JSON Lines
+
+<!-- match: =JSON Lines -->
+
+Формат потока: один объект JSON на строку. [Подробнее](modules/11-websockets-and-streaming/expert.ru.md)
+
+## Scope ASGI
+
+<!-- match: `scope["type"]`, `receive`, `send` -->
+
+Описание соединения (метод, путь, заголовки) и две функции обмена сообщениями. [Подробнее](modules/12-asgi-internals/basics.ru.md)
+
+## Starlette
+
+<!-- match: =Starlette -->
+
+Лёгкий ASGI-фреймворк, на котором построен FastAPI: маршруты, запросы, ответы, middleware. [Подробнее](modules/12-asgi-internals/basics.ru.md)
+
+## Мягкая остановка
+
+<!-- match: мягкая остановка, мягкой остановки, мягкую остановку -->
+
+Остановка, при которой сервер не берёт новых запросов, но доводит до конца начатые. [Подробнее](modules/13-production/basics.ru.md)
+
+## Готовность
+
+<!-- match: `/health/ready`, ~готовность, ~готовности -->
+
+Проверка «можно ли слать запросы»; при отказе платформа убирает процесс из балансировки. [Подробнее](modules/13-production/basics.ru.md)
+
+## Живость
+
+<!-- match: `/health/live`, ~живость, ~живости -->
+
+Проверка «процесс не завис»; при отказе платформа перезапускает его. [Подробнее](modules/13-production/basics.ru.md)

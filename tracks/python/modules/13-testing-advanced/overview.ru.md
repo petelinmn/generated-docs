@@ -79,3 +79,4 @@ True
 - Раньше: [12 · Тестирование с pytest](../12-testing-pytest/overview.ru.md)
 - Дальше: [14 · Asyncio](../14-asyncio/overview.ru.md)
 - Аналоги: [C#: интеграционное тестирование](../../../csharp/modules/17-testing-integration/overview.ru.md), [JavaScript: тестирование](../../../javascript/modules/15-testing/overview.ru.md)
+- [09 · Тестирование (FastAPI)](../../../fastapi/modules/09-testing/overview.ru.md)

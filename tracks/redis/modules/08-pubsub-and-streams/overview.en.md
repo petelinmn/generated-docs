@@ -75,3 +75,4 @@ OK
 - Prerequisites: [03 · Hashes, lists and sets](../03-hashes-lists-and-sets/overview.en.md) (a queue on lists); [05 · Caching](../05-caching/overview.en.md) (invalidation via Pub/Sub); [06 · Persistence](../06-persistence/overview.en.md) (streams persist, Pub/Sub does not).
 - Next: [09 · Replication and Sentinel](../09-replication-and-sentinel/overview.en.md); [10 · Cluster](../10-cluster/overview.en.md) (sharded Pub/Sub).
 - Elsewhere: [Kafka](../../../kafka/overview.en.md) and [RabbitMQ](../../../rabbitmq/overview.en.md) — full message brokers.
+- [11 · WebSocket and streams (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.en.md)

@@ -75,3 +75,4 @@ OK
 - Пререквизиты: [03 · Хеши, списки и множества](../03-hashes-lists-and-sets/overview.ru.md) (очередь на списках); [05 · Кеширование](../05-caching/overview.ru.md) (инвалидация через Pub/Sub); [06 · Персистентность](../06-persistence/overview.ru.md) (потоки сохраняются, Pub/Sub нет).
 - Дальше: [09 · Репликация и Sentinel](../09-replication-and-sentinel/overview.ru.md); [10 · Cluster](../10-cluster/overview.ru.md) (шардированный Pub/Sub).
 - В других местах: [Kafka](../../../kafka/overview.ru.md) и [RabbitMQ](../../../rabbitmq/overview.ru.md) — полноценные брокеры сообщений.
+- [11 · WebSocket и потоки (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.ru.md)

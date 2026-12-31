@@ -108,3 +108,4 @@ span checkout status=Ok tags=order.items=3
 - [Python](../../../python/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
 - [11 · Наблюдаемость (Rust web)](../../../rust-web/modules/11-observability/overview.ru.md)
+- [13 · Эксплуатация (FastAPI)](../../../fastapi/modules/13-production/overview.ru.md)

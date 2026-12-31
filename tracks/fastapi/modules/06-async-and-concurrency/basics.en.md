@@ -241,7 +241,7 @@ The exception leaves `TaskGroup` as an `ExceptionGroup`, and the `price` task is
 - One blocking call in the loop delays all requests.
 - Independent waits are started together and bounded in time.
 
-**Next:** the main source of waiting is the database. Sessions and transactions in FastAPI are [module 07 in the roadmap](../../overview.en.md).
+**Next:** the main source of waiting is the database. Sessions and transactions in FastAPI are [module 07](../07-database/overview.en.md).
 
 ## Related materials
 
