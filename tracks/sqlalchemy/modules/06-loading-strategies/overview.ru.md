@@ -143,3 +143,4 @@ mixed     queries=2 orders=5 lines=10 last=c5
 - [Связи](../05-relationships/overview.ru.md)
 - [QuerySet и N+1 в Django](../../../django/modules/04-querysets/overview.ru.md)
 - [Загрузка связанных данных в EF Core](../../../entity-framework-core/modules/07-loading-related-data/overview.ru.md)
+- [06 · GORM (Go databases)](../../../go-databases/modules/06-gorm/overview.ru.md)

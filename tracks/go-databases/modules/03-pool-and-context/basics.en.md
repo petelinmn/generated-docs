@@ -215,7 +215,7 @@ The connection does not return to the pool; after `MaxConns` such leaks all quer
 - The context limits both waiting and the query.
 - `Stat` shows whether the pool is enough.
 
-**Next:** several queries that must happen together are combined into a transaction — [module 04 in the roadmap](../../overview.en.md).
+**Next:** several queries that must happen together are combined into a transaction — [module 04](../04-transactions/overview.en.md).
 
 ## Related materials
 

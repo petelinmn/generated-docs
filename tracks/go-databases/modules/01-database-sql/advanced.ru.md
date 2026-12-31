@@ -166,7 +166,7 @@ another one: ERROR: relation "scratch" does not exist (SQLSTATE 42P01)
 
 ## Транзакции
 
-`db.BeginTx` занимает соединение до `Commit` или `Rollback`; все запросы внутри идут через `tx`, а не через `db`. Подробнее — [модуль 04 в дорожной карте](../../overview.ru.md) и [транзакции в SQL](../../../sql/modules/12-transactions-and-isolation/overview.ru.md).
+`db.BeginTx` занимает соединение до `Commit` или `Rollback`; все запросы внутри идут через `tx`, а не через `db`. Подробнее — [модуль 04](../04-transactions/overview.ru.md) и [транзакции в SQL](../../../sql/modules/12-transactions-and-isolation/overview.ru.md).
 
 ## Связанные материалы
 

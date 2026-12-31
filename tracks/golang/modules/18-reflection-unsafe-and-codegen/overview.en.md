@@ -126,3 +126,4 @@ want a pointer to a struct, got main.Config
 - [Reflection and source generators in C#](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)
 - [Rust macros](../../../rust/modules/17-macros/overview.en.md)
 - [Rust unsafe and FFI](../../../rust/modules/18-unsafe-and-ffi/overview.en.md)
+- [05 · sqlc (Go databases)](../../../go-databases/modules/05-sqlc/overview.en.md)

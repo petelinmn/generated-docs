@@ -58,3 +58,39 @@ A set of open connections reused by different requests. [More](modules/03-pool-a
 <!-- match: `pgxpool`, `pgxpool.Pool` -->
 
 The connection pool shipped with pgx. [More](modules/03-pool-and-context/basics.en.md)
+
+## Isolation level
+
+<!-- match: isolation level, isolation levels -->
+
+A rule of what a transaction sees of concurrent transactions' changes. [More](modules/04-transactions/advanced.en.md)
+
+## Lost update
+
+<!-- match: lost update -->
+
+One write overwrites another computed from the same read value. [More](modules/04-transactions/advanced.en.md)
+
+## ORM (Go)
+
+<!-- match: ORM -->
+
+A library that maps tables to language types and builds SQL. [More](modules/06-gorm/basics.en.md)
+
+## Soft delete
+
+<!-- match: soft delete -->
+
+Marking a row deleted instead of removing it. [More](modules/06-gorm/advanced.en.md)
+
+## Code generation
+
+<!-- match: code generation -->
+
+A program creating source code before compilation. [More](modules/05-sqlc/basics.en.md)
+
+## sqlc
+
+<!-- match: sqlc -->
+
+A generator of typed Go code from SQL queries and a schema. [More](modules/05-sqlc/basics.en.md)
