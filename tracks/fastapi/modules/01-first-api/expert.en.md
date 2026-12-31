@@ -44,7 +44,7 @@ The OpenAPI schema is built on first access and cached in `app.openapi_schema`.
 | `deprecated` | mark as obsolete |
 | `operation_id` | operation name in the schema |
 | `include_in_schema` | whether to show it in the schema |
-| `dependencies` | dependencies with no value ([module 04 in the roadmap](../../overview.en.md)) |
+| `dependencies` | dependencies with no value ([module 04](../04-dependencies/overview.en.md)) |
 | `name` | name for `url_path_for` |
 
 ## What is converted to JSON

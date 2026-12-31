@@ -283,7 +283,7 @@ On a panic the `request` line is not written: the panic flies through `logging` 
 - The status is caught by a wrapper.
 - A panic becomes a 500.
 
-**Next:** third-party routers give groups and ready middleware on top of the same model — [module 04 in the roadmap](../../overview.en.md).
+**Next:** third-party routers give groups and ready middleware on top of the same model — [module 04](../04-routers-and-frameworks/overview.en.md).
 
 ## Related materials
 

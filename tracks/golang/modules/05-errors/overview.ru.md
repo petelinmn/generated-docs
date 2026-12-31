@@ -101,3 +101,4 @@ error: port 70000 out of range
 - [Ввод-вывод и кодирование в Go](../11-io-and-encoding/overview.ru.md)
 - [Проектирование и идиомы Go](../19-design-and-idioms/overview.ru.md)
 - [Обработка ошибок в Rust](../../../rust/modules/05-error-handling/overview.ru.md)
+- [05 · Валидация и ошибки (Go web)](../../../go-web/modules/05-validation-and-errors/overview.ru.md)

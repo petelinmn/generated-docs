@@ -64,3 +64,21 @@ Request forgery: another site sends a request on the user's behalf with their co
 <!-- match: CORS -->
 
 Browser rules allowing a page to read responses from another origin. [More](modules/03-middleware/advanced.en.md)
+
+## Router
+
+<!-- match: router, routers -->
+
+A handler that picks another handler by method and path. [More](modules/04-routers-and-frameworks/basics.en.md)
+
+## JWT
+
+<!-- match: JWT, JWTs -->
+
+A signed token with claims about a user in JSON form. [More](modules/06-authentication/basics.en.md)
+
+## bcrypt
+
+<!-- match: bcrypt -->
+
+A deliberately slow salted password hashing function. [More](modules/06-authentication/basics.en.md)

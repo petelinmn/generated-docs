@@ -44,7 +44,7 @@ flowchart TB
 | `deprecated` | пометить устаревшим |
 | `operation_id` | имя операции в схеме |
 | `include_in_schema` | показывать ли в схеме |
-| `dependencies` | зависимости без значения ([модуль 04 в дорожной карте](../../overview.ru.md)) |
+| `dependencies` | зависимости без значения ([модуль 04](../04-dependencies/overview.ru.md)) |
 | `name` | имя для `url_path_for` |
 
 ## Что преобразуется в JSON
