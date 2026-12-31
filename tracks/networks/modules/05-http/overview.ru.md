@@ -71,3 +71,4 @@ hello
 - Архитектурный стиль поверх HTTP: [REST](../../../software-design/modules/15-rest-architecture/overview.ru.md)
 - Безопасность приложений: [Межсайтовые запросы](../../../application-security/modules/04-cross-site-requests/overview.ru.md)
 - Инструмент: [curl](../../../linux/tools/curl/overview.ru.md)
+- Практика для API: [REST API · HTTP для API](../../../rest/modules/01-http-basics/overview.ru.md)

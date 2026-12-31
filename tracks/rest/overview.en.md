@@ -26,6 +26,8 @@ REST is an architectural style for network APIs over HTTP: resources with addres
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is the API of an online shop: products, cart, orders, payment.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md).
+
 ## Environment
 
 | What | Tool |
