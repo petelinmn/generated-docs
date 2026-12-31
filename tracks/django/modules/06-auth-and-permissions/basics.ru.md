@@ -5,7 +5,7 @@ track: django
 kind: module
 doc: basics
 slug: 06-auth-and-permissions
-part: 1
+part: 2
 tags: [django, authentication, authorization, sessions, permissions]
 versions: "Django 6.1; Python 3.12+"
 status: draft
