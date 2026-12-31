@@ -74,3 +74,4 @@ datasources:
 - Track: [Observability](../../overview.en.md)
 - Environment: [Docker](../../../docker/overview.en.md)
 - Next: [05 · Logging](../05-logging/overview.en.md)
+- [09 · Visualization (pandas)](../../../pandas/modules/09-visualization/overview.en.md)

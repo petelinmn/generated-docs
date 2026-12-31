@@ -121,3 +121,4 @@ good rows: 3 total: 1500.0
 - [Выбор и фильтрация](../04-selecting-and-filtering/overview.ru.md)
 - [Группировки](../06-groupby/overview.ru.md)
 - [Инженерия данных](../../../data-engineering/overview.ru.md)
+- [12 · Надёжные конвейеры (pandas)](../12-reliable-pipelines/overview.ru.md)

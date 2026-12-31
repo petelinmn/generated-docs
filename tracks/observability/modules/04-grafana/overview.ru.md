@@ -74,3 +74,4 @@ datasources:
 - Трек: [Observability](../../overview.ru.md)
 - Окружение: [Docker](../../../docker/overview.ru.md)
 - Дальше: [05 · Логи](../05-logging/overview.ru.md)
+- [09 · Визуализация (pandas)](../../../pandas/modules/09-visualization/overview.ru.md)

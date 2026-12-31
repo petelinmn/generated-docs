@@ -110,3 +110,6 @@ Moscow [5, 4, 7]
 - [Data cleaning](../05-cleaning/overview.en.md)
 - [Aggregation in SQL](../../../sql/modules/04-aggregation/overview.en.md)
 - [Window functions](../../../sql/modules/08-window-functions/overview.en.md)
+- [07 · Joins and reshaping (pandas)](../07-joins-and-reshaping/overview.en.md)
+- [08 · Time series (pandas)](../08-time-series/overview.en.md)
+- [09 · Visualization (pandas)](../09-visualization/overview.en.md)

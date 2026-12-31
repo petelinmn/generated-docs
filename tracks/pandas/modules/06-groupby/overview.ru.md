@@ -110,3 +110,6 @@ Moscow [5, 4, 7]
 - [Очистка данных](../05-cleaning/overview.ru.md)
 - [Агрегация в SQL](../../../sql/modules/04-aggregation/overview.ru.md)
 - [Оконные функции](../../../sql/modules/08-window-functions/overview.ru.md)
+- [07 · Соединения и форма таблиц (pandas)](../07-joins-and-reshaping/overview.ru.md)
+- [08 · Временные ряды (pandas)](../08-time-series/overview.ru.md)
+- [09 · Визуализация (pandas)](../09-visualization/overview.ru.md)

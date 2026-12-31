@@ -121,3 +121,4 @@ good rows: 3 total: 1500.0
 - [Selecting and filtering](../04-selecting-and-filtering/overview.en.md)
 - [Grouping](../06-groupby/overview.en.md)
 - [Data engineering](../../../data-engineering/overview.en.md)
+- [12 · Reliable pipelines (pandas)](../12-reliable-pipelines/overview.en.md)

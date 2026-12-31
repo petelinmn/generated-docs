@@ -98,3 +98,4 @@ The truth value of a Series is ambiguous
 - [Series и DataFrame](../02-series-and-dataframe/overview.ru.md)
 - [Очистка данных](../05-cleaning/overview.ru.md)
 - [SELECT в SQL](../../../sql/modules/02-select/overview.ru.md)
+- [11 · Polars (pandas)](../11-polars/overview.ru.md)

@@ -91,3 +91,4 @@ dtype: object
 - [Files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
 - [SQLAlchemy track](../../../sqlalchemy/overview.en.md)
 - [SQL track](../../../sql/overview.en.md)
+- [10 · Performance and memory (pandas)](../10-performance-and-memory/overview.en.md)

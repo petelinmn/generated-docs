@@ -87,3 +87,4 @@ south  book          1    2      12.00
 - Аналоги: [C#: LINQ](../../../csharp/modules/07-linq/overview.ru.md) — запросы к коллекциям в похожем стиле
 - [clickhouse-connect — клиент ClickHouse для Python](../../../clickhouse/libraries/clickhouse-connect/overview.ru.md)
 - [02 · Series и DataFrame (pandas)](../../../pandas/modules/02-series-and-dataframe/overview.ru.md)
+- [09 · Визуализация (pandas)](../../../pandas/modules/09-visualization/overview.ru.md)

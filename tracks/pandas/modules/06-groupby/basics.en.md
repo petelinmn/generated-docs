@@ -182,7 +182,7 @@ Four: all city and month combinations that occur in the data.
 - `pivot_table` lays two keys out as a table.
 - Keys go to the index by default.
 
-**Next:** prices and stock are in different tables and must be joined: [module 07 in the roadmap](../../overview.en.md).
+**Next:** prices and stock are in different tables and must be joined: [module 07](../07-joins-and-reshaping/overview.en.md).
 
 ## Related materials
 

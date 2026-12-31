@@ -80,3 +80,4 @@ set lookup faster than list: True
 - Estimating before measuring: [complexity analysis](../../../algorithms/modules/01-complexity-analysis/overview.en.md)
 - hardware counters and measurement method: [Performance measurement and hardware vulnerabilities](../../../computer-architecture/modules/10-performance-and-security/overview.en.md)
 - Theory: [JIT compilation](../../../compilers/modules/10-jit/overview.en.md) — CPython's specializing interpreter and JIT
+- [10 · Performance and memory (pandas)](../../../pandas/modules/10-performance-and-memory/overview.en.md)

@@ -56,3 +56,4 @@ SELECT id FROM orders GROUP BY id HAVING count(*) > 1;
 - Дальше: [11 · Управление данными и стоимость](../11-governance-and-cost/overview.ru.md)
 - [Observability](../../../observability/overview.ru.md)
 - [05 · Очистка данных (pandas)](../../../pandas/modules/05-cleaning/overview.ru.md)
+- [12 · Надёжные конвейеры (pandas)](../../../pandas/modules/12-reliable-pipelines/overview.ru.md)

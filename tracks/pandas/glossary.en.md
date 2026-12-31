@@ -94,3 +94,111 @@ A function turning many values of a group into one. [More](modules/06-groupby/ba
 <!-- match: pivot table, pivot tables -->
 
 A grouping by two keys laid out over rows and columns. [More](modules/06-groupby/basics.en.md)
+
+## resample
+
+<!-- match: `resample` -->
+
+Grouping rows by intervals of time: days, weeks, months. [More](modules/08-time-series/basics.en.md)
+
+## Rolling window
+
+<!-- match: moving average, rolling window, `rolling` -->
+
+A calculation over the last several rows or days for every row. [More](modules/08-time-series/basics.en.md)
+
+## NaT
+
+<!-- match: `NaT` -->
+
+A missing value for dates (Not a Time). [More](modules/08-time-series/basics.en.md)
+
+## merge
+
+<!-- match: `merge` -->
+
+A join of two tables by a key, the counterpart of `JOIN` in SQL. [More](modules/07-joins-and-reshaping/basics.en.md)
+
+## Long form
+
+<!-- match: long form, long table, `melt` -->
+
+One row is one observation; convenient for calculations and charts. [More](modules/07-joins-and-reshaping/basics.en.md)
+
+## Wide form
+
+<!-- match: wide form, wide one -->
+
+The values of one feature are spread over columns; convenient for reading. [More](modules/07-joins-and-reshaping/basics.en.md)
+
+## merge_asof
+
+<!-- match: `merge_asof` -->
+
+A join with the nearest record in order, for example with the price on a date. [More](modules/07-joins-and-reshaping/advanced.en.md)
+
+## Figure and Axes
+
+<!-- match: `Figure`, `Axes`, `axes`, `figure` -->
+
+`Figure` is a sheet with a size and a file, `Axes` one drawing with axes on it. [More](modules/09-visualization/basics.en.md)
+
+## Histogram
+
+<!-- match: histogram -->
+
+A chart of a distribution: how many values fell into every interval. [More](modules/09-visualization/advanced.en.md)
+
+## Heat map
+
+<!-- match: heat map -->
+
+A table where a magnitude is shown by the depth of one colour. [More](modules/09-visualization/advanced.en.md)
+
+## Polars
+
+<!-- match: =Polars -->
+
+A table library in Rust: expressions, lazy queries, all cores. [More](modules/11-polars/basics.en.md)
+
+## Lazy query
+
+<!-- match: lazy query, lazy mode, `LazyFrame`, `scan_parquet` -->
+
+A plan of calculations that is optimized and run only on `collect()`. [More](modules/11-polars/basics.en.md)
+
+## Polars expression
+
+<!-- match: `pl.col`, `pl.lit`, `pl.when` -->
+
+A description of a calculation over columns and not a ready result. [More](modules/11-polars/basics.en.md)
+
+## Data schema
+
+<!-- match: `DataFrameSchema`, data schema, `pandera` -->
+
+A description of expectations from a table: columns, types, limits; checked before calculations. [More](modules/12-reliable-pipelines/basics.en.md)
+
+## Pipeline idempotency
+
+<!-- match: idempotency, idempotent -->
+
+A repeated run gives the same state: the result is replaced and not added to. [More](modules/12-reliable-pipelines/advanced.en.md)
+
+## Quarantine
+
+<!-- match: quarantine -->
+
+Bad rows are put aside with the reason, the others are processed further. [More](modules/12-reliable-pipelines/advanced.en.md)
+
+## category (pandas)
+
+<!-- match: `category`, `Categorical` -->
+
+A column type: every value is stored once, and rows contain short numbers. [More](modules/10-performance-and-memory/basics.en.md)
+
+## Reading in chunks
+
+<!-- match: `chunksize`, in portions -->
+
+Processing a file in parts so as not to keep it in memory whole. [More](modules/10-performance-and-memory/advanced.en.md)

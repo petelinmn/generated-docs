@@ -80,3 +80,4 @@ SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c
 - [MSSQL: соединения и подзапросы](../../../mssql/modules/04-joins-and-subqueries/overview.ru.md)
 - Соединения и словари в ClickHouse: [Соединения и словари](../../../clickhouse/modules/07-joins-and-dictionaries/overview.ru.md)
 - [07 · Сложные запросы (SQLAlchemy)](../../../sqlalchemy/modules/07-advanced-queries/overview.ru.md)
+- [07 · Соединения и форма таблиц (pandas)](../../../pandas/modules/07-joins-and-reshaping/overview.ru.md)

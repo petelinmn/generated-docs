@@ -54,3 +54,4 @@ similarity = normalized.T @ normalized
 
 - Before: [05 · Model evaluation](../05-model-evaluation/overview.en.md), [08 · Features and pipelines](../08-feature-engineering-and-pipelines/overview.en.md)
 - Next: [12 · ML in production](../12-ml-in-production/overview.en.md)
+- [08 · Time series (pandas)](../../../pandas/modules/08-time-series/overview.en.md)

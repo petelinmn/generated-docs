@@ -91,3 +91,4 @@ dtype: object
 - [Файлы и ввод-вывод](../../../python/modules/11-files-and-io/overview.ru.md)
 - [Трек SQLAlchemy](../../../sqlalchemy/overview.ru.md)
 - [Трек SQL](../../../sql/overview.ru.md)
+- [10 · Производительность и память (pandas)](../10-performance-and-memory/overview.ru.md)

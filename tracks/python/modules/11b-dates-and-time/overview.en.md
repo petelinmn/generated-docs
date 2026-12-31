@@ -62,3 +62,4 @@ print(created.astimezone(ZoneInfo("Europe/Berlin")))  # 2026-12-29 19:30:00+01:0
 
 - Prerequisites: [02 · Types and data structures](../02-types-and-data-structures/overview.en.md)
 - In other tracks: [C#: date and time](../../../csharp/modules/09a-date-and-time/overview.en.md), [JavaScript: dates](../../../javascript/modules/08-strings-numbers-dates-regex/overview.en.md)
+- [08 · Time series (pandas)](../../../pandas/modules/08-time-series/overview.en.md)

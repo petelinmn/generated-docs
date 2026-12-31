@@ -54,3 +54,4 @@ similarity = normalized.T @ normalized
 
 - Раньше: [05 · Оценка моделей](../05-model-evaluation/overview.ru.md), [08 · Признаки и конвейеры](../08-feature-engineering-and-pipelines/overview.ru.md)
 - Дальше: [12 · ML в эксплуатации](../12-ml-in-production/overview.ru.md)
+- [08 · Временные ряды (pandas)](../../../pandas/modules/08-time-series/overview.ru.md)
