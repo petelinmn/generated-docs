@@ -82,3 +82,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Reference: [10a · .NET async catalog](../10a-async-catalog/overview.en.md) — every tool, timers, `TimeProvider`, internals and cost
 - [06 · Asynchrony (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.en.md)
 - [01 · Futures and the executor (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.en.md)
+- [04 · select! and cancellation (Rust async)](../../../rust-async/modules/04-select-and-cancellation/overview.en.md)

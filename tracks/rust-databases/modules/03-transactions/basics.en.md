@@ -199,7 +199,7 @@ Two: the second order's insert is committed separately, and the rollback does no
 - An error through `?` rolls everything back.
 - It is better to combine the check and the change in one query.
 
-**Next:** how to change the database schema along with the code: [module 04 in the roadmap](../../overview.en.md).
+**Next:** how to change the database schema along with the code: [module 04](../04-migrations/overview.en.md).
 
 ## Related materials
 

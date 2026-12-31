@@ -218,7 +218,7 @@ Both get `true`.
 - Closing a channel is the signal to finish.
 - A state owner removes the need for locks.
 
-**Next:** how to wait on several channels at once and what happens to the ones not chosen: [module 04 in the roadmap](../../overview.en.md).
+**Next:** how to wait on several channels at once and what happens to the ones not chosen: [module 04](../04-select-and-cancellation/overview.en.md).
 
 ## Related materials
 

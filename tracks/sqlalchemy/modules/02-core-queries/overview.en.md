@@ -132,3 +132,4 @@ deleted: 1
 - [01 · Engine and connections](../01-engine-and-connections/overview.en.md)
 - [SQL track](../../../sql/overview.en.md)
 - [pandas](../../../pandas/overview.en.md)
+- [05 · Diesel (Rust databases)](../../../rust-databases/modules/05-diesel/overview.en.md)

@@ -123,3 +123,4 @@ python calls.py
 - [Модели и ответы](../03-pydantic-models/overview.ru.md)
 - [Ошибки и middleware](../05-errors-and-middleware/overview.ru.md)
 - [Проектирование ПО](../../../software-design/overview.ru.md)
+- [04 · Состояние и конфигурация (Rust web)](../../../rust-web/modules/04-state-and-configuration/overview.ru.md)

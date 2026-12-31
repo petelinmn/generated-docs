@@ -172,3 +172,4 @@ after logout: 401
 - [Middleware](../03-middleware/overview.ru.md)
 - [Идентификация и доступ](../../../identity/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
+- [06 · Аутентификация и безопасность (Rust web)](../../../rust-web/modules/06-authentication/overview.ru.md)

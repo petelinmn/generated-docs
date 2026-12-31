@@ -52,3 +52,51 @@ A write that overwrites someone's change, relying on a stale read. [More](module
 <!-- match: savepoint, savepoints -->
 
 A mark inside a transaction to which it can be rolled back. [More](modules/03-transactions/expert.en.md)
+
+## Migration
+
+<!-- match: migration, migrations -->
+
+A numbered change of the database schema, applied once and recorded in a log. [More](modules/04-migrations/basics.en.md)
+
+## Expand and contract
+
+<!-- match: expand — migrate — contract, expand and contract -->
+
+A way to change a schema without downtime: add the new, move the data, drop the old. [More](modules/04-migrations/advanced.en.md)
+
+## Advisory lock
+
+<!-- match: advisory lock, advisory locks -->
+
+A PostgreSQL lock on an arbitrary number whose meaning is set by the application. [More](modules/04-migrations/expert.en.md)
+
+## Diesel
+
+<!-- match: Diesel, `diesel` -->
+
+A query builder and ORM for Rust that checks queries with types at compile time. [More](modules/05-diesel/basics.en.md)
+
+## Query builder
+
+<!-- match: query builder, query builders -->
+
+A library that assembles SQL from method calls. [More](modules/05-diesel/basics.en.md)
+
+## SeaORM
+
+<!-- match: SeaORM -->
+
+An asynchronous ORM for Rust on top of sqlx. [More](modules/06-sea-orm/basics.en.md)
+
+## ActiveModel
+
+<!-- match: `ActiveModel`, `NotSet`, `Unchanged` -->
+
+A set of row changes in SeaORM: each field is set, unchanged or left out. [More](modules/06-sea-orm/basics.en.md)
+
+## ORM
+
+<!-- match: ORM -->
+
+A library that turns table rows into language values and writes the SQL itself. [More](modules/06-sea-orm/basics.en.md)

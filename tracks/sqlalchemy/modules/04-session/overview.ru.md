@@ -133,3 +133,4 @@ closed: detached
 - [Отображение ORM](../03-orm-mapping/overview.ru.md)
 - [Связи](../05-relationships/overview.ru.md)
 - [Отслеживание изменений в EF Core](../../../entity-framework-core/modules/08-change-tracking/overview.ru.md)
+- [06 · SeaORM (Rust databases)](../../../rust-databases/modules/06-sea-orm/overview.ru.md)

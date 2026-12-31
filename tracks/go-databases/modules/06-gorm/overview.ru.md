@@ -123,3 +123,4 @@ deleted: 1 <nil>
 - [Транзакции](../04-transactions/overview.ru.md)
 - [sqlc](../05-sqlc/overview.ru.md)
 - [Стратегии загрузки в SQLAlchemy](../../../sqlalchemy/modules/06-loading-strategies/overview.ru.md)
+- [06 · SeaORM (Rust databases)](../../../rust-databases/modules/06-sea-orm/overview.ru.md)

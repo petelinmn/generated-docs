@@ -183,7 +183,7 @@ Walkthrough:
 - Checked data is put into request **extensions**; the handler gets it with the `Extension` extractor.
 - `route_layer` applied the check only to the `admin` routes. A non-existent path answered 404, not 401.
 
-A token in the code is a simplification for the example. A real check is in [module 06 in the roadmap](../../overview.en.md).
+A token in the code is a simplification for the example. A real check is in [module 06](../06-authentication/overview.en.md).
 
 ## When to use
 
@@ -224,7 +224,7 @@ A token in the code is a simplification for the example. A real check is in [mod
 - A refusal is returning without `next.run`.
 - Data is passed through extensions.
 
-**Next:** how to give handlers a database connection and settings: [module 04 in the roadmap](../../overview.en.md).
+**Next:** how to give handlers a database connection and settings: [module 04](../04-state-and-configuration/overview.en.md).
 
 ## Related materials
 

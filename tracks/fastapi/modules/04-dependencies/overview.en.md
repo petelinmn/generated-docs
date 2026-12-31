@@ -123,3 +123,4 @@ python calls.py
 - [Models and responses](../03-pydantic-models/overview.en.md)
 - [Errors and middleware](../05-errors-and-middleware/overview.en.md)
 - [Software design](../../../software-design/overview.en.md)
+- [04 · State and configuration (Rust web)](../../../rust-web/modules/04-state-and-configuration/overview.en.md)

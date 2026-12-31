@@ -82,3 +82,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
 - [06 · Асинхронность (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.ru.md)
 - [01 · Future и исполнитель (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.ru.md)
+- [04 · select! и отмена (Rust async)](../../../rust-async/modules/04-select-and-cancellation/overview.ru.md)

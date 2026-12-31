@@ -64,3 +64,45 @@ Code around a handler that sees the request and the response. [More](modules/03-
 <!-- match: request extensions, extensions -->
 
 A store of values travelling with a request inside the server. [More](modules/03-middleware/basics.en.md)
+
+## Application state
+
+<!-- match: application state, `State`, `with_state` -->
+
+A value with shared dependencies, a copy of which every axum handler gets. [More](modules/04-state-and-configuration/basics.en.md)
+
+## FromRef
+
+<!-- match: `FromRef` -->
+
+An axum trait: lets a handler extract a part of the state instead of the whole. [More](modules/04-state-and-configuration/advanced.en.md)
+
+## Problem Details
+
+<!-- match: Problem Details, `application/problem+json` -->
+
+A standard JSON format of an error answer, RFC 9457. [More](modules/05-errors-and-validation/expert.en.md)
+
+## Parse, don't validate
+
+<!-- match: parse, don't validate -->
+
+An approach: turn input into a type unable to hold a wrong value. [More](modules/05-errors-and-validation/advanced.en.md)
+
+## Argon2
+
+<!-- match: Argon2, `Argon2` -->
+
+A slow password hash that needs much memory. [More](modules/06-authentication/basics.en.md)
+
+## JWT
+
+<!-- match: JWT -->
+
+A signed record about a user with a limited lifetime, checked without a database. [More](modules/06-authentication/advanced.en.md)
+
+## CORS
+
+<!-- match: CORS, `CorsLayer` -->
+
+Rules by which a browser lets a page read answers from another address. [More](modules/06-authentication/advanced.en.md)

@@ -64,3 +64,45 @@ updated: 2026-12-31
 <!-- match: расширения запроса, расширениях запроса, расширений запроса -->
 
 Хранилище значений, сопровождающих запрос внутри сервера. [Подробнее](modules/03-middleware/basics.ru.md)
+
+## Состояние приложения
+
+<!-- match: состояние приложения, состояния приложения, `State`, `with_state` -->
+
+Значение с общими зависимостями, копию которого получает каждый обработчик axum. [Подробнее](modules/04-state-and-configuration/basics.ru.md)
+
+## FromRef
+
+<!-- match: `FromRef` -->
+
+Трейт axum: позволяет извлечь часть состояния вместо целого. [Подробнее](modules/04-state-and-configuration/advanced.ru.md)
+
+## Problem Details
+
+<!-- match: Problem Details, `application/problem+json` -->
+
+Стандартный формат ответа об ошибке в JSON, RFC 9457. [Подробнее](modules/05-errors-and-validation/expert.ru.md)
+
+## Разбирай, а не проверяй
+
+<!-- match: разбирай, а не проверяй -->
+
+Подход: превращать вход в тип, неспособный хранить неверное значение. [Подробнее](modules/05-errors-and-validation/advanced.ru.md)
+
+## Argon2
+
+<!-- match: Argon2, `Argon2` -->
+
+Медленный хеш для паролей, требующий много памяти. [Подробнее](modules/06-authentication/basics.ru.md)
+
+## JWT
+
+<!-- match: JWT -->
+
+Подписанная запись о пользователе с ограниченным сроком, проверяемая без базы. [Подробнее](modules/06-authentication/advanced.ru.md)
+
+## CORS
+
+<!-- match: CORS, `CorsLayer` -->
+
+Правила, по которым браузер разрешает странице читать ответы другого адреса. [Подробнее](modules/06-authentication/advanced.ru.md)
