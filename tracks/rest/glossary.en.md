@@ -64,3 +64,21 @@ A request with a condition (`If-None-Match`, `If-Match`) performed only when it 
 <!-- match: HATEOAS -->
 
 The client learns the available actions from links in server responses. [More](modules/02-rest-constraints/basics.en.md)
+
+## JSON Merge Patch
+
+<!-- match: Merge Patch, JSON Merge Patch -->
+
+A `PATCH` format in which the sent fields replace the old ones and `null` removes a field. [More](modules/04-methods-and-status-codes/basics.en.md)
+
+## Content negotiation
+
+<!-- match: content negotiation -->
+
+Choosing a representation of a resource by the `Accept-*` headers. [More](modules/05-representations/basics.en.md)
+
+## Problem Details
+
+<!-- match: Problem Details, `application/problem+json` -->
+
+The standard error body format of an HTTP API (RFC 9457). [More](modules/06-errors/basics.en.md)

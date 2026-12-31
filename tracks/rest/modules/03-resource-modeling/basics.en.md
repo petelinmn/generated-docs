@@ -195,7 +195,7 @@ No: the path is case-sensitive.
 - An action with its own data is a subresource.
 - Uniform naming rules matter more than the particular choice.
 
-**Next:** the addresses are there; what remains is to choose the method and code precisely for every operation. That is the topic of the next module of the [roadmap](../../overview.en.md).
+**Next:** the addresses are there; what remains is to choose the method and code precisely for every operation. That is the topic of [04 · Methods and status codes](../04-methods-and-status-codes/basics.en.md).
 
 ## Related materials
 

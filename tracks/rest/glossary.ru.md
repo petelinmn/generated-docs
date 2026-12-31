@@ -64,3 +64,21 @@ updated: 2026-12-31
 <!-- match: HATEOAS -->
 
 Клиент узнаёт доступные действия из ссылок в ответах сервера. [Подробнее](modules/02-rest-constraints/basics.ru.md)
+
+## JSON Merge Patch
+
+<!-- match: Merge Patch, JSON Merge Patch -->
+
+Формат `PATCH`, где присланные поля заменяют прежние, а `null` удаляет поле. [Подробнее](modules/04-methods-and-status-codes/basics.ru.md)
+
+## Согласование содержимого
+
+<!-- match: согласование содержимого, согласования содержимого, согласованием содержимого -->
+
+Выбор представления ресурса по заголовкам `Accept-*`. [Подробнее](modules/05-representations/basics.ru.md)
+
+## Problem Details
+
+<!-- match: Problem Details, `application/problem+json` -->
+
+Стандартный формат тела ошибки HTTP API (RFC 9457). [Подробнее](modules/06-errors/basics.ru.md)
