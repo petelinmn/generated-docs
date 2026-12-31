@@ -99,6 +99,7 @@ updated: 2026-12-29
 - [C# / .NET](../csharp/overview.ru.md) — LLM-приложения на .NET
 - [Claude](../claude/overview.ru.md) — Anthropic-модели, Messages API и Claude Code
 - [MongoDB](../mongodb/overview.ru.md)
+- [AI на .NET](../dotnet-ai/overview.ru.md)
 
 ## Источники
 

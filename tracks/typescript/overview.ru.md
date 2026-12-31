@@ -100,6 +100,7 @@ TypeScript — надмножество [JavaScript](../javascript/overview.ru.m
 - [Python](../python/overview.ru.md) — аннотации типов Python (mypy, pyright) устроены иначе: сравните
 - [C# / .NET](../csharp/overview.ru.md) — номинальная типизация против структурной
 - [React](../react/overview.ru.md) — типы для компонентов, props и хуков
+- [Vue](../vue/overview.ru.md)
 
 ## Источники
 

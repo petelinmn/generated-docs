@@ -82,6 +82,8 @@ Go (golang) — статически типизированный компили
 - [Docker](../docker/overview.ru.md) и [Kubernetes](../kubernetes/overview.ru.md) — оба написаны на Go; контейнеризация Go-сервисов
 - [System Design](../system-design/overview.ru.md) — сервисы, которые на Go часто пишут
 - [PostgreSQL](../postgresql/overview.ru.md) — база данных для сервисов
+- [Go: конкурентность](../go-concurrency/overview.ru.md) — дочерний трек
+- [Go: микросервисы](../go-microservices/overview.ru.md) — дочерний трек
 
 ## Источники
 

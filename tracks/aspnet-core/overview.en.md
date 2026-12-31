@@ -107,6 +107,8 @@ Recipes are shared with the C# track:
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [REST API](../rest/overview.en.md)
+- [AI on .NET](../dotnet-ai/overview.en.md)
 
 ## Sources
 

@@ -134,6 +134,9 @@ C# — статически типизированный объектно-ори
 - [Unity](../unity/overview.ru.md)
 - [WPF](../wpf/overview.ru.md) — настольные приложения Windows
 - [Windows Forms](../winforms/overview.ru.md) — формы и элементы управления, создаваемые из кода и дизайнером
+- [AI на .NET](../dotnet-ai/overview.ru.md)
+- [Roslyn](../roslyn/overview.ru.md)
+- [Внутреннее устройство .NET](../dotnet-internals/overview.ru.md)
 
 ## Источники
 

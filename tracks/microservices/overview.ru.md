@@ -76,6 +76,7 @@ updated: 2026-12-28
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md) — синхронные вызовы между сервисами
 - [Observability](../observability/overview.ru.md), [Identity](../identity/overview.ru.md), [Тестирование](../testing/overview.ru.md)
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
+- [Go: микросервисы](../go-microservices/overview.ru.md)
 
 ## Источники
 

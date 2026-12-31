@@ -76,6 +76,7 @@ The default module detail level is **4** (theory and self-check, no `code/`), se
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md) — synchronous calls between services
 - [Observability](../observability/overview.en.md), [Identity](../identity/overview.en.md), [Testing](../testing/overview.en.md)
 - [Glossary](glossary.en.md) — short explanations of the track's concepts
+- [Go: microservices](../go-microservices/overview.en.md)
 
 ## Sources
 

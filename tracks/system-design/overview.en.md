@@ -104,6 +104,7 @@ The expert files of all 17 modules have been expanded according to the original 
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [REST API](../rest/overview.en.md)
 
 ## Sources
 

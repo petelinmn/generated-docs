@@ -60,6 +60,7 @@ The default detail level of modules is **4** (theory and self-check, no `code/`)
 - [Linux](../linux/overview.en.md) — text-based shells
 - [C# and .NET](../csharp/overview.en.md) — the objects the shell works with
 - [CI/CD](../cicd/overview.en.md) — scripts in pipelines
+- [Rust: command-line tools](../rust-cli/overview.en.md)
 
 ## Sources
 

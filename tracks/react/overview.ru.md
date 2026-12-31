@@ -97,6 +97,7 @@ React — библиотека JavaScript для построения польз
 - [Тестирование](../testing/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
 - [Веб-платформа](../web-platform/overview.ru.md) — HTML, CSS и браузер, поверх которых работает React
+- [Vue](../vue/overview.ru.md)
 
 ## Источники
 

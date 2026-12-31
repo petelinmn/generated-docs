@@ -95,6 +95,7 @@ Claude — семейство языковых моделей Anthropic для �
 - [Python](../python/overview.ru.md) — основной язык SDK-примеров
 - [JavaScript](../javascript/overview.ru.md) — JavaScript SDK-примеры и Node.js-интеграции
 - [TypeScript](../typescript/overview.ru.md) — типобезопасные клиенты и схемы
+- [AI на .NET](../dotnet-ai/overview.ru.md)
 
 ## Источники
 

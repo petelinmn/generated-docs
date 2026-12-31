@@ -118,6 +118,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [NumPy](../numpy/overview.en.md) — child track
 
 ## Sources
 

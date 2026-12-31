@@ -68,6 +68,7 @@ The default level of detail for modules is **4** (theory and self-check, no `cod
 - [Go: databases](../go-databases/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [Go: microservices](../go-microservices/overview.en.md)
 
 ## Sources
 

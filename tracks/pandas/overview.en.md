@@ -69,6 +69,7 @@ The default level of detail for modules is **4** (theory and self-check, no `cod
 - [SQL](../sql/overview.en.md)
 - [Machine learning fundamentals](../machine-learning/overview.en.md)
 - [Data engineering](../data-engineering/overview.en.md)
+- [NumPy](../numpy/overview.en.md)
 
 ## Sources
 

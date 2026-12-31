@@ -70,6 +70,8 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [Testing](../testing/overview.en.md)
 - [Glossary](glossary.en.md) — short explanations of the track terms
 - [Observability](../observability/overview.en.md)
+- [REST API](../rest/overview.en.md)
+- [Go: microservices](../go-microservices/overview.en.md)
 
 ## Sources
 

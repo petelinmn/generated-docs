@@ -65,6 +65,7 @@ updated: 2026-12-30
 - [LLM](../llm/overview.ru.md) — большие языковые модели
 - [Python](../python/overview.ru.md) — язык примеров
 - [Алгоритмы](../algorithms/overview.ru.md) — сложность и структуры данных
+- [NumPy](../numpy/overview.ru.md)
 
 ## Источники
 

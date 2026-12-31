@@ -104,6 +104,7 @@ System design — это умение превратить требования 
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
+- [REST API](../rest/overview.ru.md)
 
 ## Источники
 

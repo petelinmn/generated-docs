@@ -76,6 +76,7 @@ updated: 2026-12-30
 - [React](../react/overview.ru.md), [Angular](../angular/overview.ru.md), [Blazor](../blazor/overview.ru.md) — фреймворки поверх веб-платформы
 - [Сети](../networks/overview.ru.md) — HTTP, TLS, DNS
 - [Безопасность приложений](../application-security/overview.ru.md) — XSS, CSRF и защита от них
+- [Rust и WebAssembly](../rust-wasm/overview.ru.md)
 
 ## Источники
 

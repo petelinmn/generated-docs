@@ -100,6 +100,7 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 - [Python](../python/overview.en.md) — Python type annotations (mypy, pyright) work differently: compare
 - [C# / .NET](../csharp/overview.en.md) — nominal typing versus structural typing
 - [React](../react/overview.en.md) — types for components, props and hooks
+- [Vue](../vue/overview.en.md)
 
 ## Sources
 

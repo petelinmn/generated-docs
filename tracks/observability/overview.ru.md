@@ -70,6 +70,7 @@ Observability (наблюдаемость) — способность понят
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [Внутреннее устройство .NET](../dotnet-internals/overview.ru.md)
 
 ## Источники
 

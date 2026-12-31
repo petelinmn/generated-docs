@@ -70,6 +70,8 @@ gRPC — фреймворк удалённых вызовов (remote procedure 
 - [Тестирование](../testing/overview.ru.md)
 - [Словарь](glossary.ru.md) — краткие объяснения понятий трека
 - [Наблюдаемость](../observability/overview.ru.md)
+- [REST API](../rest/overview.ru.md)
+- [Go: микросервисы](../go-microservices/overview.ru.md)
 
 ## Источники
 

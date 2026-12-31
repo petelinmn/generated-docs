@@ -96,6 +96,21 @@ flowchart LR
 - [x] [Rust: базы данных](tracks/rust-databases/overview.ru.md) — 11 модулей
 - [x] [Операторы Kubernetes на Go](tracks/kubernetes-operators/overview.ru.md) — 12 модулей
 
+Заготовки (2026-12-31): overview с дорожной картой, модулей и словаря нет.
+
+- [ ] [REST API](tracks/rest/overview.ru.md) — 14 модулей
+- [ ] [AI на .NET](tracks/dotnet-ai/overview.ru.md) — 12 модулей
+- [ ] [Roslyn](tracks/roslyn/overview.ru.md) — 12 модулей
+- [ ] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей
+- [ ] [Go: конкурентность](tracks/go-concurrency/overview.ru.md) — 11 модулей
+- [ ] [Go: микросервисы](tracks/go-microservices/overview.ru.md) — 11 модулей
+- [ ] [Rust: консольные утилиты](tracks/rust-cli/overview.ru.md) — 11 модулей
+- [ ] [Rust: системное программирование](tracks/rust-systems/overview.ru.md) — 11 модулей
+- [ ] [Rust и WebAssembly](tracks/rust-wasm/overview.ru.md) — 11 модулей
+- [ ] [Rust: встраиваемые системы](tracks/rust-embedded/overview.ru.md) — 11 модулей
+- [ ] [NumPy](tracks/numpy/overview.ru.md) — 12 модулей
+- [ ] [Vue](tracks/vue/overview.ru.md) — 15 модулей
+
 Доделки в существующих треках:
 
 - [ ] Практикумы: не хватает только RabbitMQ 14-kubernetes (нужен кластер). Cloud — практикумы не нужны

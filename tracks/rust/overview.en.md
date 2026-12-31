@@ -83,6 +83,10 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [C#](../csharp/overview.en.md) and [Python](../python/overview.en.md) — exceptions instead of `Result`, GC instead of ownership
 - [Linux](../linux/overview.en.md) — the processes, threads and memory under Rust's abstractions
 - [System Design](../system-design/overview.en.md) — the services written in Rust
+- [Rust: command-line tools](../rust-cli/overview.en.md)
+- [Rust: systems programming](../rust-systems/overview.en.md)
+- [Rust and WebAssembly](../rust-wasm/overview.en.md)
+- [Rust: embedded systems](../rust-embedded/overview.en.md)
 
 ## Sources
 

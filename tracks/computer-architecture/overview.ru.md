@@ -65,6 +65,8 @@ updated: 2026-12-28
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [Rust: системное программирование](../rust-systems/overview.ru.md)
+- [Rust: встраиваемые системы](../rust-embedded/overview.ru.md)
 
 ## Источники
 

@@ -103,6 +103,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [Infrastructure security: host hardening](../infrastructure-security/modules/02-host-hardening/overview.en.md)
 - [MongoDB](../mongodb/overview.en.md)
 - [Observability](../observability/overview.en.md)
+- [Rust: command-line tools](../rust-cli/overview.en.md)
 
 ## Sources
 

@@ -65,6 +65,7 @@ The default detail level of modules is **4** (theory and self-check, no `code/`)
 - [LLM](../llm/overview.en.md) — large language models
 - [Python](../python/overview.en.md) — the language of the examples
 - [Algorithms](../algorithms/overview.en.md) — complexity and data structures
+- [NumPy](../numpy/overview.en.md)
 
 ## Sources
 

@@ -107,6 +107,8 @@ ASP.NET Core — кроссплатформенный фреймворк .NET д
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
+- [REST API](../rest/overview.ru.md)
+- [AI на .NET](../dotnet-ai/overview.ru.md)
 
 ## Источники
 

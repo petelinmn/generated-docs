@@ -99,6 +99,8 @@ JavaScript — язык с динамической слабой типизац�
 - [C# / .NET](../csharp/overview.ru.md) — `async`/`await` пришёл в JavaScript из C#, сравните реализации
 - [Kubernetes](../kubernetes/overview.ru.md) — деплой Node.js-сервисов
 - [Веб-платформа](../web-platform/overview.ru.md) — язык работает поверх разметки, стилей и API браузера
+- [Rust и WebAssembly](../rust-wasm/overview.ru.md)
+- [Vue](../vue/overview.ru.md)
 
 ## Источники
 

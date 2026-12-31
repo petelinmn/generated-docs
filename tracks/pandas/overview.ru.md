@@ -69,6 +69,7 @@ pandas — библиотека [Python](../python/overview.ru.md) для таб
 - [SQL](../sql/overview.ru.md)
 - [Основы машинного обучения](../machine-learning/overview.ru.md)
 - [Data engineering](../data-engineering/overview.ru.md)
+- [NumPy](../numpy/overview.ru.md)
 
 ## Источники
 

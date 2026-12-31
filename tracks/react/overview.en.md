@@ -97,6 +97,7 @@ Modules are generated at detail level **4** (theory and self-check) by default.
 - [Testing](../testing/overview.en.md)
 - [Unity](../unity/overview.en.md)
 - [Web platform](../web-platform/overview.en.md) — the HTML, CSS and browser that React runs on
+- [Vue](../vue/overview.en.md)
 
 ## Sources
 

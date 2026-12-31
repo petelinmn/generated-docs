@@ -61,6 +61,7 @@ GraphQL — язык запросов к API и способ описать ег
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md) — другой контрактный подход
 - [ASP.NET Core](../aspnet-core/overview.ru.md) — сервер на .NET
 - [JavaScript](../javascript/overview.ru.md) — клиенты и сервер
+- [REST API](../rest/overview.ru.md)
 
 ## Источники
 

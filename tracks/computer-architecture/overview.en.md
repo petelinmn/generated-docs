@@ -65,6 +65,8 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [Rust: systems programming](../rust-systems/overview.en.md)
+- [Rust: embedded systems](../rust-embedded/overview.en.md)
 
 ## Sources
 

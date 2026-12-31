@@ -99,6 +99,8 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 - [C# / .NET](../csharp/overview.en.md) — `async`/`await` came to JavaScript from C#, compare the implementations
 - [Kubernetes](../kubernetes/overview.en.md) — deploying Node.js services
 - [Web platform](../web-platform/overview.en.md) — the language works on top of markup, styles and browser APIs
+- [Rust and WebAssembly](../rust-wasm/overview.en.md)
+- [Vue](../vue/overview.en.md)
 
 ## Sources
 

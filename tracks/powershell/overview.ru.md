@@ -60,6 +60,7 @@ PowerShell — оболочка и язык сценариев, где по ко
 - [Linux](../linux/overview.ru.md) — оболочки на основе текста
 - [C# и .NET](../csharp/overview.ru.md) — объекты, с которыми работает оболочка
 - [CI/CD](../cicd/overview.ru.md) — скрипты в конвейерах
+- [Rust: консольные утилиты](../rust-cli/overview.ru.md)
 
 ## Источники
 

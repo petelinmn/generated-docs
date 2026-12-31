@@ -104,6 +104,7 @@ Apache Kafka — распределённая платформа потоков�
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [MongoDB](../mongodb/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
+- [Go: микросервисы](../go-microservices/overview.ru.md)
 
 ## Источники
 

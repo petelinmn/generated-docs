@@ -104,6 +104,7 @@ Default detail level for modules: **4** (theory and self-check), see [detail lev
 - [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
+- [Go: microservices](../go-microservices/overview.en.md)
 
 ## Sources
 

@@ -95,6 +95,7 @@ Default detail level for modules: **4** (theory and self-check), see [detail lev
 - [Python](../python/overview.en.md) — primary language for SDK examples
 - [JavaScript](../javascript/overview.en.md) — JavaScript SDK examples and Node.js integrations
 - [TypeScript](../typescript/overview.en.md) — type-safe clients and schemas
+- [AI on .NET](../dotnet-ai/overview.en.md)
 
 ## Sources
 

@@ -61,6 +61,7 @@ The default detail level of modules is **4** (theory and self-check, no `code/`)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md) — another contract-based approach
 - [ASP.NET Core](../aspnet-core/overview.en.md) — a server on .NET
 - [JavaScript](../javascript/overview.en.md) — clients and servers
+- [REST API](../rest/overview.en.md)
 
 ## Sources
 

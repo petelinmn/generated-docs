@@ -66,6 +66,9 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [Database internals](../databases-internals/overview.en.md) — pages, WAL, MVCC, replication and sharding from the inside
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [.NET internals](../dotnet-internals/overview.en.md)
+- [Go: concurrency](../go-concurrency/overview.en.md)
+- [Rust: systems programming](../rust-systems/overview.en.md)
 
 ## Sources
 

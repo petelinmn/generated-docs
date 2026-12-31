@@ -66,6 +66,9 @@ updated: 2026-12-28
 - [Устройство баз данных](../databases-internals/overview.ru.md) — страницы, WAL, MVCC, репликация, шардирование изнутри
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [Внутреннее устройство .NET](../dotnet-internals/overview.ru.md)
+- [Go: конкурентность](../go-concurrency/overview.ru.md)
+- [Rust: системное программирование](../rust-systems/overview.ru.md)
 
 ## Источники
 

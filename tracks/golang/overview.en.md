@@ -82,6 +82,8 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [Docker](../docker/overview.en.md) and [Kubernetes](../kubernetes/overview.en.md) — both written in Go; containerizing Go services
 - [System Design](../system-design/overview.en.md) — the services Go is often used to write
 - [PostgreSQL](../postgresql/overview.en.md) — a database for services
+- [Go: concurrency](../go-concurrency/overview.en.md) — child track
+- [Go: microservices](../go-microservices/overview.en.md) — child track
 
 ## Sources
 

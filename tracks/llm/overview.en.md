@@ -99,6 +99,7 @@ Default detail level for modules: **4** (theory and self-check, no code), see [d
 - [C# / .NET](../csharp/overview.en.md) — LLM applications on .NET
 - [Claude](../claude/overview.en.md) — Anthropic models, the Messages API and Claude Code
 - [MongoDB](../mongodb/overview.en.md)
+- [AI on .NET](../dotnet-ai/overview.en.md)
 
 ## Sources
 

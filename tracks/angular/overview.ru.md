@@ -105,6 +105,7 @@ export function html(fixture: ComponentFixture<unknown>): string {
 - [JavaScript](../javascript/overview.ru.md) — то, во что всё компилируется
 - [C#](../csharp/overview.ru.md) — частый бэкенд для Angular-приложений
 - [Blazor](../blazor/overview.ru.md) — компонентный фреймворк для .NET
+- [Vue](../vue/overview.ru.md)
 
 ## Источники
 

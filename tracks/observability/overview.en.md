@@ -70,6 +70,7 @@ Modules are generated at detail level **4** (theory and self-check, no code) by 
 - [MongoDB](../mongodb/overview.en.md)
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [.NET internals](../dotnet-internals/overview.en.md)
 
 ## Sources
 

@@ -68,6 +68,7 @@ HTTP-сервисы на [Go](../golang/overview.ru.md) пишут на стан
 - [Go: базы данных](../go-databases/overview.ru.md)
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
+- [Go: микросервисы](../go-microservices/overview.ru.md)
 
 ## Источники
 

@@ -105,6 +105,7 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 - [JavaScript](../javascript/overview.en.md) — what it all compiles to
 - [C#](../csharp/overview.en.md) — a common back end for Angular applications
 - [Blazor](../blazor/overview.en.md) — a component framework for .NET
+- [Vue](../vue/overview.en.md)
 
 ## Sources
 

@@ -103,6 +103,7 @@ Linux — ядро операционной системы с открытым �
 - [Безопасность инфраструктуры: усиление хоста](../infrastructure-security/modules/02-host-hardening/overview.ru.md)
 - [MongoDB](../mongodb/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
+- [Rust: консольные утилиты](../rust-cli/overview.ru.md)
 
 ## Источники
 

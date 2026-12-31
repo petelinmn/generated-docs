@@ -83,6 +83,10 @@ Rust — статически типизированный компилируе�
 - [C#](../csharp/overview.ru.md) и [Python](../python/overview.ru.md) — исключения вместо `Result`, GC вместо владения
 - [Linux](../linux/overview.ru.md) — процессы, потоки и память под абстракциями Rust
 - [System Design](../system-design/overview.ru.md) — сервисы, которые пишут на Rust
+- [Rust: консольные утилиты](../rust-cli/overview.ru.md)
+- [Rust: системное программирование](../rust-systems/overview.ru.md)
+- [Rust и WebAssembly](../rust-wasm/overview.ru.md)
+- [Rust: встраиваемые системы](../rust-embedded/overview.ru.md)
 
 ## Источники
 

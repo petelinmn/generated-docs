@@ -134,6 +134,9 @@ Default detail level for modules: **6** (all levels), see [detail levels](../../
 - [Unity](../unity/overview.en.md)
 - [WPF](../wpf/overview.en.md) — Windows desktop applications
 - [Windows Forms](../winforms/overview.en.md) — forms and controls built in code and in the designer
+- [AI on .NET](../dotnet-ai/overview.en.md)
+- [Roslyn](../roslyn/overview.en.md)
+- [.NET internals](../dotnet-internals/overview.en.md)
 
 ## Sources
 

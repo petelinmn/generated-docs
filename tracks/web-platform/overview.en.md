@@ -76,6 +76,7 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 - [React](../react/overview.en.md), [Angular](../angular/overview.en.md), [Blazor](../blazor/overview.en.md) — frameworks on top of the web platform
 - [Networks](../networks/overview.en.md) — HTTP, TLS, DNS
 - [Application security](../application-security/overview.en.md) — XSS, CSRF and the defences
+- [Rust and WebAssembly](../rust-wasm/overview.en.md)
 
 ## Sources
 
