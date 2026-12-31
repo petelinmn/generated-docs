@@ -67,3 +67,4 @@ S1> SELECT balance FROM acc WHERE id = 1;     -- still 100
 - [Track glossary](../../glossary.en.md)
 - [Oracle: transactions and undo](../../../oracle/modules/03-transactions-and-undo/overview.en.md)
 - [04 · Transactions (Go databases)](../../../go-databases/modules/04-transactions/overview.en.md)
+- [03 · Transactions (Rust databases)](../../../rust-databases/modules/03-transactions/overview.en.md)

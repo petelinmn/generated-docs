@@ -132,3 +132,4 @@ true no rows in result set
 - [PostgreSQL](../../../postgresql/overview.ru.md)
 - [Базы данных в Go](../../../golang/modules/13-databases/overview.ru.md)
 - [Обобщения и итераторы](../../../golang/modules/08-generics-and-iterators/overview.ru.md)
+- [01 · sqlx: запросы и пул (Rust databases)](../../../rust-databases/modules/01-sqlx-basics/overview.ru.md)

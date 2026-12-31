@@ -78,3 +78,4 @@ async fn main() {
 - [ASP.NET Core Minimal API](../../../csharp/modules/14-aspnet-core-minimal-api/overview.en.md)
 - [Go HTTP services](../../../golang/modules/12-http-services/overview.en.md)
 - [FastAPI](../../../python/modules/19-web-fastapi/overview.en.md)
+- [01 · axum, hyper and Tower (Rust web)](../../../rust-web/modules/01-axum-hyper-tower/overview.en.md)

@@ -81,3 +81,4 @@ Console.WriteLine(string.Join(",", results));   // 10,20
 - Поток интерфейса настольного приложения: [WPF: первое приложение](../../../wpf/modules/01-first-app/overview.ru.md)
 - Справочник: [10a · Справочник асинхронности .NET](../10a-async-catalog/overview.ru.md) — все инструменты, таймеры, `TimeProvider`, устройство и стоимость
 - [06 · Асинхронность (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.ru.md)
+- [01 · Future и исполнитель (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.ru.md)

@@ -129,3 +129,4 @@ left: 2 orders: 1
 - [Pool and context](../03-pool-and-context/overview.en.md)
 - [sqlc](../05-sqlc/overview.en.md)
 - [Transactions and isolation](../../../sql/modules/12-transactions-and-isolation/overview.en.md)
+- [03 · Transactions (Rust databases)](../../../rust-databases/modules/03-transactions/overview.en.md)

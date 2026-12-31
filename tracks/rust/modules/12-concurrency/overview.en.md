@@ -83,3 +83,4 @@ fn main() {
 - [Python concurrency](../../../python/modules/15-concurrency/overview.en.md)
 - [Rust async and Tokio](../13-async-and-tokio/overview.en.md)
 - [Rust unsafe and FFI](../18-unsafe-and-ffi/overview.en.md)
+- [03 · Channels and synchronization (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.en.md)

@@ -85,3 +85,4 @@ fn main() {
 - [Reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)
 - [Python decorators and closures](../../../python/modules/10-decorators-and-closures/overview.en.md)
 - [Go reflection, unsafe and codegen](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.en.md)
+- [02 · Compile-time checked queries (Rust databases)](../../../rust-databases/modules/02-checked-queries/overview.en.md)

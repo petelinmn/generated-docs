@@ -76,6 +76,9 @@ Rust — статически типизированный компилируе�
 
 ## Связанные треки
 
+- [Rust: async и Tokio](../rust-async/overview.ru.md)
+- [Rust: веб-сервисы](../rust-web/overview.ru.md)
+- [Rust: базы данных](../rust-databases/overview.ru.md)
 - [Go](../golang/overview.ru.md) — другой выбор: сборщик мусора и простой язык
 - [C#](../csharp/overview.ru.md) и [Python](../python/overview.ru.md) — исключения вместо `Result`, GC вместо владения
 - [Linux](../linux/overview.ru.md) — процессы, потоки и память под абстракциями Rust

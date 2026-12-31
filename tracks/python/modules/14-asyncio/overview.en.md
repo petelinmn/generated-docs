@@ -93,3 +93,4 @@ elapsed ≈ 0.3s
 The asynchronous Redis client: [redis-py](../../../redis/libraries/redis-py/overview.en.md) (`redis.asyncio`).
 - C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)
 - [06 · Asynchrony (FastAPI)](../../../fastapi/modules/06-async-and-concurrency/overview.en.md)
+- [01 · Futures and the executor (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.en.md)

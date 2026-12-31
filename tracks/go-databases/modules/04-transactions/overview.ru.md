@@ -129,3 +129,4 @@ left: 2 orders: 1
 - [Пул и context](../03-pool-and-context/overview.ru.md)
 - [sqlc](../05-sqlc/overview.ru.md)
 - [Транзакции и изоляция](../../../sql/modules/12-transactions-and-isolation/overview.ru.md)
+- [03 · Транзакции (Rust databases)](../../../rust-databases/modules/03-transactions/overview.ru.md)

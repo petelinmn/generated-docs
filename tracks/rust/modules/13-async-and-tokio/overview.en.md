@@ -112,3 +112,4 @@ together: true
 - [Go synchronization and context](../../../golang/modules/10-synchronization-and-context/overview.en.md)
 - [Rust web services](../15-web-services/overview.en.md)
 - C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)
+- [01 · Futures and the executor (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.en.md)

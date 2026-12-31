@@ -3,7 +3,7 @@ import type { Lang } from './sidebar.mts'
 // Track groups for the navigation menu. Keep in sync with the tables in README.ru.md / README.en.md.
 export const trackGroups: { title: Record<Lang, string>; tracks: string[] }[] = [
   { title: { ru: 'Computer Science', en: 'Computer Science' }, tracks: ['algorithms', 'computer-architecture', 'operating-systems', 'networks', 'theory-of-computation', 'compilers'] },
-  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'aspnet-core', 'entity-framework-core', 'blazor', 'unity', 'wpf', 'winforms', 'web-platform', 'javascript', 'typescript', 'react', 'rxjs', 'angular', 'python', 'django', 'fastapi', 'sqlalchemy', 'pandas', 'golang', 'go-web', 'go-databases', 'kubernetes-operators', 'rust'] },
+  { title: { ru: 'Языки', en: 'Languages' }, tracks: ['csharp', 'aspnet-core', 'entity-framework-core', 'blazor', 'unity', 'wpf', 'winforms', 'web-platform', 'javascript', 'typescript', 'react', 'rxjs', 'angular', 'python', 'django', 'fastapi', 'sqlalchemy', 'pandas', 'golang', 'go-web', 'go-databases', 'kubernetes-operators', 'rust', 'rust-async', 'rust-web', 'rust-databases'] },
   { title: { ru: 'Реляционные базы данных', en: 'Relational databases' }, tracks: ['sql', 'postgresql', 'mssql', 'oracle', 'plsql', 'databases-internals'] },
   { title: { ru: 'NoSQL и аналитика', en: 'NoSQL and analytics' }, tracks: ['mongodb', 'redis', 'opensearch', 'clickhouse', 'data-engineering'] },
   { title: { ru: 'Сообщения и API', en: 'Messaging and APIs' }, tracks: ['kafka', 'rabbitmq', 'grpc-and-protobuf', 'graphql'] },
@@ -21,6 +21,7 @@ export const parentTrack: Record<string, string> = {
   claude: 'llm',
   django: 'python', fastapi: 'python', sqlalchemy: 'python', pandas: 'python',
   'go-web': 'golang', 'go-databases': 'golang', 'kubernetes-operators': 'golang',
+  'rust-async': 'rust', 'rust-web': 'rust', 'rust-databases': 'rust',
 }
 
 // A track missing from the groups still has to be reachable from the menu.

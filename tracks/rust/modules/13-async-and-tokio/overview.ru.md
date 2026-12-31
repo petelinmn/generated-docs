@@ -112,3 +112,4 @@ together: true
 - [Синхронизация и context в Go](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [Веб-сервисы на Rust](../15-web-services/overview.ru.md)
 - Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)
+- [01 · Future и исполнитель (Rust async)](../../../rust-async/modules/01-futures-and-executor/overview.ru.md)

@@ -165,7 +165,7 @@ By default `~/.kube/config` is read. The `KUBECONFIG` environment variable lets 
 
 ```text
 $ kind get kubeconfig --name learn > kc-learn.yaml
-$ KUBECONFIG="kc-learn.yaml;C:\Users\petel\.kube\config" kubectl config get-contexts -o name
+$ KUBECONFIG="kc-learn.yaml;C:\Users\alice\.kube\config" kubectl config get-contexts -o name
 docker-desktop
 kind-learn
 ```

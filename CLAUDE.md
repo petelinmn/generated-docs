@@ -203,6 +203,7 @@ code/
 | django, fastapi, sqlalchemy, pandas | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/`; PostgreSQL — в Docker | pytest (в django — с `pytest-django`) | `uv run pytest` |
 | go-web, go-databases, kubernetes-operators | как golang: модуль `go.mod` в `code/`; уровни 1–4 без `code/`; база — в Docker, кластер — kind | стандартный `testing` (`httptest`, testcontainers-go, envtest) | `go test ./...` |
 | rust | пакет Cargo в `code/`: `examples/exNN_name.rs`, решения в `src/` (библиотека), `tests/*.rs`; уровни 1–4 без `code/` | встроенные `#[test]` | `cargo test` |
+| rust-async, rust-web, rust-databases | как rust: пакет Cargo в `code/`; уровни 1–4 без `code/`; база — PostgreSQL в Docker | встроенные `#[test]` и `#[tokio::test]` | `cargo test` |
 | web-platform | уровни 1–4 без `code/`: примеры в md (HTML, CSS, консольные сниппеты) проверены в Microsoft Edge через `playwright-core`; с уровня 5 — `package.json`, `examples/NN-name/` (`index.html` и файлы страницы), `solutions/`, `tests/*.spec.ts` | Playwright Test | `npx playwright test` |
 | machine-learning | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/` | pytest | `uv run pytest` |
 | data-engineering | как python: `pyproject.toml`, `examples/exNN_name.py`, `solutions/`, `tests/test_*.py`; уровни 1–4 без `code/`; серверы в Docker | pytest; интеграционные тесты помечены `integration` | `uv run pytest` |

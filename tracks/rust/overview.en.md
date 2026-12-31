@@ -76,6 +76,9 @@ Modules are generated at detail level **4** by default (theory and self-check), 
 
 ## Related tracks
 
+- [Rust: async and Tokio](../rust-async/overview.en.md)
+- [Rust: web services](../rust-web/overview.en.md)
+- [Rust: databases](../rust-databases/overview.en.md)
 - [Go](../golang/overview.en.md) — the other choice: a garbage collector and a simple language
 - [C#](../csharp/overview.en.md) and [Python](../python/overview.en.md) — exceptions instead of `Result`, GC instead of ownership
 - [Linux](../linux/overview.en.md) — the processes, threads and memory under Rust's abstractions

@@ -91,6 +91,9 @@ flowchart LR
 - [ ] [pandas и анализ данных](tracks/pandas/overview.ru.md) — 12 модулей
 - [ ] [Go: веб-сервисы](tracks/go-web/overview.ru.md) — 12 модулей
 - [ ] [Go: базы данных](tracks/go-databases/overview.ru.md) — 11 модулей
+- [ ] [Rust: async и Tokio](tracks/rust-async/overview.ru.md) — 12 модулей
+- [ ] [Rust: веб-сервисы](tracks/rust-web/overview.ru.md) — 12 модулей
+- [ ] [Rust: базы данных](tracks/rust-databases/overview.ru.md) — 11 модулей
 - [ ] [Операторы Kubernetes на Go](tracks/kubernetes-operators/overview.ru.md) — 12 модулей
 
 Доделки в существующих треках:

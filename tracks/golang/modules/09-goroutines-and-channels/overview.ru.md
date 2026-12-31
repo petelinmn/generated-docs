@@ -92,3 +92,4 @@ func main() {
 - [Планировщик и модель памяти Go](../16-scheduler-and-memory-model/overview.ru.md)
 - [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)
 - Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)
+- [03 · Каналы и синхронизация (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.ru.md)

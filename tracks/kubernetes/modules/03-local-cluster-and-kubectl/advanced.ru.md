@@ -165,7 +165,7 @@ $ kubectl -n learn-03 delete pod -l app=demo        # удалить всё, ч�
 
 ```text
 $ kind get kubeconfig --name learn > kc-learn.yaml
-$ KUBECONFIG="kc-learn.yaml;C:\Users\petel\.kube\config" kubectl config get-contexts -o name
+$ KUBECONFIG="kc-learn.yaml;C:\Users\alice\.kube\config" kubectl config get-contexts -o name
 docker-desktop
 kind-learn
 ```

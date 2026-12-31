@@ -101,3 +101,4 @@ User { id: 1, name: "Ann", email: None }
 - [Go I/O and encoding](../../../golang/modules/11-io-and-encoding/overview.en.md)
 - [Python files and I/O](../../../python/modules/11-files-and-io/overview.en.md)
 - [Rust web services](../15-web-services/overview.en.md)
+- [02 · Extractors and responses (Rust web)](../../../rust-web/modules/02-extractors-and-responses/overview.en.md)

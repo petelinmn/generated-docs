@@ -97,3 +97,4 @@ func main() {
 - [Синхронизация и context](../../../golang/modules/10-synchronization-and-context/overview.ru.md)
 - [ASP.NET Core](../../../aspnet-core/overview.ru.md)
 - [FastAPI](../../../fastapi/overview.ru.md)
+- [01 · axum, hyper и Tower (Rust web)](../../../rust-web/modules/01-axum-hyper-tower/overview.ru.md)

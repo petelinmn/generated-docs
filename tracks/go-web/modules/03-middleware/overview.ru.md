@@ -104,3 +104,4 @@ handler
 - [Журналирование и конфигурация](../../../golang/modules/14-logging-and-configuration/overview.ru.md)
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [05 · Ошибки и middleware (FastAPI)](../../../fastapi/modules/05-errors-and-middleware/overview.ru.md)
+- [03 · Middleware (Rust web)](../../../rust-web/modules/03-middleware/overview.ru.md)

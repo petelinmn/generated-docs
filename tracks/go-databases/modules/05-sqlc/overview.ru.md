@@ -95,3 +95,4 @@ func (q *Queries) TakeStock(ctx context.Context, arg TakeStockParams) (int64, er
 - [Транзакции](../04-transactions/overview.ru.md)
 - [GORM](../06-gorm/overview.ru.md)
 - [Генерация кода в Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.ru.md)
+- [02 · Проверка запросов при компиляции (Rust databases)](../../../rust-databases/modules/02-checked-queries/overview.ru.md)
