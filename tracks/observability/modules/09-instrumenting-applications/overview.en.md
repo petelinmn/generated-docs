@@ -109,3 +109,4 @@ span checkout status=Ok tags=order.items=3
 - [Track glossary](../../glossary.en.md)
 - [11 · Observability (Rust web)](../../../rust-web/modules/11-observability/overview.en.md)
 - [13 · Production (FastAPI)](../../../fastapi/modules/13-production/overview.en.md)
+- [12 · Observability (Go web)](../../../go-web/modules/12-observability/overview.en.md)

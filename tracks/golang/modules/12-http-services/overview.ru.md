@@ -110,3 +110,4 @@ GET /nothing -> 404 404 page not found
 - [Веб-сервисы на Rust](../../../rust/modules/15-web-services/overview.ru.md)
 - [01 · net/http изнутри (Go web)](../../../go-web/modules/01-net-http/overview.ru.md)
 - [04 · chi, Gin и Echo (Go web)](../../../go-web/modules/04-routers-and-frameworks/overview.ru.md)
+- [09 · Тестирование (Go web)](../../../go-web/modules/09-testing/overview.ru.md)

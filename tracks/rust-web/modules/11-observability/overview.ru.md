@@ -121,3 +121,4 @@ client sees "req-2"
 - [Диагностика и производительность](../../../rust-async/modules/11-diagnostics/overview.ru.md)
 - [Инструментирование приложений](../../../observability/modules/09-instrumenting-applications/overview.ru.md)
 - [OpenTelemetry](../../../observability/modules/08-opentelemetry/overview.ru.md)
+- [12 · Наблюдаемость (Go web)](../../../go-web/modules/12-observability/overview.ru.md)

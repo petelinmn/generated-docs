@@ -83,3 +83,4 @@ True
 - Дальше: [управление перегрузкой](../10-congestion-control/overview.ru.md) и остальные модули [дорожной карты](../../overview.ru.md)
 - В других треках: [Python](../../../python/overview.ru.md) (`asyncio`), [Linux](../../../linux/overview.ru.md)
 - [11 · WebSocket и потоки (FastAPI)](../../../fastapi/modules/11-websockets-and-streaming/overview.ru.md)
+- [10 · WebSocket и потоковые ответы (Go web)](../../../go-web/modules/10-realtime/overview.ru.md)

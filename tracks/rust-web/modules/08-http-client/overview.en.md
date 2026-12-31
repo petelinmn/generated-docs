@@ -122,3 +122,4 @@ status Some(404), timeout false
 - [Timeouts and shutdown](../../../rust-async/modules/05-timeouts-and-shutdown/overview.en.md)
 - [HTTP clients in ASP.NET Core](../../../aspnet-core/modules/13-http-clients/overview.en.md)
 - [Reliability patterns](../../../system-design/modules/09-reliability-patterns/overview.en.md)
+- [08 · HTTP client (Go web)](../../../go-web/modules/08-http-client/overview.en.md)

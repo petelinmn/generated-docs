@@ -104,3 +104,4 @@ async fn main() {
 - [Проектирование асинхронных программ](../../../rust-async/modules/12-design-patterns/overview.ru.md)
 - [Паттерны надёжности](../../../system-design/modules/09-reliability-patterns/overview.ru.md)
 - [Безопасность API](../../../application-security/modules/11-api-security/overview.ru.md)
+- [11 · Надёжность (Go web)](../../../go-web/modules/11-reliability/overview.ru.md)

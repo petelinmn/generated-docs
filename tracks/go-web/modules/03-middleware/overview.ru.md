@@ -105,3 +105,6 @@ handler
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [05 · Ошибки и middleware (FastAPI)](../../../fastapi/modules/05-errors-and-middleware/overview.ru.md)
 - [03 · Middleware (Rust web)](../../../rust-web/modules/03-middleware/overview.ru.md)
+- [08 · HTTP-клиент (Go web)](../08-http-client/overview.ru.md)
+- [10 · WebSocket и потоковые ответы (Go web)](../10-realtime/overview.ru.md)
+- [12 · Наблюдаемость (Go web)](../12-observability/overview.ru.md)

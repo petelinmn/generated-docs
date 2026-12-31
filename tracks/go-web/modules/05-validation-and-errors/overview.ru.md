@@ -140,3 +140,5 @@ level=ERROR msg="request failed" path=/products/13 err="db password=secret rejec
 - [Аутентификация и безопасность](../06-authentication/overview.ru.md)
 - [Ошибки в Go](../../../golang/modules/05-errors/overview.ru.md)
 - [05 · Ошибки и проверка входа (Rust web)](../../../rust-web/modules/05-errors-and-validation/overview.ru.md)
+- [07 · Контракт и OpenAPI (Go web)](../07-openapi/overview.ru.md)
+- [09 · Тестирование (Go web)](../09-testing/overview.ru.md)

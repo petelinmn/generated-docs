@@ -82,3 +82,123 @@ A signed token with claims about a user in JSON form. [More](modules/06-authenti
 <!-- match: bcrypt -->
 
 A deliberately slow salted password hashing function. [More](modules/06-authentication/basics.en.md)
+
+## OpenAPI
+
+<!-- match: =OpenAPI -->
+
+A format for describing an HTTP API: addresses, parameters, bodies, answers. [More](modules/07-openapi/basics.en.md)
+
+## Spec-first
+
+<!-- match: spec-first -->
+
+A contract file is agreed on first, then server and client code is created from it. [More](modules/07-openapi/basics.en.md)
+
+## oapi-codegen
+
+<!-- match: `oapi-codegen` -->
+
+A generator of Go code from an OpenAPI file: types, a server interface, a client. [More](modules/07-openapi/basics.en.md)
+
+## RoundTripper
+
+<!-- match: `RoundTripper`, `RoundTrip` -->
+
+An interface of one request–answer exchange; it is used to add tokens, retries and to fake the network in tests. [More](modules/08-http-client/advanced.en.md)
+
+## Jitter
+
+<!-- match: jitter -->
+
+A random part of the pause before a retry so that clients do not come at once. [More](modules/08-http-client/advanced.en.md)
+
+## SSRF
+
+<!-- match: =SSRF -->
+
+An attack that makes a server call an internal address. [More](modules/08-http-client/expert.en.md)
+
+## httptest
+
+<!-- match: `httptest`, `NewRecorder` -->
+
+A package for checking handlers: an object that records an answer and a server on a random port. [More](modules/09-testing/basics.en.md)
+
+## Fuzzing
+
+<!-- match: fuzzing -->
+
+Automatic search for input data that breaks a given rule. [More](modules/09-testing/advanced.en.md)
+
+## synctest
+
+<!-- match: `synctest` -->
+
+A package with fake time: timers fire at once when all goroutines wait. [More](modules/09-testing/advanced.en.md)
+
+## Golden file
+
+<!-- match: golden file -->
+
+A saved right answer that a test compares a new one with. [More](modules/09-testing/advanced.en.md)
+
+## SSE
+
+<!-- match: =SSE, `EventSource` -->
+
+Server-sent events: an HTTP answer that does not end and consists of text messages. [More](modules/10-realtime/basics.en.md)
+
+## WebSocket
+
+<!-- match: =WebSocket, =WebSockets -->
+
+A permanent connection between a browser and a server over which both sides speak. [More](modules/10-realtime/basics.en.md)
+
+## ResponseController
+
+<!-- match: `ResponseController`, `Flush`, `SetWriteDeadline` -->
+
+Control over an answer: send the buffer, change the write deadline, take over the connection. [More](modules/10-realtime/advanced.en.md)
+
+## Rate limiting
+
+<!-- match: rate limiting, rate limit, rate limiter, `rate.Limiter` -->
+
+A limit on the number of requests of one client over time; the one who exceeds it gets 429. [More](modules/11-reliability/basics.en.md)
+
+## Load shedding
+
+<!-- match: load shedding -->
+
+A fast refusal of extra requests so that the server can serve the others. [More](modules/11-reliability/basics.en.md)
+
+## Circuit breaker
+
+<!-- match: circuit breaker -->
+
+Stops calling a crashed service after a series of errors and tries again later. [More](modules/11-reliability/advanced.en.md)
+
+## slog
+
+<!-- match: `slog` -->
+
+A structured log from the Go standard library: a message and fields. [More](modules/12-observability/basics.en.md)
+
+## Cardinality
+
+<!-- match: cardinality -->
+
+The number of label combinations of a metric; each is a separate series in memory. [More](modules/12-observability/expert.en.md)
+
+## Trace
+
+<!-- match: trace, traces, `traceparent` -->
+
+A tree of spans of one request through all services. [More](modules/12-observability/advanced.en.md)
+
+## pprof
+
+<!-- match: `pprof` -->
+
+Profiles of a running Go program: processor, memory, goroutines. [More](modules/12-observability/advanced.en.md)

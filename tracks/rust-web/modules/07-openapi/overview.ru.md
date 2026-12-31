@@ -158,3 +158,4 @@ openapi "3.1.0"
 - [Аутентификация и безопасность](../06-authentication/overview.ru.md)
 - [OpenAPI в ASP.NET Core](../../../aspnet-core/modules/11-openapi-and-versioning/overview.ru.md)
 - [Проектирование API](../../../system-design/modules/05-api-design/overview.ru.md)
+- [07 · Контракт и OpenAPI (Go web)](../../../go-web/modules/07-openapi/overview.ru.md)

@@ -140,3 +140,5 @@ level=ERROR msg="request failed" path=/products/13 err="db password=secret rejec
 - [Authentication and security](../06-authentication/overview.en.md)
 - [Errors in Go](../../../golang/modules/05-errors/overview.en.md)
 - [05 · Errors and input validation (Rust web)](../../../rust-web/modules/05-errors-and-validation/overview.en.md)
+- [07 · Contract and OpenAPI (Go web)](../07-openapi/overview.en.md)
+- [09 · Testing (Go web)](../09-testing/overview.en.md)

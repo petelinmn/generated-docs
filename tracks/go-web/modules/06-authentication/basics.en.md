@@ -338,7 +338,7 @@ Yes: the payload is encoded, not encrypted.
 - A JWT is verified fully: algorithm, signature, issuer, expiry.
 - A cookie is protected by flags.
 
-**Next:** so that clients do not guess routes and formats, an API is described by a contract: [module 07 in the roadmap](../../overview.en.md).
+**Next:** so that clients do not guess routes and formats, an API is described by a contract: [module 07](../07-openapi/overview.en.md).
 
 ## Related materials
 

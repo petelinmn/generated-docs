@@ -105,3 +105,6 @@ handler
 - [Application security](../../../application-security/overview.en.md)
 - [05 · Errors and middleware (FastAPI)](../../../fastapi/modules/05-errors-and-middleware/overview.en.md)
 - [03 · Middleware (Rust web)](../../../rust-web/modules/03-middleware/overview.en.md)
+- [08 · HTTP client (Go web)](../08-http-client/overview.en.md)
+- [10 · WebSocket and streaming responses (Go web)](../10-realtime/overview.en.md)
+- [12 · Observability (Go web)](../12-observability/overview.en.md)

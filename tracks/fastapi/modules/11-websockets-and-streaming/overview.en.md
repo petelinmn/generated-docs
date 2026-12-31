@@ -90,3 +90,4 @@ if __name__ == "__main__":
 - [Authentication and authorization](../08-security/overview.en.md)
 - [Realtime and RPC](../../../networks/modules/09-realtime-and-rpc/overview.en.md)
 - [Redis Pub/Sub and streams](../../../redis/modules/08-pubsub-and-streams/overview.en.md)
+- [10 · WebSocket and streaming responses (Go web)](../../../go-web/modules/10-realtime/overview.en.md)

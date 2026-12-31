@@ -90,3 +90,4 @@ if __name__ == "__main__":
 - [Аутентификация и авторизация](../08-security/overview.ru.md)
 - [Связь в реальном времени и RPC](../../../networks/modules/09-realtime-and-rpc/overview.ru.md)
 - [Pub/Sub и потоки Redis](../../../redis/modules/08-pubsub-and-streams/overview.ru.md)
+- [10 · WebSocket и потоковые ответы (Go web)](../../../go-web/modules/10-realtime/overview.ru.md)

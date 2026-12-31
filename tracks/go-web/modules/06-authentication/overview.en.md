@@ -173,3 +173,4 @@ after logout: 401
 - [Identity and access](../../../identity/overview.en.md)
 - [Application security](../../../application-security/overview.en.md)
 - [06 · Authentication and security (Rust web)](../../../rust-web/modules/06-authentication/overview.en.md)
+- [11 · Reliability (Go web)](../11-reliability/overview.en.md)

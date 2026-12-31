@@ -121,3 +121,4 @@ client sees "req-2"
 - [Diagnostics and performance](../../../rust-async/modules/11-diagnostics/overview.en.md)
 - [Instrumenting applications](../../../observability/modules/09-instrumenting-applications/overview.en.md)
 - [OpenTelemetry](../../../observability/modules/08-opentelemetry/overview.en.md)
+- [12 · Observability (Go web)](../../../go-web/modules/12-observability/overview.en.md)

@@ -109,3 +109,4 @@ span checkout status=Ok tags=order.items=3
 - [Словарь трека](../../glossary.ru.md)
 - [11 · Наблюдаемость (Rust web)](../../../rust-web/modules/11-observability/overview.ru.md)
 - [13 · Эксплуатация (FastAPI)](../../../fastapi/modules/13-production/overview.ru.md)
+- [12 · Наблюдаемость (Go web)](../../../go-web/modules/12-observability/overview.ru.md)
