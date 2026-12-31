@@ -205,7 +205,7 @@ No: there are no changed fields, and SeaORM only reads the row.
 - Changes are sent explicitly.
 - Some errors are visible only at run time.
 
-**Next:** how to keep the ORM from spreading over the whole service: [module 07 in the roadmap](../../overview.en.md).
+**Next:** how to keep the ORM from spreading over the whole service: [module 07](../07-repositories/overview.en.md).
 
 ## Related materials
 

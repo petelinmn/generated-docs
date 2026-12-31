@@ -97,3 +97,4 @@ async fn main() -> anyhow::Result<()> {
 - [Каналы и синхронизация (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.ru.md)
 - [Умные указатели (Rust)](../../../rust/modules/11-smart-pointers/overview.ru.md)
 - [Внедрение зависимостей (FastAPI)](../../../fastapi/modules/04-dependencies/overview.ru.md)
+- [07 · Репозитории и слои (Rust databases)](../../../rust-databases/modules/07-repositories/overview.ru.md)

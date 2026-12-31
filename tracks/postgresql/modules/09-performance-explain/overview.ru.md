@@ -98,3 +98,4 @@ Execution Time: 0.095 ms
 - [MSSQL: планы запросов](../../../mssql/modules/09-performance-plans/overview.ru.md)
 - Производительность запросов в ClickHouse: [Производительность запросов](../../../clickhouse/modules/10-query-performance/overview.ru.md)
 - [Oracle: диагностика производительности](../../../oracle/modules/10-performance-diagnostics/overview.ru.md)
+- [09 · Производительность (Rust databases)](../../../rust-databases/modules/09-performance/overview.ru.md)

@@ -98,3 +98,4 @@ Execution Time: 0.095 ms
 - [MSSQL: query plans](../../../mssql/modules/09-performance-plans/overview.en.md)
 - Query performance in ClickHouse: [Query performance](../../../clickhouse/modules/10-query-performance/overview.en.md)
 - [Oracle: performance diagnostics](../../../oracle/modules/10-performance-diagnostics/overview.en.md)
+- [09 · Performance (Rust databases)](../../../rust-databases/modules/09-performance/overview.en.md)

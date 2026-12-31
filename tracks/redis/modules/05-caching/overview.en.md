@@ -67,3 +67,4 @@ OK
 - Next: [06 · Persistence](../06-persistence/overview.en.md); [13 · Performance and memory](../13-performance-and-memory/overview.en.md).
 - Elsewhere: [System design: caching](../../../system-design/modules/03-caching/overview.en.md); [C# recipe: caching](../../../csharp/recipes/caching/overview.en.md).
 Caching in Python code and client-side caching: [redis-py](../../libraries/redis-py/overview.en.md).
+- [10 · Redis and caching (Rust databases)](../../../rust-databases/modules/10-redis-and-caching/overview.en.md)

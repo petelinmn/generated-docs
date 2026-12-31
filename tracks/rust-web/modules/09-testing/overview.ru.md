@@ -145,3 +145,4 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - [Тестирование асинхронного кода](../../../rust-async/modules/09-testing-async/overview.ru.md)
 - [Тестирование (Rust)](../../../rust/modules/07-testing/overview.ru.md)
 - [Интеграционные тесты ASP.NET Core](../../../aspnet-core/modules/15-integration-testing/overview.ru.md)
+- [08 · Тестирование кода с базой (Rust databases)](../../../rust-databases/modules/08-testing/overview.ru.md)

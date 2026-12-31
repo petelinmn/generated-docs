@@ -88,3 +88,4 @@ SELECT id, balance FROM accounts ORDER BY id;   -- 1 100 | 2 100
 - [Go databases](../../../golang/modules/13-databases/overview.en.md)
 - Changing data in ClickHouse: [Changing data and MergeTree engines](../../../clickhouse/modules/08-updates-deletes-and-engines/overview.en.md)
 - [Oracle: transactions and undo](../../../oracle/modules/03-transactions-and-undo/overview.en.md)
+- [11 · Reliability (Rust databases)](../../../rust-databases/modules/11-reliability/overview.en.md)

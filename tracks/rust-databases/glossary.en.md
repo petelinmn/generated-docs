@@ -100,3 +100,93 @@ A set of row changes in SeaORM: each field is set, unchanged or left out. [More]
 <!-- match: ORM -->
 
 A library that turns table rows into language values and writes the SQL itself. [More](modules/06-sea-orm/basics.en.md)
+
+## Repository
+
+<!-- match: repository, repositories -->
+
+Functions or a type where the queries about one entity are gathered. [More](modules/07-repositories/basics.en.md)
+
+## Unit of work
+
+<!-- match: unit of work -->
+
+An object that gathers changes and commits them together. [More](modules/07-repositories/advanced.en.md)
+
+## Outbox
+
+<!-- match: outbox, `outbox` -->
+
+A table where messages are written together with data to be sent later. [More](modules/07-repositories/expert.en.md)
+
+## Fixture
+
+<!-- match: fixture, fixtures -->
+
+A ready data set loaded before a test. [More](modules/08-testing/basics.en.md)
+
+## Template database
+
+<!-- match: template database -->
+
+A prepared database that PostgreSQL copies when creating a new one. [More](modules/08-testing/expert.en.md)
+
+## N+1
+
+<!-- match: N+1, N+1 problem -->
+
+A query for a list and one more query for every element of it. [More](modules/09-performance/basics.en.md)
+
+## UNNEST
+
+<!-- match: `UNNEST` -->
+
+A PostgreSQL function turning arrays into rows; gives bulk insertion with one query. [More](modules/09-performance/basics.en.md)
+
+## Keyset pagination
+
+<!-- match: keyset -->
+
+Paging by the condition "after the last shown row". [More](modules/09-performance/advanced.en.md)
+
+## COPY
+
+<!-- match: `COPY` -->
+
+A PostgreSQL mode for fast loading of a stream of rows. [More](modules/09-performance/advanced.en.md)
+
+## Cache-aside
+
+<!-- match: cache-aside -->
+
+The program itself reads the cache, on a miss takes data from the database and puts a copy. [More](modules/10-redis-and-caching/basics.en.md)
+
+## Invalidation
+
+<!-- match: invalidation -->
+
+Deleting a copy when the original data changes. [More](modules/10-redis-and-caching/basics.en.md)
+
+## Cache stampede
+
+<!-- match: stampede, cache stampede -->
+
+Many simultaneous database queries after a popular key expires. [More](modules/10-redis-and-caching/advanced.en.md)
+
+## Idempotency
+
+<!-- match: idempotency, idempotent -->
+
+A property of an operation: a repeat does not change the result. [More](modules/11-reliability/basics.en.md)
+
+## SKIP LOCKED
+
+<!-- match: `SKIP LOCKED`, `FOR UPDATE SKIP LOCKED` -->
+
+A selection skipping rows occupied by others; the basis of a queue in a table. [More](modules/11-reliability/advanced.en.md)
+
+## statement_timeout
+
+<!-- match: `statement_timeout` -->
+
+A time limit of one query enforced by the PostgreSQL server itself. [More](modules/11-reliability/basics.en.md)
