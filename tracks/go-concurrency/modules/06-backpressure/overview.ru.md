@@ -83,3 +83,4 @@ busy, try later 3
 - [05 · Конвейеры](../05-pipelines/overview.ru.md)
 - [04 · Пулы и ограничение параллелизма](../04-worker-pools/overview.ru.md)
 - [Микросервисы](../../../microservices/overview.ru.md)
+- [07 · Устойчивость (Go microservices)](../../../go-microservices/modules/07-resilience/overview.ru.md)

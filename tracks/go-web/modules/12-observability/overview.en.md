@@ -156,3 +156,4 @@ func main() {
 - [Middleware](../03-middleware/overview.en.md)
 - [Instrumenting applications](../../../observability/modules/09-instrumenting-applications/overview.en.md)
 - [Observability in Rust](../../../rust-web/modules/11-observability/overview.en.md)
+- [08 · Observability (Go microservices)](../../../go-microservices/modules/08-observability/overview.en.md)

@@ -77,3 +77,4 @@ sequenceDiagram
 - [Distributed transactions (theory)](../../../distributed-systems/modules/10-distributed-transactions/overview.en.md)
 - [Kafka](../../../kafka/overview.en.md), [RabbitMQ](../../../rabbitmq/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [06 · Sagas (Go microservices)](../../../go-microservices/modules/06-sagas/overview.en.md)

@@ -132,3 +132,4 @@ left: 2 orders: 1
 - [03 · Transactions (Rust databases)](../../../rust-databases/modules/03-transactions/overview.en.md)
 - [07 · Migrations (Go databases)](../07-migrations/overview.en.md)
 - [10 · The data access layer (Go databases)](../10-design/overview.en.md)
+- [05 · Data and the outbox (Go microservices)](../../../go-microservices/modules/05-data-and-outbox/overview.en.md)

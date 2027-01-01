@@ -83,3 +83,4 @@ Hello, Bob
 - [C#](../../../csharp/overview.en.md)
 - [Python](../../../python/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [02 · gRPC (Go microservices)](../../../go-microservices/modules/02-grpc/overview.en.md)

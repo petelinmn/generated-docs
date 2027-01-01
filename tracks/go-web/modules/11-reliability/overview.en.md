@@ -114,3 +114,4 @@ map[200:10 503:40]
 - [An HTTP client](../08-http-client/overview.en.md)
 - [Reliability in Rust](../../../rust-web/modules/10-reliability/overview.en.md)
 - [System design](../../../system-design/overview.en.md)
+- [07 · Resilience (Go microservices)](../../../go-microservices/modules/07-resilience/overview.en.md)

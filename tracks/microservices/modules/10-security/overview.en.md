@@ -83,3 +83,4 @@ sequenceDiagram
 - [Application security](../../../application-security/overview.en.md)
 - [Infrastructure security](../../../infrastructure-security/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [09 · Security (Go microservices)](../../../go-microservices/modules/09-security/overview.en.md)

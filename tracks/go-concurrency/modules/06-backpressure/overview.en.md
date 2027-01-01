@@ -83,3 +83,4 @@ busy, try later 3
 - [05 · Pipelines](../05-pipelines/overview.en.md)
 - [04 · Worker pools and bounded parallelism](../04-worker-pools/overview.en.md)
 - [Microservices](../../../microservices/overview.en.md)
+- [07 · Resilience (Go microservices)](../../../go-microservices/modules/07-resilience/overview.en.md)

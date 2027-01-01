@@ -132,3 +132,4 @@ left: 2 orders: 1
 - [03 · Транзакции (Rust databases)](../../../rust-databases/modules/03-transactions/overview.ru.md)
 - [07 · Миграции (Go databases)](../07-migrations/overview.ru.md)
 - [10 · Слой доступа к данным (Go databases)](../10-design/overview.ru.md)
+- [05 · Данные и outbox (Go microservices)](../../../go-microservices/modules/05-data-and-outbox/overview.ru.md)

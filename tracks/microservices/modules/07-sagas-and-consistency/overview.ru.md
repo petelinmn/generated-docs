@@ -77,3 +77,4 @@ sequenceDiagram
 - [Распределённые транзакции (теория)](../../../distributed-systems/modules/10-distributed-transactions/overview.ru.md)
 - [Kafka](../../../kafka/overview.ru.md), [RabbitMQ](../../../rabbitmq/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [06 · Саги (Go microservices)](../../../go-microservices/modules/06-sagas/overview.ru.md)

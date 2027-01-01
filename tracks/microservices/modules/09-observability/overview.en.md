@@ -85,3 +85,4 @@ Filtering by `req-1` leaves rows 1, 3 and 5 — the whole story of one request a
 - [The observability track](../../../observability/overview.en.md)
 - [Resilience](../06-resilience/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [08 · Observability (Go microservices)](../../../go-microservices/modules/08-observability/overview.en.md)

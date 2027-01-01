@@ -111,3 +111,4 @@ GET /nothing -> 404 404 page not found
 - [01 · net/http изнутри (Go web)](../../../go-web/modules/01-net-http/overview.ru.md)
 - [04 · chi, Gin и Echo (Go web)](../../../go-web/modules/04-routers-and-frameworks/overview.ru.md)
 - [09 · Тестирование (Go web)](../../../go-web/modules/09-testing/overview.ru.md)
+- [01 · Каркас сервиса (Go microservices)](../../../go-microservices/modules/01-service-skeleton/overview.ru.md)

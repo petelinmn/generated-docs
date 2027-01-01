@@ -72,3 +72,4 @@ flowchart LR
 - [Failure detection](../../../distributed-systems/modules/04-failure-detection/overview.en.md)
 - [Communication: timeouts and retries](../../../distributed-systems/modules/03-communication/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [07 · Resilience (Go microservices)](../../../go-microservices/modules/07-resilience/overview.en.md)

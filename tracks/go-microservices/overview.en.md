@@ -9,7 +9,7 @@ tags: [golang, microservices, grpc, messaging, observability]
 versions: "Go 1.27, gRPC"
 default_level: 4
 status: draft
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Go: microservices
@@ -25,6 +25,8 @@ A track about implementing microservices in [Go](../golang/overview.en.md): cont
 ## How to read the track
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is an online shop made of order, stock and payment services.
+
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
 
 ## Environment
 

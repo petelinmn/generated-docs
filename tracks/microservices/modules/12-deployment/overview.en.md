@@ -73,3 +73,4 @@ Example: 10 instances, and the new version fails half of its requests.
 - [Docker](../../../docker/overview.en.md)
 - [CI/CD](../../../cicd/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [11 · Delivery (Go microservices)](../../../go-microservices/modules/11-delivery/overview.en.md)

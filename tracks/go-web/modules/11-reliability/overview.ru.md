@@ -114,3 +114,4 @@ map[200:10 503:40]
 - [HTTP-клиент](../08-http-client/overview.ru.md)
 - [Надёжность в Rust](../../../rust-web/modules/10-reliability/overview.ru.md)
 - [Проектирование систем](../../../system-design/overview.ru.md)
+- [07 · Устойчивость (Go microservices)](../../../go-microservices/modules/07-resilience/overview.ru.md)

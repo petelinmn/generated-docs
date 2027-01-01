@@ -73,3 +73,4 @@ sequenceDiagram
 - [Software design: testing](../../../software-design/overview.en.md)
 - [Observability](../09-observability/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [10 · Testing (Go microservices)](../../../go-microservices/modules/10-testing/overview.en.md)

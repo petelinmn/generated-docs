@@ -73,3 +73,4 @@ sequenceDiagram
 - [Software design: тестирование](../../../software-design/overview.ru.md)
 - [Наблюдаемость](../09-observability/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [10 · Тестирование (Go microservices)](../../../go-microservices/modules/10-testing/overview.ru.md)

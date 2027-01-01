@@ -72,3 +72,4 @@ flowchart LR
 - [Обнаружение сбоев](../../../distributed-systems/modules/04-failure-detection/overview.ru.md)
 - [Коммуникация: таймауты и повторы](../../../distributed-systems/modules/03-communication/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [07 · Устойчивость (Go microservices)](../../../go-microservices/modules/07-resilience/overview.ru.md)

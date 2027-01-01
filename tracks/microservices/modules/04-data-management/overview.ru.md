@@ -72,3 +72,4 @@ sequenceDiagram
 - [Распределённые транзакции](../../../system-design/modules/10-distributed-transactions/overview.ru.md)
 - [Репликация и секционирование](../../../system-design/modules/06-replication-and-partitioning/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [05 · Данные и outbox (Go microservices)](../../../go-microservices/modules/05-data-and-outbox/overview.ru.md)

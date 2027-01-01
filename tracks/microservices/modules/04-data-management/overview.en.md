@@ -72,3 +72,4 @@ sequenceDiagram
 - [Distributed transactions](../../../system-design/modules/10-distributed-transactions/overview.en.md)
 - [Replication and partitioning](../../../system-design/modules/06-replication-and-partitioning/overview.en.md)
 - [Track glossary](../../glossary.en.md)
+- [05 · Data and the outbox (Go microservices)](../../../go-microservices/modules/05-data-and-outbox/overview.en.md)

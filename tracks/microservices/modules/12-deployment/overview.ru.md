@@ -73,3 +73,4 @@ flowchart LR
 - [Docker](../../../docker/overview.ru.md)
 - [CI/CD](../../../cicd/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [11 · Поставка (Go microservices)](../../../go-microservices/modules/11-delivery/overview.ru.md)

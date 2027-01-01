@@ -75,3 +75,4 @@ after relay: Robert 555
 - [Kafka: эволюция схем сообщений](../../../kafka/overview.ru.md)
 - [Архитектура и system design](../../../system-design/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [03 · Контракты и эволюция (Go microservices)](../../../go-microservices/modules/03-contracts/overview.ru.md)

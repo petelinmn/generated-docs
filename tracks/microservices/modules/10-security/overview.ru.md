@@ -83,3 +83,4 @@ sequenceDiagram
 - [Безопасность приложений](../../../application-security/overview.ru.md)
 - [Безопасность инфраструктуры](../../../infrastructure-security/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [09 · Безопасность (Go microservices)](../../../go-microservices/modules/09-security/overview.ru.md)

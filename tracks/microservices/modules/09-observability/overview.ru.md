@@ -85,3 +85,4 @@ sequenceDiagram
 - [Модуль «Наблюдаемость»](../../../observability/overview.ru.md)
 - [Устойчивость](../06-resilience/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
+- [08 · Наблюдаемость (Go microservices)](../../../go-microservices/modules/08-observability/overview.ru.md)

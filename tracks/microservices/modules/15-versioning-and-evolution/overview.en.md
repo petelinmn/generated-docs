@@ -67,3 +67,4 @@ The same provider responses seen by a strict and a tolerant reader.
 - [Deployment](../12-deployment/overview.en.md)
 - [Track glossary](../../glossary.en.md)
 - HTTP API versions: [REST API · Versioning and evolution](../../../rest/modules/12-versioning-and-evolution/overview.en.md)
+- [03 · Contracts and evolution (Go microservices)](../../../go-microservices/modules/03-contracts/overview.en.md)
