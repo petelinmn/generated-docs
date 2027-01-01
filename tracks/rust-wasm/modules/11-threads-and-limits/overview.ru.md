@@ -111,3 +111,4 @@ web_time::Instant: true
 - [Размер и скорость](../09-size-and-performance/overview.ru.md)
 - [Атомики](../../../rust-systems/modules/06-atomics/overview.ru.md)
 - [Безопасность браузера](../../../web-platform/modules/17-browser-security/overview.ru.md)
+- [01 · Программа без операционной системы (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.ru.md)

@@ -111,3 +111,4 @@ no library at all
 - [System calls](../08-os-interfaces/overview.en.md)
 - [Embedded Rust](../../../rust-embedded/overview.en.md)
 - [Assembly and calls](../../../computer-architecture/modules/04-assembly-and-calls/overview.en.md)
+- [01 · A program without an operating system (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.en.md)

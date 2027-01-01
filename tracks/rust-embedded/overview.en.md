@@ -9,7 +9,7 @@ tags: [rust, embedded, no-std, microcontrollers]
 versions: "Rust 1.101, embedded-hal 1.0, Embassy"
 default_level: 4
 status: draft
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Rust: embedded systems
@@ -26,13 +26,15 @@ A track about [Rust](../rust/overview.en.md) programs for microcontrollers: runn
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is the controller of a warehouse sensor for an online shop.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
 |---|---|
 | Toolchain | `rustup`, Rust 1.101, edition 2024 |
 | Module code | levels 1–4 without `code/`; examples inside the documents |
-| Running an example | `rustup target add thumbv7m-none-eabi`, run in QEMU; for a board, `probe-rs` |
+| Running an example | `rustup target add thumbv6m-none-eabi`, run in QEMU; for a board, `probe-rs` |
 
 ## Roadmap
 

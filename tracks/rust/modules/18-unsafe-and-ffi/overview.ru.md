@@ -95,3 +95,4 @@ fn main() {
 - [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.ru.md)
 - [02 · Сырые указатели (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.ru.md)
 - [02 · Первый модуль в браузере (Rust Wasm)](../../../rust-wasm/modules/02-first-module/overview.ru.md)
+- [01 · Программа без операционной системы (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.ru.md)

@@ -111,3 +111,4 @@ no library at all
 - [Системные вызовы](../08-os-interfaces/overview.ru.md)
 - [Rust для встраиваемых систем](../../../rust-embedded/overview.ru.md)
 - [Ассемблер и вызовы](../../../computer-architecture/modules/04-assembly-and-calls/overview.ru.md)
+- [01 · Программа без операционной системы (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.ru.md)

@@ -95,3 +95,4 @@ fn main() {
 - [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.en.md)
 - [02 · Raw pointers (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.en.md)
 - [02 · The first module in a browser (Rust Wasm)](../../../rust-wasm/modules/02-first-module/overview.en.md)
+- [01 · A program without an operating system (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.en.md)

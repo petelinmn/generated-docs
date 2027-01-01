@@ -111,3 +111,4 @@ web_time::Instant: true
 - [Size and speed](../09-size-and-performance/overview.en.md)
 - [Atomics](../../../rust-systems/modules/06-atomics/overview.en.md)
 - [Browser security](../../../web-platform/modules/17-browser-security/overview.en.md)
+- [01 · A program without an operating system (Rust embedded)](../../../rust-embedded/modules/01-no-std/overview.en.md)

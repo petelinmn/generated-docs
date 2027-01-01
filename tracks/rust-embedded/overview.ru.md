@@ -9,7 +9,7 @@ tags: [rust, embedded, no-std, microcontrollers]
 versions: "Rust 1.101, embedded-hal 1.0, Embassy"
 default_level: 4
 status: draft
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Rust: встраиваемые системы
@@ -26,13 +26,15 @@ updated: 2026-12-31
 
 Модули читаются по порядку: в каждом сначала `basics`, затем по желанию `advanced`, `expert`, квиз и упражнения. Сквозной пример — контроллер складского датчика интернет-магазина.
 
+Незнакомые понятия объяснены в [словаре терминов](glossary.ru.md): на сайте они подсвечены в тексте, по клику открывается подсказка.
+
 ## Окружение
 
 | Что | Инструмент |
 |---|---|
 | Toolchain | `rustup`, Rust 1.101, edition 2024 |
 | Код модуля | уровни 1–4 без `code/`; примеры внутри документов |
-| Запустить пример | `rustup target add thumbv7m-none-eabi`, запуск в QEMU; для платы — `probe-rs` |
+| Запустить пример | `rustup target add thumbv6m-none-eabi`, запуск в QEMU; для платы — `probe-rs` |
 
 ## Дорожная карта
 
