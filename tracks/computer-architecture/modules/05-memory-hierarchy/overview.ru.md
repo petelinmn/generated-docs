@@ -65,3 +65,4 @@ updated: 2026-12-28
 - Дальше: [06 · Конвейер и предсказание переходов](../06-pipelining/overview.ru.md)
 - Структуры данных: [массивы и списки](../../../algorithms/modules/02-arrays-and-linked-lists/overview.ru.md)
 - [10 · Устройство массива (NumPy)](../../../numpy/modules/10-memory-model/overview.ru.md)
+- [10 · SIMD и производительность (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.ru.md)

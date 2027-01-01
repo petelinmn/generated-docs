@@ -57,3 +57,4 @@ public static partial int Abs(int value);
 
 - Пререквизиты: [12 · Память и GC](../12-memory-and-gc/overview.ru.md), [12a · Span и Memory](../12a-span-and-memory/overview.ru.md)
 - Дальше: [19 · Производительность](../19-performance/overview.ru.md), [20 · Генераторы кода](../20-reflection-and-source-generators/overview.ru.md)
+- [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.ru.md)

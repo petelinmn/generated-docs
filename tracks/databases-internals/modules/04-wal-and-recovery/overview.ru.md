@@ -65,3 +65,4 @@ updated: 2026-12-28
 - [Kafka: журнал как структура данных](../../../kafka/overview.ru.md)
 - [Словарь трека](../../glossary.ru.md)
 - [Oracle: redo и восстановление](../../../oracle/modules/09-redo-and-recovery/overview.ru.md)
+- [08 · Интерфейсы ОС (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.ru.md)

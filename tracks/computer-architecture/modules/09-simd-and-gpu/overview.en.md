@@ -63,3 +63,4 @@ The result is the same in both cases: 10, 11, …, 17.
 - Prerequisites: [05 · Caches](../05-memory-hierarchy/overview.en.md), [06 · Pipelining](../06-pipelining/overview.en.md)
 - Next: [10 · Performance measurement and hardware vulnerabilities](../10-performance-and-security/overview.en.md)
 - Application: [LLM](../../../llm/overview.en.md)
+- [10 · SIMD and performance (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.en.md)

@@ -65,3 +65,4 @@ The write-ahead log (WAL) guarantees that committed transactions survive a crash
 - [Kafka: the log as a data structure](../../../kafka/overview.en.md)
 - [Track glossary](../../glossary.en.md)
 - [Oracle: redo and recovery](../../../oracle/modules/09-redo-and-recovery/overview.en.md)
+- [08 · OS interfaces (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.en.md)

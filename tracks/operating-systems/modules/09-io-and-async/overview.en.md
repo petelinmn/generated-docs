@@ -74,3 +74,4 @@ peer b'ping'
 - Prerequisites: [02 · Processes and threads](../02-processes-and-threads/overview.en.md)
 - Next: [10 · Virtualization and containers](../10-virtualization/overview.en.md)
 - In languages: [asyncio](../../../python/modules/14-asyncio/overview.en.md), [C# async/await](../../../csharp/modules/10-async-await/overview.en.md)
+- [08 · OS interfaces (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.en.md)

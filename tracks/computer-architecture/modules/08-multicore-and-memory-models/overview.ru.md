@@ -65,3 +65,4 @@ updated: 2026-12-28
 - Пререквизиты: [05 · Кеши](../05-memory-hierarchy/overview.ru.md), [06 · Конвейер](../06-pipelining/overview.ru.md)
 - Дальше: [09 · SIMD и GPU](../09-simd-and-gpu/overview.ru.md)
 - В языках: [конкурентность в Python](../../../python/modules/15-concurrency/overview.ru.md), [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
+- [06 · Атомики (Rust systems)](../../../rust-systems/modules/06-atomics/overview.ru.md)

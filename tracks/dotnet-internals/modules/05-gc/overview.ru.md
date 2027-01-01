@@ -91,3 +91,4 @@ kept in a list: gen0 28, gen1 27, gen2 4, pauses 69 ms
 - [Память и сборщик мусора в C#](../../../csharp/modules/12-memory-and-gc/overview.ru.md)
 - [Span и Memory](../../../csharp/modules/12a-span-and-memory/overview.ru.md)
 - [Операционные системы](../../../operating-systems/overview.ru.md)
+- [07 · Аллокаторы (Rust systems)](../../../rust-systems/modules/07-allocators/overview.ru.md)

@@ -91,3 +91,4 @@ The allocation is the same, 300 MB each. Abandoned arrays cost a couple of milli
 - [Memory and the garbage collector in C#](../../../csharp/modules/12-memory-and-gc/overview.en.md)
 - [Span and Memory](../../../csharp/modules/12a-span-and-memory/overview.en.md)
 - [Operating systems](../../../operating-systems/overview.en.md)
+- [07 · Allocators (Rust systems)](../../../rust-systems/modules/07-allocators/overview.en.md)

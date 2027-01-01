@@ -65,3 +65,4 @@ A 1024-byte cache with 64-byte lines, sequential 4-byte reads:
 - Next: [06 · Pipelining and branch prediction](../06-pipelining/overview.en.md)
 - Data structures: [arrays and lists](../../../algorithms/modules/02-arrays-and-linked-lists/overview.en.md)
 - [10 · How an array is built (NumPy)](../../../numpy/modules/10-memory-model/overview.en.md)
+- [10 · SIMD and performance (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.en.md)

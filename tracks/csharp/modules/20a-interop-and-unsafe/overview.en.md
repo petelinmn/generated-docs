@@ -57,3 +57,4 @@ public static partial int Abs(int value);
 
 - Prerequisites: [12 · Memory and GC](../12-memory-and-gc/overview.en.md), [12a · Span and Memory](../12a-span-and-memory/overview.en.md)
 - Next: [19 · Performance](../19-performance/overview.en.md), [20 · Source generators](../20-reflection-and-source-generators/overview.en.md)
+- [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.en.md)

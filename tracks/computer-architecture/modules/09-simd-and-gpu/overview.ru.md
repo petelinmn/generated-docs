@@ -63,3 +63,4 @@ SIMD выполняет одну инструкцию сразу над неск
 - Пререквизиты: [05 · Кеши](../05-memory-hierarchy/overview.ru.md), [06 · Конвейер](../06-pipelining/overview.ru.md)
 - Дальше: [10 · Измерение производительности и аппаратные уязвимости](../10-performance-and-security/overview.ru.md)
 - Применение: [LLM](../../../llm/overview.ru.md)
+- [10 · SIMD и производительность (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.ru.md)

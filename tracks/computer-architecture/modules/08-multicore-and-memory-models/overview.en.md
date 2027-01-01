@@ -65,3 +65,4 @@ Thread A and thread B take two steps each: read the counter (initially 0), then 
 - Prerequisites: [05 · Caches](../05-memory-hierarchy/overview.en.md), [06 · Pipelining](../06-pipelining/overview.en.md)
 - Next: [09 · SIMD and GPU](../09-simd-and-gpu/overview.en.md)
 - In languages: [Python concurrency](../../../python/modules/15-concurrency/overview.en.md), [C# async/await](../../../csharp/modules/10-async-await/overview.en.md)
+- [06 · Atomics (Rust systems)](../../../rust-systems/modules/06-atomics/overview.en.md)

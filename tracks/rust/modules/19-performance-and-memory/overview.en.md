@@ -121,3 +121,4 @@ collect a range: 1
 - [11 · Diagnostics and performance (Rust async)](../../../rust-async/modules/11-diagnostics/overview.en.md)
 - [12 · Performance and delivery (Rust web)](../../../rust-web/modules/12-delivery/overview.en.md)
 - [10 · Performance of a tool (Rust CLI)](../../../rust-cli/modules/10-performance/overview.en.md)
+- [10 · SIMD and performance (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.en.md)

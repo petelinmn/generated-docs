@@ -9,7 +9,7 @@ tags: [rust, unsafe, ffi, atomics, memory]
 versions: "Rust 1.101"
 default_level: 4
 status: draft
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Rust: systems programming
@@ -25,6 +25,8 @@ A track about low-level [Rust](../rust/overview.en.md): data layout, `unsafe` an
 ## How to read the track
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is a key–value store for an online shop.
+
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
 
 ## Environment
 

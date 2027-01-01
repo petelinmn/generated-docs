@@ -82,3 +82,4 @@ func main() {
 - [07 · Shared state](../07-shared-state/overview.en.md)
 - [Go: the scheduler and the memory model](../../../golang/modules/16-scheduler-and-memory-model/overview.en.md)
 - [Computer architecture](../../../computer-architecture/overview.en.md)
+- [06 · Atomics (Rust systems)](../../../rust-systems/modules/06-atomics/overview.en.md)

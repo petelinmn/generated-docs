@@ -84,3 +84,4 @@ fn main() {
 - [Rust unsafe and FFI](../18-unsafe-and-ffi/overview.en.md)
 - [Rust performance and memory](../19-performance-and-memory/overview.en.md)
 - Theory: [runtime and garbage collection](../../../compilers/modules/09-runtime-and-gc/overview.en.md) — reference counting versus tracing collection
+- [03 · Safe abstractions (Rust systems)](../../../rust-systems/modules/03-safe-abstractions/overview.en.md)

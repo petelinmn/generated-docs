@@ -85,3 +85,4 @@ optimal 9
 - Prerequisites: [06 · Memory management](../06-memory-management/overview.en.md)
 - Next: [08 · File systems](../08-file-systems/overview.en.md)
 - Hardware part: [virtual memory and TLB](../../../computer-architecture/modules/07-virtual-memory/overview.en.md)
+- [07 · Allocators (Rust systems)](../../../rust-systems/modules/07-allocators/overview.en.md)

@@ -121,3 +121,4 @@ collect a range: 1
 - [11 · Диагностика и производительность (Rust async)](../../../rust-async/modules/11-diagnostics/overview.ru.md)
 - [12 · Производительность и поставка (Rust web)](../../../rust-web/modules/12-delivery/overview.ru.md)
 - [10 · Производительность утилиты (Rust CLI)](../../../rust-cli/modules/10-performance/overview.ru.md)
+- [10 · SIMD и производительность (Rust systems)](../../../rust-systems/modules/10-simd-and-performance/overview.ru.md)

@@ -74,3 +74,4 @@ peer b'ping'
 - Пререквизиты: [02 · Процессы и потоки](../02-processes-and-threads/overview.ru.md)
 - Дальше: [10 · Виртуализация и контейнеры](../10-virtualization/overview.ru.md)
 - В языках: [asyncio](../../../python/modules/14-asyncio/overview.ru.md), [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
+- [08 · Интерфейсы ОС (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.ru.md)

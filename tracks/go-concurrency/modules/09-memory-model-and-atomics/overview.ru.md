@@ -82,3 +82,4 @@ func main() {
 - [07 · Общее состояние](../07-shared-state/overview.ru.md)
 - [Go: планировщик и модель памяти](../../../golang/modules/16-scheduler-and-memory-model/overview.ru.md)
 - [Архитектура компьютера](../../../computer-architecture/overview.ru.md)
+- [06 · Атомики (Rust systems)](../../../rust-systems/modules/06-atomics/overview.ru.md)

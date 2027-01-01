@@ -84,3 +84,4 @@ fn main() {
 - [Unsafe и FFI в Rust](../18-unsafe-and-ffi/overview.ru.md)
 - [Производительность и память в Rust](../19-performance-and-memory/overview.ru.md)
 - Теория: [среда выполнения и сборка мусора](../../../compilers/modules/09-runtime-and-gc/overview.ru.md) — подсчёт ссылок против трассирующей сборки
+- [03 · Безопасные обёртки (Rust systems)](../../../rust-systems/modules/03-safe-abstractions/overview.ru.md)

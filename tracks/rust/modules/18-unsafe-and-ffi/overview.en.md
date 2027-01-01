@@ -92,3 +92,5 @@ fn main() {
 - [Go reflection, unsafe and codegen](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.en.md)
 - [Rust performance and memory](../19-performance-and-memory/overview.en.md)
 - [10 · Pin and self-references (Rust async)](../../../rust-async/modules/10-pin-and-self-references/overview.en.md)
+- [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.en.md)
+- [02 · Raw pointers (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.en.md)

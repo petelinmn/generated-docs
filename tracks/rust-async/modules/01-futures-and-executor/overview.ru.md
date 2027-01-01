@@ -87,3 +87,4 @@ ready: cup of sencha
 - [Async и Tokio (Rust)](../../../rust/modules/13-async-and-tokio/overview.ru.md)
 - [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
 - [asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
+- [08 · Интерфейсы ОС (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.ru.md)

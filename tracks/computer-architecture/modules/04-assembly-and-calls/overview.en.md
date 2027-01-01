@@ -64,3 +64,4 @@ Assembly is machine instructions in readable form. Branches and loops become com
 - Next: [05 · Memory hierarchy and caches](../05-memory-hierarchy/overview.en.md)
 - Recursion: [algorithms](../../../algorithms/modules/04-recursion-and-binary-search/overview.en.md)
 - In other tracks: [code generation](../../../compilers/modules/08-code-generation/overview.en.md) — instruction selection, registers and calling conventions in a compiler
+- [11 · Without the standard library (Rust systems)](../../../rust-systems/modules/11-no-std-and-runtime/overview.en.md)

@@ -64,3 +64,4 @@ updated: 2026-12-28
 - Дальше: [05 · Иерархия памяти и кеши](../05-memory-hierarchy/overview.ru.md)
 - Рекурсия: [алгоритмы](../../../algorithms/modules/04-recursion-and-binary-search/overview.ru.md)
 - В других треках: [генерация кода](../../../compilers/modules/08-code-generation/overview.ru.md) — выбор инструкций, регистры и соглашения о вызовах в компиляторе
+- [11 · Без стандартной библиотеки (Rust systems)](../../../rust-systems/modules/11-no-std-and-runtime/overview.ru.md)

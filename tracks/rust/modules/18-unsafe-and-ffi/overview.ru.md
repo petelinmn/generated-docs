@@ -92,3 +92,5 @@ fn main() {
 - [Рефлексия, unsafe и кодогенерация в Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.ru.md)
 - [Производительность и память в Rust](../19-performance-and-memory/overview.ru.md)
 - [10 · Pin и самоссылки (Rust async)](../../../rust-async/modules/10-pin-and-self-references/overview.ru.md)
+- [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.ru.md)
+- [02 · Сырые указатели (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.ru.md)

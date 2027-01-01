@@ -84,3 +84,4 @@ fn main() {
 - [Async и Tokio в Rust](../13-async-and-tokio/overview.ru.md)
 - [Unsafe и FFI в Rust](../18-unsafe-and-ffi/overview.ru.md)
 - [03 · Каналы и синхронизация (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.ru.md)
+- [06 · Атомики (Rust systems)](../../../rust-systems/modules/06-atomics/overview.ru.md)

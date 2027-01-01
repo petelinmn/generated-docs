@@ -85,3 +85,4 @@ optimal 9
 - Пререквизиты: [06 · Управление памятью](../06-memory-management/overview.ru.md)
 - Дальше: [08 · Файловые системы](../08-file-systems/overview.ru.md)
 - Аппаратная часть: [виртуальная память и TLB](../../../computer-architecture/modules/07-virtual-memory/overview.ru.md)
+- [07 · Аллокаторы (Rust systems)](../../../rust-systems/modules/07-allocators/overview.ru.md)
