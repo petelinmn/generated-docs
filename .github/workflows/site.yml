@@ -12,6 +12,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,7 +24,8 @@ jobs:
           node-version: 24
           cache: npm
 
-      # The build of one language peaks at several GB, and it grows with the number of pages; the runner has 16 GB.
+      # The build of one language peaks at about 10 GB (see .vitepress/memory.mts), and it grows with the number of
+      # pages; the runner has 16 GB.
       # Swap on the temporary disk keeps it from being killed.
       - name: Add swap
         run: |
@@ -38,7 +40,8 @@ jobs:
       - run: npm run docs:build
         env:
           SITE_LANG: ${{ inputs.lang }}
-          NODE_OPTIONS: --max-old-space-size=26624
+          # Below the memory of the runner: a build that outgrows it fails with an error instead of losing the runner.
+          NODE_OPTIONS: --max-old-space-size=14336
 
       - uses: actions/configure-pages@v5
 

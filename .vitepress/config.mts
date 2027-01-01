@@ -6,6 +6,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 import { glossaryModule, glossaryScopes, termHints } from './glossary.mts'
 import { groupTracks, parentTrack } from './groups.mts'
 import { isHomePage, trackCards, trackIcon, trackIconUrl } from './home.mts'
+import { compiler, releaseMemory } from './memory.mts'
 import { paragraphNumbers } from './paragraphs.mts'
 import { localeSearchIndex } from './search.mts'
 import { langPrefix, listTracks, siteLang as only, splitLang, trackSidebar, trackTitle, type Lang } from './sidebar.mts'
@@ -194,10 +195,11 @@ export default withMermaid(
       // The home pages are wide: no outline on the right, room for the track cards.
       if (isHomePage(page.relativePath)) Object.assign(page.frontmatter, { aside: false, pageClass: !only && page.relativePath === 'index.md' ? 'home-page root-page' : 'home-page' })
     },
+    vue: { compiler },
     vite: {
       // `docs:dev` only: Mermaid imports a CommonJS package, which has to be pre-bundled with it.
       optimizeDeps: { include: ['mermaid'] },
-      plugins: [summaryCodeSpans(), localeSearchIndex(only), glossaryModule(base, langs)],
+      plugins: [summaryCodeSpans(), localeSearchIndex(only), glossaryModule(base, langs), releaseMemory()],
       resolve: {
         // Render sidebar items in the browser only, see theme/SidebarGroup.vue.
         alias: [
@@ -209,6 +211,8 @@ export default withMermaid(
       },
     },
     markdown: {
+      // Languages the highlighter does not know: the closest known one, or plain text.
+      languageAlias: { cshtml: 'razor', gitignore: 'codeowners', llvm: 'asm', promql: 'sql', logql: 'sql', rego: 'hcl' },
       // Same heading ids as on GitHub, so `file.md#anchor` links work both there and on the site.
       anchor: {
         slugify: (s: string) =>
