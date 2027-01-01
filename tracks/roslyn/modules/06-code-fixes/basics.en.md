@@ -227,7 +227,7 @@ Nothing: a provider is called only for the ids from `FixableDiagnosticIds`.
 - Registration is quick, the work happens on a press.
 - Comments are carried by `WithTriviaFrom`, names are shortened by `Simplifier`.
 
-**Next:** code that is written by a pattern dozens of times can be created at build time instead of being fixed. A generator does that: [module 07](../../overview.en.md).
+**Next:** code that is written by a pattern dozens of times can be created at build time instead of being fixed. A generator does that: [module 07](../07-source-generators/overview.en.md).
 
 ## Related materials
 

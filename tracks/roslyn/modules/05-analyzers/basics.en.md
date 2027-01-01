@@ -68,7 +68,7 @@ An analyzer is a separate library. Visual Studio may load it into .NET Framework
 - The package version sets the oldest compiler version the rule works with. `5.0.0` suits the .NET 10 SDK and newer.
 - `PrivateAssets="all"`: the package is needed only for building the rule.
 - `EnforceExtendedAnalyzerRules` turns on a check of analyzers themselves: for example a ban on reading files.
-- `RS2008` asks to keep a list of rule releases; it is needed for publishing, covered in [module 10](../../overview.en.md).
+- `RS2008` asks to keep a list of rule releases; it is needed for publishing, covered in [module 10](../10-packaging/overview.en.md).
 
 The rule itself:
 

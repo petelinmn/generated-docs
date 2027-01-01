@@ -208,3 +208,87 @@ A compiler warning about an exception inside an analyzer. [More](modules/05-anal
 <!-- match: `AdditionalFiles` -->
 
 Files of a project that are passed to analyzers and generators. [More](modules/05-analyzers/advanced.en.md)
+
+## Incremental generator
+
+<!-- match: `IIncrementalGenerator`, incremental generator, generator, generators -->
+
+An extension of the compiler that adds source code to a project and repeats only the changed work. [More](modules/07-source-generators/basics.en.md)
+
+## ForAttributeWithMetadataName
+
+<!-- match: `ForAttributeWithMetadataName` -->
+
+A fast selection of declarations marked with an attribute of a given full name. [More](modules/07-source-generators/basics.en.md)
+
+## CS8785
+
+<!-- match: `CS8785` -->
+
+A warning: a generator ended with an exception and created nothing. [More](modules/07-source-generators/expert.en.md)
+
+## EmitCompilerGeneratedFiles
+
+<!-- match: `EmitCompilerGeneratedFiles` -->
+
+A project property: save the created files to disk. [More](modules/07-source-generators/basics.en.md)
+
+## Test markup
+
+<!-- match: markup -->
+
+Brackets `[\|…\|]` in the text of a sample that mark the place of an expected diagnostic. [More](modules/08-testing/basics.en.md)
+
+## Snapshot
+
+<!-- match: snapshot, snapshots -->
+
+An expected result in a file accepted once by a human; a test compares a new one with it. [More](modules/08-testing/advanced.en.md)
+
+## ReferenceAssemblies
+
+<!-- match: `ReferenceAssemblies` -->
+
+Assemblies and packages a sample in a test is compiled with. [More](modules/08-testing/basics.en.md)
+
+## TrackedSteps
+
+<!-- match: `TrackedSteps` -->
+
+Recorded steps of a generator with the reason each one ran. [More](modules/08-testing/expert.en.md)
+
+## EquatableArray
+
+<!-- match: `EquatableArray` -->
+
+A wrapper over an array that compares elements and not the reference; generator projects write it themselves. [More](modules/09-performance/advanced.en.md)
+
+## ReportAnalyzer
+
+<!-- match: `ReportAnalyzer` -->
+
+A build property: show the time of every analyzer and generator. [More](modules/09-performance/basics.en.md)
+
+## CompilationProvider
+
+<!-- match: `CompilationProvider` -->
+
+A data source of a generator with the whole compilation; changes with every edit. [More](modules/09-performance/advanced.en.md)
+
+## .globalconfig
+
+<!-- match: `.globalconfig`, `is_global`, `global_level` -->
+
+A file of rule settings for a whole project; weaker than `.editorconfig`, convenient to ship in a package. [More](modules/10-packaging/basics.en.md)
+
+## CS9057
+
+<!-- match: `CS9057` -->
+
+A warning: an analyzer is built for a newer compiler and is not loaded. [More](modules/10-packaging/advanced.en.md)
+
+## DevelopmentDependency
+
+<!-- match: `DevelopmentDependency` -->
+
+A mark of a package that is needed only during development and is not passed further. [More](modules/10-packaging/basics.en.md)

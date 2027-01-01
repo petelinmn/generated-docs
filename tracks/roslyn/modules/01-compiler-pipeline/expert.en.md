@@ -123,7 +123,7 @@ Some errors exist only at emit, for example a name too long for the metadata. So
 | `Microsoft.CodeAnalysis.Analyzers` | rules for the authors of analyzers |
 | `Microsoft.Net.Compilers.Toolset` | the compiler itself for building a project |
 
-The package version is tied to the version of the SDK and Visual Studio. This matters for analyzers: a build with an old SDK will not load an analyzer built with a new package ([module 10](../../overview.en.md)).
+The package version is tied to the version of the SDK and Visual Studio. This matters for analyzers: a build with an old SDK will not load an analyzer built with a new package ([module 10](../10-packaging/overview.en.md)).
 
 ## `EmitOptions` and the parameters of `Emit`
 

@@ -208,3 +208,87 @@ updated: 2027-01-01
 <!-- match: `AdditionalFiles` -->
 
 Файлы проекта, которые передаются анализаторам и генераторам. [Подробнее](modules/05-analyzers/advanced.ru.md)
+
+## Инкрементальный генератор
+
+<!-- match: `IIncrementalGenerator`, инкрементальный генератор, генератор, генератора, генераторы, генераторов -->
+
+Расширение компилятора, которое добавляет к проекту исходный код и повторяет только изменившуюся работу. [Подробнее](modules/07-source-generators/basics.ru.md)
+
+## ForAttributeWithMetadataName
+
+<!-- match: `ForAttributeWithMetadataName` -->
+
+Быстрый отбор объявлений, помеченных атрибутом с заданным полным именем. [Подробнее](modules/07-source-generators/basics.ru.md)
+
+## CS8785
+
+<!-- match: `CS8785` -->
+
+Предупреждение: генератор завершился исключением и ничего не создал. [Подробнее](modules/07-source-generators/expert.ru.md)
+
+## EmitCompilerGeneratedFiles
+
+<!-- match: `EmitCompilerGeneratedFiles` -->
+
+Свойство проекта: сохранять созданные файлы на диск. [Подробнее](modules/07-source-generators/basics.ru.md)
+
+## Разметка теста
+
+<!-- match: разметка, разметки, разметку -->
+
+Скобки `[\|…\|]` в тексте примера, которые отмечают место ожидаемой диагностики. [Подробнее](modules/08-testing/basics.ru.md)
+
+## Снимок
+
+<!-- match: снимок, снимка, снимки, снимков, снимком -->
+
+Ожидаемый результат в файле, который один раз принял человек; тест сравнивает с ним новый. [Подробнее](modules/08-testing/advanced.ru.md)
+
+## ReferenceAssemblies
+
+<!-- match: `ReferenceAssemblies` -->
+
+Сборки и пакеты, с которыми компилируется пример в тесте. [Подробнее](modules/08-testing/basics.ru.md)
+
+## TrackedSteps
+
+<!-- match: `TrackedSteps` -->
+
+Записанные шаги генератора с причиной выполнения каждого. [Подробнее](modules/08-testing/expert.ru.md)
+
+## EquatableArray
+
+<!-- match: `EquatableArray` -->
+
+Обёртка над массивом, которая сравнивает элементы, а не ссылку; её пишут в проекте генератора сами. [Подробнее](modules/09-performance/advanced.ru.md)
+
+## ReportAnalyzer
+
+<!-- match: `ReportAnalyzer` -->
+
+Свойство сборки: показать время каждого анализатора и генератора. [Подробнее](modules/09-performance/basics.ru.md)
+
+## CompilationProvider
+
+<!-- match: `CompilationProvider` -->
+
+Источник данных генератора со всей компиляцией; меняется при каждой правке. [Подробнее](modules/09-performance/advanced.ru.md)
+
+## .globalconfig
+
+<!-- match: `.globalconfig`, `is_global`, `global_level` -->
+
+Файл настроек правил для всего проекта; слабее `.editorconfig`, его удобно поставлять в пакете. [Подробнее](modules/10-packaging/basics.ru.md)
+
+## CS9057
+
+<!-- match: `CS9057` -->
+
+Предупреждение: анализатор собран для более нового компилятора и не загружен. [Подробнее](modules/10-packaging/advanced.ru.md)
+
+## DevelopmentDependency
+
+<!-- match: `DevelopmentDependency` -->
+
+Пометка пакета, который нужен только при разработке и не передаётся дальше. [Подробнее](modules/10-packaging/basics.ru.md)

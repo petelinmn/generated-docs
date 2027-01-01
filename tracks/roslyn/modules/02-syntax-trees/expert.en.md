@@ -156,7 +156,7 @@ Also:
 
 - **`var` is not a keyword:** it is an `IdentifierNameSyntax` with the name `var`; the sign is `type.IsVar`.
 - **Excluded code** under `#if` does not get into the tree: a rule will not check it.
-- **Keeping a node** means keeping the whole tree and the text in memory. Caches keep strings and positions ([module 09](../../overview.en.md)).
+- **Keeping a node** means keeping the whole tree and the text in memory. Caches keep strings and positions ([module 09](../09-performance/overview.en.md)).
 - **Deep recursion:** an expression of tens of thousands of `+` may overflow the stack of a walker.
 
 ## Interview questions
