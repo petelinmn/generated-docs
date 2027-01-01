@@ -188,7 +188,7 @@ the time is cached: true
 - `computed` is lazy: while nobody reads it, the function does not run.
 - Since Vue 3.4 watchers do not run if a `computed` was recomputed but the value is the same.
 
-Deeper, about proxies and the update queue, in [module 12](../../overview.en.md).
+Deeper, about proxies and the update queue, in [module 12](../12-reactivity-internals/overview.en.md).
 
 ## Interview questions
 

@@ -64,7 +64,7 @@ return (_ctx, _cache) => {
 - `<script setup>` became the function `setup`, which Vue calls once per instance.
 - The template became a function that returns a description of elements (the virtual DOM). Vue calls it at every update.
 - `count` in the template turned into `count.value`: this is why `.value` is not written there.
-- The number `1` at the end is a hint of the compiler: "only the text changes", the rest is not compared at an update. More in [module 13](../../overview.en.md).
+- The number `1` at the end is a hint of the compiler: "only the text changes", the rest is not compared at an update. More in [module 13](../13-rendering-and-performance/overview.en.md).
 - The handler is saved in `_cache` so that it is not created again.
 
 ## How `scoped` works

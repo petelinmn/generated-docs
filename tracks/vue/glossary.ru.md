@@ -334,3 +334,57 @@ HTML с привязками к данным; Vue компилирует его 
 <!-- match: `effectScope` -->
 
 Группа реактивных эффектов, которую можно остановить разом. [Подробнее](modules/11-testing/advanced.ru.md)
+
+## Эффект
+
+<!-- match: ~эффект, ~эффекта, ~эффекты, ~эффектов -->
+
+Функция, которую Vue повторяет при изменении прочитанных ею данных. [Подробнее](modules/12-reactivity-internals/basics.ru.md)
+
+## Proxy
+
+<!-- match: `Proxy`, ~proxy -->
+
+Объект-обёртка, перехватывающий чтение и запись свойств. [Подробнее](modules/12-reactivity-internals/basics.ru.md)
+
+## markRaw
+
+<!-- match: `markRaw` -->
+
+Запрещает Vue оборачивать объект. [Подробнее](modules/12-reactivity-internals/expert.ru.md)
+
+## customRef
+
+<!-- match: `customRef` -->
+
+`ref` со своими правилами подписки и оповещения. [Подробнее](modules/12-reactivity-internals/expert.ru.md)
+
+## Очередь обновлений
+
+<!-- match: очередь обновлений, очереди обновлений -->
+
+Список отложенной работы, который выполняется раз в микрозадаче. [Подробнее](modules/12-reactivity-internals/advanced.ru.md)
+
+## Виртуальный DOM
+
+<!-- match: виртуальный DOM, виртуального DOM -->
+
+Дерево лёгких объектов, описывающее страницу; сравнивается с прежним. [Подробнее](modules/13-rendering-and-performance/basics.ru.md)
+
+## defineAsyncComponent
+
+<!-- match: `defineAsyncComponent` -->
+
+Компонент, код которого загружается при первом показе. [Подробнее](modules/13-rendering-and-performance/advanced.ru.md)
+
+## Виртуальный список
+
+<!-- match: виртуальный список -->
+
+Длинный список, в котором созданы только видимые строки. [Подробнее](modules/13-rendering-and-performance/advanced.ru.md)
+
+## Vapor Mode
+
+<!-- match: Vapor Mode -->
+
+Компиляция шаблонов Vue без виртуального DOM. [Подробнее](modules/13-rendering-and-performance/expert.ru.md)

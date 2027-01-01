@@ -334,3 +334,57 @@ An empty replacement of a child component in a test. [More](modules/11-testing/e
 <!-- match: `effectScope` -->
 
 A group of reactive effects that can be stopped at once. [More](modules/11-testing/advanced.en.md)
+
+## Effect
+
+<!-- match: ~effect, ~effects -->
+
+A function that Vue repeats when the data it read changes. [More](modules/12-reactivity-internals/basics.en.md)
+
+## Proxy
+
+<!-- match: `Proxy`, ~proxy -->
+
+A wrapper object that intercepts reads and writes of properties. [More](modules/12-reactivity-internals/basics.en.md)
+
+## markRaw
+
+<!-- match: `markRaw` -->
+
+Forbids Vue to wrap an object. [More](modules/12-reactivity-internals/expert.en.md)
+
+## customRef
+
+<!-- match: `customRef` -->
+
+A `ref` with its own rules of subscription and notification. [More](modules/12-reactivity-internals/expert.en.md)
+
+## Update queue
+
+<!-- match: update queue -->
+
+A list of deferred work that runs once in a microtask. [More](modules/12-reactivity-internals/advanced.en.md)
+
+## Virtual DOM
+
+<!-- match: virtual DOM -->
+
+A tree of light objects describing the page; it is compared with the former one. [More](modules/13-rendering-and-performance/basics.en.md)
+
+## defineAsyncComponent
+
+<!-- match: `defineAsyncComponent` -->
+
+A component whose code is loaded at the first display. [More](modules/13-rendering-and-performance/advanced.en.md)
+
+## Virtual list
+
+<!-- match: virtual list -->
+
+A long list in which only the visible rows are created. [More](modules/13-rendering-and-performance/advanced.en.md)
+
+## Vapor Mode
+
+<!-- match: Vapor Mode -->
+
+Compiling Vue templates without a virtual DOM. [More](modules/13-rendering-and-performance/expert.en.md)

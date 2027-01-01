@@ -246,7 +246,7 @@ No: they know only what a user sees.
 - What is visible is checked: the text and events.
 - The simpler the part, the cheaper the test.
 
-**Next:** why the DOM is not updated at once and how Vue learns about changes is in [module 12](../../overview.en.md).
+**Next:** why the DOM is not updated at once and how Vue learns about changes is in [module 12](../12-reactivity-internals/overview.en.md).
 
 ## Related materials
 
