@@ -93,3 +93,4 @@ These requests are only data; no network is called. Details are in the [basic th
 - In Python: [Control flow and functions](../../../python/modules/03-control-flow-and-functions/overview.en.md)
 - [Provider SDKs](../../libraries/provider-sdks/overview.en.md)
 - [Recipe: a chatbot with history](../../recipes/chat-with-history/overview.en.md)
+- [01 · The first chat (.NET AI)](../../../dotnet-ai/modules/01-first-chat/overview.en.md)

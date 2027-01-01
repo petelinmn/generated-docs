@@ -93,3 +93,4 @@ same messages count: 1 2
 - В Python: [Управление потоком и функции](../../../python/modules/03-control-flow-and-functions/overview.ru.md)
 - [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
 - [Рецепт: чат-бот с историей](../../recipes/chat-with-history/overview.ru.md)
+- [01 · Первый чат (.NET AI)](../../../dotnet-ai/modules/01-first-chat/overview.ru.md)

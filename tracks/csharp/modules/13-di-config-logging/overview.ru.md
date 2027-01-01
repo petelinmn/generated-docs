@@ -88,3 +88,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - Те же DI и конфигурация в интерфейсе: [Blazor: первое приложение](../../../blazor/modules/01-first-app/overview.ru.md)
 - ASP.NET Core: [Хостинг и запуск приложения](../../../aspnet-core/modules/01-hosting/overview.ru.md), [Конфигурация, DI и options в вебе](../../../aspnet-core/modules/07-configuration-and-di/overview.ru.md)
 - Справочник: [13a · Справочник DI, Options и Configuration](../13a-di-options-configuration-catalog/overview.ru.md) — все возможности, проверки, устройство и стоимость
+- [04 · Конвейер и внедрение зависимостей (.NET AI)](../../../dotnet-ai/modules/04-pipeline-and-di/overview.ru.md)

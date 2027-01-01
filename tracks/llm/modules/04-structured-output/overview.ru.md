@@ -98,3 +98,4 @@ for raw in ['{"name": "Ann", "age": 30, "tags": ["a"]}',
 - Дальше: [05 · Tool use](../05-tool-use/overview.ru.md)
 - В треке Claude: [Структурированный вывод](../../../claude/modules/04-structured-output/overview.ru.md)
 - [Рецепт: извлечение данных](../../recipes/data-extraction/overview.ru.md)
+- [02 · Промпты и структурированный ответ (.NET AI)](../../../dotnet-ai/modules/02-prompts-and-structured-output/overview.ru.md)

@@ -95,3 +95,4 @@ blocked: 1.20 > 1.00
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [SDK провайдеров](../../libraries/provider-sdks/overview.ru.md)
 - [Рецепт: пайплайн оценки](../../recipes/llm-eval-pipeline/overview.ru.md)
+- [04 · Конвейер и внедрение зависимостей (.NET AI)](../../../dotnet-ai/modules/04-pipeline-and-di/overview.ru.md)

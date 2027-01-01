@@ -112,3 +112,4 @@ tool: add {'a': 2, 'b': 3} -> {'is_error': False, 'content': '5'}
 - [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
+- [03 · Вызов инструментов (.NET AI)](../../../dotnet-ai/modules/03-tool-calling/overview.ru.md)

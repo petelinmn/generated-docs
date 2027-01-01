@@ -88,3 +88,4 @@ Console.WriteLine(p.GetRequiredService<GreetingService>().Greet("Ann"));   // Go
 - The same DI and configuration in a UI: [Blazor: the first app](../../../blazor/modules/01-first-app/overview.en.md)
 - ASP.NET Core: [Hosting and application startup](../../../aspnet-core/modules/01-hosting/overview.en.md), [Configuration, DI and options on the web](../../../aspnet-core/modules/07-configuration-and-di/overview.en.md)
 - Reference: [13a · DI, Options and Configuration catalog](../13a-di-options-configuration-catalog/overview.en.md) — every capability, validation, internals and cost
+- [04 · Pipeline and dependency injection (.NET AI)](../../../dotnet-ai/modules/04-pipeline-and-di/overview.en.md)

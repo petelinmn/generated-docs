@@ -94,3 +94,4 @@ missing field: 'task'
 - Раньше: [01 · Как работают LLM](../01-how-llms-work/overview.ru.md)
 - Дальше: [03 · Работа с API](../03-llm-apis/overview.ru.md)
 - В треке Claude: [Промпт-инжиниринг для Claude](../../../claude/modules/03-prompt-engineering/overview.ru.md)
+- [02 · Промпты и структурированный ответ (.NET AI)](../../../dotnet-ai/modules/02-prompts-and-structured-output/overview.ru.md)

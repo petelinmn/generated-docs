@@ -112,3 +112,4 @@ The stub model requested `add`, the code executed the call and returned the resu
 - [MCP SDK](../../libraries/mcp-sdk/overview.en.md)
 - [Agent frameworks](../../libraries/agent-frameworks/overview.en.md)
 - [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)
+- [03 · Tool calling (.NET AI)](../../../dotnet-ai/modules/03-tool-calling/overview.en.md)

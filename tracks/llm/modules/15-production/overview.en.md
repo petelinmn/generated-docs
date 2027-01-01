@@ -95,3 +95,4 @@ The third request was blocked before spending: 0.4 + 0.4 is already 0.8, adding 
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [Provider SDKs](../../libraries/provider-sdks/overview.en.md)
 - [Recipe: an evaluation pipeline](../../recipes/llm-eval-pipeline/overview.en.md)
+- [04 · Pipeline and dependency injection (.NET AI)](../../../dotnet-ai/modules/04-pipeline-and-di/overview.en.md)

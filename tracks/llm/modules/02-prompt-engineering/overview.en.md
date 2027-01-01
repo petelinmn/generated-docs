@@ -94,3 +94,4 @@ The template fixes the role, the task, the format, a rule for a missing answer a
 - Before: [01 · How LLMs work](../01-how-llms-work/overview.en.md)
 - Next: [03 · Working with the API](../03-llm-apis/overview.en.md)
 - In the Claude track: [Prompt engineering for Claude](../../../claude/modules/03-prompt-engineering/overview.en.md)
+- [02 · Prompts and structured output (.NET AI)](../../../dotnet-ai/modules/02-prompts-and-structured-output/overview.en.md)

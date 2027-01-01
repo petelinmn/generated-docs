@@ -98,3 +98,4 @@ The check does not just parse JSON but compares fields and types; `bool` is reje
 - Next: [05 · Tool use](../05-tool-use/overview.en.md)
 - In the Claude track: [Structured output](../../../claude/modules/04-structured-output/overview.en.md)
 - [Recipe: data extraction](../../recipes/data-extraction/overview.en.md)
+- [02 · Prompts and structured output (.NET AI)](../../../dotnet-ai/modules/02-prompts-and-structured-output/overview.en.md)
