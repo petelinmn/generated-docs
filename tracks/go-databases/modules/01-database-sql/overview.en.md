@@ -116,8 +116,8 @@ true sql: no rows in result set
 |---|---|
 | Portable code, any DBMS | `database/sql` |
 | PostgreSQL only, its features needed | [pgx](../02-pgx/overview.en.md) |
-| Many similar queries | sqlc ([module 05](../../overview.en.md)) |
-| Models and relations without SQL | GORM ([module 06](../../overview.en.md)) |
+| Many similar queries | sqlc ([module 05](../05-sqlc/overview.en.md)) |
+| Models and relations without SQL | GORM ([module 06](../06-gorm/overview.en.md)) |
 
 ## Material levels
 

@@ -233,7 +233,7 @@ The purchase price becomes visible to everyone: a response schema is a decision 
 - The response schema protects from leaking columns.
 - The database guarantees uniqueness.
 
-**Next:** who has the right to change the catalogue: [module 08](../../overview.en.md).
+**Next:** who has the right to change the catalogue: [module 08](../08-security/overview.en.md).
 
 ## Related materials
 

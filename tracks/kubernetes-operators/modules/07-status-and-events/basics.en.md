@@ -582,7 +582,7 @@ The function reads fields of an object the server did not accept: the condition 
 
 ## Next
 
-The operator creates a Deployment, changes the status and writes events. All of this needs permissions, and excess permissions are dangerous. How to grant exactly what is needed is covered in [module 08](../../overview.en.md).
+The operator creates a Deployment, changes the status and writes events. All of this needs permissions, and excess permissions are dangerous. How to grant exactly what is needed is covered in [module 08](../08-rbac-and-security/overview.en.md).
 
 ## Related materials
 

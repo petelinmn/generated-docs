@@ -274,7 +274,7 @@ At the start, with the name of the field, and not at the first order.
 - Rules are checked without HTTP.
 - A settings error is visible at once.
 
-**Next:** responses that come in parts: [module 11](../../overview.en.md).
+**Next:** responses that come in parts: [module 11](../11-websockets-and-streaming/overview.en.md).
 
 ## Related materials
 

@@ -54,3 +54,4 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 
 - Before: [02 · The math minimum](../02-math-minimum/overview.en.md), [03 · Data preparation](../03-data-preparation/overview.en.md)
 - Next: [05 · Model evaluation](../05-model-evaluation/overview.en.md)
+- [08 · Linear algebra (NumPy)](../../../numpy/modules/08-linear-algebra/overview.en.md)

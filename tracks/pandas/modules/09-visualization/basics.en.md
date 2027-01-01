@@ -204,7 +204,7 @@ The line becomes smoother but starts only at the end of January.
 - Bars start at zero and go in order.
 - Labels next to the data are better than a legend.
 
-**Next:** the data grows to a million rows, and everything becomes slow: [module 10](../../overview.en.md).
+**Next:** the data grows to a million rows, and everything becomes slow: [module 10](../10-performance-and-memory/overview.en.md).
 
 ## Related materials
 

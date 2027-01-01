@@ -244,7 +244,7 @@ Nothing happens: goose compares numbers and not contents. The databases silently
 - One migration is one change, forward.
 - A lock does not let copies disturb each other.
 
-**Next:** migrations are useful for tests too: a real database for checking queries is built from them: [module 08](../../overview.en.md).
+**Next:** migrations are useful for tests too: a real database for checking queries is built from them: [module 08](../08-testing/overview.en.md).
 
 ## Related materials
 

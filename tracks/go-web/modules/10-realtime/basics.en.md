@@ -374,7 +374,7 @@ Some may be lost: the channel holds 8. For an order status this is tolerable if 
 - WebSocket is needed for a two-way conversation.
 - Every listener has their own queue and their own right to be disconnected.
 
-**Next:** open connections and load make you think about overload and stopping: [module 11](../../overview.en.md).
+**Next:** open connections and load make you think about overload and stopping: [module 11](../11-reliability/overview.en.md).
 
 ## Related materials
 

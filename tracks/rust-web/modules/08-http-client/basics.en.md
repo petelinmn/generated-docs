@@ -226,7 +226,7 @@ A parsing error: the body of the 404 response is empty, while JSON was expected.
 - The status is checked explicitly.
 - The external system is hidden behind your own type.
 
-**Next:** how to check the whole service: [module 09](../../overview.en.md).
+**Next:** how to check the whole service: [module 09](../09-testing/overview.en.md).
 
 ## Related materials
 

@@ -87,3 +87,4 @@ measure("vectors", lambda t: t["packs"] * t["price"] * np.where(t["packs"] >= 10
 - [Loading and saving](../03-loading-data/overview.en.md)
 - [Python performance](../../../python/modules/18-performance/overview.en.md)
 - [File formats](../../../data-engineering/modules/02-file-formats/overview.en.md)
+- [11 · Performance (NumPy)](../../../numpy/modules/11-performance/overview.en.md)

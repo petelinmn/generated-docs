@@ -228,7 +228,7 @@ Zero, twice. Two packs are sold, and `CHECK (count >= 0)` noticed nothing.
 - Simple changes go right into SQL.
 - Short work is `FOR UPDATE`, a long edit is a version.
 
-**Next:** right code must also be fast: [module 13](../../overview.en.md).
+**Next:** right code must also be fast: [module 13](../13-performance-and-pooling/overview.en.md).
 
 ## Related materials
 

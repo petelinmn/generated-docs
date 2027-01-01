@@ -273,7 +273,7 @@ A `*url.Error` with the reason "connection refused" comes, and `Timeout()` is `f
 - "No answer" and "a bad answer" are different cases.
 - A body that is read and closed returns the connection.
 
-**Next:** retries, tuning the pool and replacing the transport are in [advanced](advanced.en.md). How to check handlers and clients with tests: [module 09](../../overview.en.md).
+**Next:** retries, tuning the pool and replacing the transport are in [advanced](advanced.en.md). How to check handlers and clients with tests: [module 09](../09-testing/overview.en.md).
 
 ## Related materials
 

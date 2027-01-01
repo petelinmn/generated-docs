@@ -64,3 +64,4 @@ A 1024-byte cache with 64-byte lines, sequential 4-byte reads:
 - Prerequisites: [03 · CPU](../03-cpu-and-instructions/overview.en.md)
 - Next: [06 · Pipelining and branch prediction](../06-pipelining/overview.en.md)
 - Data structures: [arrays and lists](../../../algorithms/modules/02-arrays-and-linked-lists/overview.en.md)
+- [10 · How an array is built (NumPy)](../../../numpy/modules/10-memory-model/overview.en.md)

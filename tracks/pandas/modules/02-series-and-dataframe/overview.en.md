@@ -79,3 +79,4 @@ total: 4400
 - [01 · NumPy arrays](../01-numpy-arrays/overview.en.md)
 - [Data analysis in Python](../../../python/modules/21-data-analysis/overview.en.md)
 - [SQL track](../../../sql/overview.en.md)
+- [12 · Working with other tools (NumPy)](../../../numpy/modules/12-interop/overview.en.md)

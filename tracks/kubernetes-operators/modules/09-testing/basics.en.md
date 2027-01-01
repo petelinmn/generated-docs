@@ -513,7 +513,7 @@ Only envtest: the shop with 99 replicas is created and the subtest `schema rejec
 
 ## Next
 
-The CRD schema filters out wrong numbers but cannot check a rule that needs code, and it does not translate an old object version into a new one. Webhooks do that, see [module 10](../../overview.en.md).
+The CRD schema filters out wrong numbers but cannot check a rule that needs code, and it does not translate an old object version into a new one. Webhooks do that, see [module 10](../10-webhooks/overview.en.md).
 
 ## Related materials
 

@@ -289,7 +289,7 @@ The sum becomes the same for all orders of a customer: the window is the whole g
 - A window sees neighbours and does not squeeze rows.
 - An upsert is atomic.
 
-**Next:** a database schema changes together with the code. How to change it in a controlled way: [module 08](../../overview.en.md).
+**Next:** a database schema changes together with the code. How to change it in a controlled way: [module 08](../08-alembic/overview.en.md).
 
 ## Related materials
 

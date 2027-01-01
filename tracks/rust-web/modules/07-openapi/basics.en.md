@@ -221,7 +221,7 @@ No. The handler still returns 404, but the clients do not learn of it.
 - Types and routes get into it from code.
 - A person describes responses and errors, and tests check them.
 
-**Next:** the service itself becomes a client of a foreign API: [module 08](../../overview.en.md).
+**Next:** the service itself becomes a client of a foreign API: [module 08](../08-http-client/overview.en.md).
 
 ## Related materials
 

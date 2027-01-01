@@ -221,7 +221,7 @@ The check gets a `503` as well, and the service is restarted.
 - Readiness controls the flow of requests.
 - A shutdown is a procedure and not an instant.
 
-**Next:** how to see what happens inside: [module 11](../../overview.en.md).
+**Next:** how to see what happens inside: [module 11](../11-observability/overview.en.md).
 
 ## Related materials
 

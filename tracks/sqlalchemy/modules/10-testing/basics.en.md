@@ -245,7 +245,7 @@ It passes: the order of tests does not matter.
 - A savepoint lets the `commit` of the code under test through.
 - The constraints of the database are checked too.
 
-**Next:** models more complex than tables: inheritance, custom types, computed fields: [module 11](../../overview.en.md).
+**Next:** models more complex than tables: inheritance, custom types, computed fields: [module 11](../11-inheritance-and-custom-types/overview.en.md).
 
 ## Related materials
 

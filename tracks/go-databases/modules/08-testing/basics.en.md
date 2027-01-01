@@ -310,7 +310,7 @@ The second case gets `ErrNameTaken`: the data of the first remained.
 - A transaction with a rollback suits most tests.
 - A template is needed when there are several connections.
 
-**Next:** a right query may be slow. How to load thousands of rows and find extra queries: [module 09](../../overview.en.md).
+**Next:** a right query may be slow. How to load thousands of rows and find extra queries: [module 09](../09-bulk-and-performance/overview.en.md).
 
 ## Related materials
 

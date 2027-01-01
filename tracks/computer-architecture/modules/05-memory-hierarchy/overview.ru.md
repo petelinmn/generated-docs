@@ -64,3 +64,4 @@ updated: 2026-12-28
 - Пререквизиты: [03 · Процессор](../03-cpu-and-instructions/overview.ru.md)
 - Дальше: [06 · Конвейер и предсказание переходов](../06-pipelining/overview.ru.md)
 - Структуры данных: [массивы и списки](../../../algorithms/modules/02-arrays-and-linked-lists/overview.ru.md)
+- [10 · Устройство массива (NumPy)](../../../numpy/modules/10-memory-model/overview.ru.md)

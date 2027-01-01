@@ -81,3 +81,4 @@ set lookup faster than list: True
 - аппаратные счётчики и методика измерений: [Измерение производительности и аппаратные уязвимости](../../../computer-architecture/modules/10-performance-and-security/overview.ru.md)
 - Теория: [JIT-компиляция](../../../compilers/modules/10-jit/overview.ru.md) — специализирующий интерпретатор и JIT CPython
 - [10 · Производительность и память (pandas)](../../../pandas/modules/10-performance-and-memory/overview.ru.md)
+- [11 · Производительность (NumPy)](../../../numpy/modules/11-performance/overview.ru.md)

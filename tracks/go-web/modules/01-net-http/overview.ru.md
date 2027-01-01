@@ -76,7 +76,7 @@ func main() {
 | Задача | Средство |
 |---|---|
 | Большинство сервисов | стандартная библиотека |
-| Группы маршрутов и готовые middleware | chi, Gin, Echo ([модуль 04](../../overview.ru.md)) |
+| Группы маршрутов и готовые middleware | chi, Gin, Echo ([модуль 04](../04-routers-and-frameworks/overview.ru.md)) |
 | Связь сервисов по контракту | [gRPC](../../../grpc-and-protobuf/overview.ru.md) |
 
 ## Уровни материала

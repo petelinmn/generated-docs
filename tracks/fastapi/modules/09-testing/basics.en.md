@@ -193,7 +193,7 @@ When another file counts on the real dependency. The error appears only with a c
 - The external is connected through dependencies and is therefore replaceable.
 - A refusal is checked together with the absence of consequences.
 
-**Next:** how to lay a growing application out in files: [module 10](../../overview.en.md).
+**Next:** how to lay a growing application out in files: [module 10](../10-project-structure/overview.en.md).
 
 ## Related materials
 

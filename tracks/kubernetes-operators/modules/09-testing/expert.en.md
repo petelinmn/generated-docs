@@ -27,7 +27,7 @@ updated: 2026-12-31
 | `WithScheme` | known types |
 | `WithObjects`, `WithLists`, `WithRuntimeObjects` | initial objects |
 | `WithStatusSubresource` | types with the `status` subresource |
-| `WithIndex` | an index for `MatchingFields` ([module 11](../../overview.en.md)) |
+| `WithIndex` | an index for `MatchingFields` ([module 11](../11-performance-and-ha/overview.en.md)) |
 | `WithInterceptorFuncs` | replacing requests |
 | `WithRESTMapper` | mapping of kinds to resources |
 

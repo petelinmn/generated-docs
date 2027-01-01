@@ -76,7 +76,7 @@ func main() {
 | Task | Tool |
 |---|---|
 | Most services | the standard library |
-| Route groups and ready middleware | chi, Gin, Echo ([module 04](../../overview.en.md)) |
+| Route groups and ready middleware | chi, Gin, Echo ([module 04](../04-routers-and-frameworks/overview.en.md)) |
 | Service-to-service calls by contract | [gRPC](../../../grpc-and-protobuf/overview.en.md) |
 
 ## Material levels

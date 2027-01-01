@@ -198,7 +198,7 @@ The previous 5: without a commit everything is cancelled.
 - The connection is passed from outside.
 - The scenario owns the transaction.
 
-**Next:** how to check all this on a real database: [module 08](../../overview.en.md).
+**Next:** how to check all this on a real database: [module 08](../08-testing/overview.en.md).
 
 ## Related materials
 

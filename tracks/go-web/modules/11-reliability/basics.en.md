@@ -406,7 +406,7 @@ All fifty are served, but the last ones wait half a second. A queue does not inc
 - A deadline works only if everybody listens to it.
 - A stop is a part of normal work and not an accident.
 
-**Next:** to choose limits you have to see what is going on: [module 12](../../overview.en.md).
+**Next:** to choose limits you have to see what is going on: [module 12](../12-observability/overview.en.md).
 
 ## Related materials
 

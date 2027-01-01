@@ -237,7 +237,7 @@ The very first access to `order.lines` gives the `MissingGreenlet` error.
 - Relationships are loaded in advance.
 - `expire_on_commit=False` removes hidden queries.
 
-**Next:** how to check code with a database without tests disturbing each other: [module 10](../../overview.en.md).
+**Next:** how to check code with a database without tests disturbing each other: [module 10](../10-testing/overview.en.md).
 
 ## Related materials
 

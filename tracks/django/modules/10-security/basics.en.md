@@ -203,7 +203,7 @@ With ordinary names the results coincide: the error is invisible in tests until 
 - Django protects until the protection is bypassed.
 - Object permissions and the meaning of values are checked by you.
 
-**Next:** why a page makes a hundred queries: [module 11](../../overview.en.md).
+**Next:** why a page makes a hundred queries: [module 11](../11-orm-performance/overview.en.md).
 
 ## Related materials
 

@@ -116,8 +116,8 @@ true sql: no rows in result set
 |---|---|
 | Переносимый код, любая СУБД | `database/sql` |
 | Только PostgreSQL, нужны его возможности | [pgx](../02-pgx/overview.ru.md) |
-| Много однотипных запросов | sqlc ([модуль 05](../../overview.ru.md)) |
-| Модели и связи без SQL | GORM ([модуль 06](../../overview.ru.md)) |
+| Много однотипных запросов | sqlc ([модуль 05](../05-sqlc/overview.ru.md)) |
+| Модели и связи без SQL | GORM ([модуль 06](../06-gorm/overview.ru.md)) |
 
 ## Уровни материала
 

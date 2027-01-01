@@ -217,7 +217,7 @@ A client can name someone else as the author. Such a field is declared in `read_
 - A viewset and a router remove repetition.
 - Permissions and visible fields are given explicitly.
 
-**Next:** how to check views and an API automatically: [module 08](../../overview.en.md).
+**Next:** how to check views and an API automatically: [module 08](../08-testing/overview.en.md).
 
 ## Related materials
 

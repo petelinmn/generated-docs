@@ -367,7 +367,7 @@ The query goes over another connection, outside the transaction: it does not see
 - A transaction belongs to an operation.
 - Errors are translated at the border of a package.
 
-**Next:** one and the same tea is read a thousand times a minute. How not to ask the database every time: [module 11](../../overview.en.md).
+**Next:** one and the same tea is read a thousand times a minute. How not to ask the database every time: [module 11](../11-redis-and-caching/overview.en.md).
 
 ## Related materials
 

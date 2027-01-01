@@ -77,3 +77,4 @@ int64 (4,) float64
 - [Анализ данных на Python](../../../python/modules/21-data-analysis/overview.ru.md)
 - [Производительность Python](../../../python/modules/18-performance/overview.ru.md)
 - [Машинное обучение](../../../machine-learning/overview.ru.md)
+- [01 · Массивы (NumPy)](../../../numpy/modules/01-arrays/overview.ru.md)

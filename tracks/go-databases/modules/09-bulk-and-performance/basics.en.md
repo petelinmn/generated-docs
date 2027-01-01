@@ -374,7 +374,7 @@ It does not help to find a customer: the database goes by numbers and checks eve
 - `COPY` for volume, `unnest` for flexibility.
 - A plan explains why it is slow.
 
-**Next:** fast queries still have to be arranged so that the rules of the stall do not drown in SQL: [module 10](../../overview.en.md).
+**Next:** fast queries still have to be arranged so that the rules of the stall do not drown in SQL: [module 10](../10-design/overview.en.md).
 
 ## Related materials
 

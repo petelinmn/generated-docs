@@ -113,7 +113,7 @@ true no rows in result set
 |---|---|
 | A service on PostgreSQL | pgx |
 | Several DBMSs or a library expecting `*sql.DB` | [database/sql](../01-database-sql/overview.en.md) |
-| Typed code from SQL | sqlc on top of pgx ([module 05](../../overview.en.md)) |
+| Typed code from SQL | sqlc on top of pgx ([module 05](../05-sqlc/overview.en.md)) |
 
 ## Material levels
 

@@ -100,7 +100,7 @@ true
 |---|---|
 | Скрипт или утилита | клиент client-go |
 | Изучить устройство контроллеров | client-go: informer и очередь |
-| Новый оператор | controller-runtime и Kubebuilder ([модуль 04](../../overview.ru.md)) |
+| Новый оператор | controller-runtime и Kubebuilder ([модуль 04](../04-first-operator/overview.ru.md)) |
 
 ## Уровни материала
 

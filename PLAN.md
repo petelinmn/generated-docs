@@ -108,7 +108,7 @@ flowchart LR
 - [ ] [Rust: системное программирование](tracks/rust-systems/overview.ru.md) — 11 модулей
 - [ ] [Rust и WebAssembly](tracks/rust-wasm/overview.ru.md) — 11 модулей
 - [ ] [Rust: встраиваемые системы](tracks/rust-embedded/overview.ru.md) — 11 модулей
-- [ ] [NumPy](tracks/numpy/overview.ru.md) — 12 модулей
+- [x] [NumPy](tracks/numpy/overview.ru.md) — 12 модулей
 - [ ] [Vue](tracks/vue/overview.ru.md) — 15 модулей
 
 Доделки в существующих треках:

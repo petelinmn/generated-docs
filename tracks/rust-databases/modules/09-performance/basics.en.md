@@ -268,7 +268,7 @@ None: a query runs as a whole or not at all. `ON CONFLICT DO NOTHING` helps.
 - A batch is cheaper than a loop.
 - A plan shows whether an index works.
 
-**Next:** how not to go to the database for the same thing: [module 10](../../overview.en.md).
+**Next:** how not to go to the database for the same thing: [module 10](../10-redis-and-caching/overview.en.md).
 
 ## Related materials
 

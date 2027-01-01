@@ -241,7 +241,7 @@ The log and the response hold `from-proxy`: a ready number is not replaced.
 - Metrics answer "how many", a log "why".
 - Labels take values from a small set.
 
-**Next:** how to build and release a service: [module 12](../../overview.en.md).
+**Next:** how to build and release a service: [module 12](../12-delivery/overview.en.md).
 
 ## Related materials
 

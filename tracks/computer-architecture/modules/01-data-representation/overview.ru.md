@@ -70,3 +70,4 @@ print(f"{n:08b}", f"{n:02X}")
 - Типы и переполнение в аналитической СУБД: [Типы данных и схема](../../../clickhouse/modules/02-data-types-and-schema/overview.ru.md)
 - C#: [строки и текст в .NET](../../../csharp/modules/02a-strings-and-text/overview.ru.md)
 - Числа: [02b · Справочник чисел и математики .NET](../../../csharp/modules/02b-numeric-types-and-math/overview.ru.md) — переполнение, точность, `decimal`, округление, обобщённая математика
+- [06 · Типы данных (NumPy)](../../../numpy/modules/06-dtypes/overview.ru.md)

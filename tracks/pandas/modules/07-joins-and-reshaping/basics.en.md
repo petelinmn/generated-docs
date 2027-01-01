@@ -242,7 +242,7 @@ There is no pair: keys are compared exactly. First `str.strip().str.lower()`.
 - The uniqueness of a key must be checked.
 - Calculate in the long form, show in the wide one.
 
-**Next:** data with dates: weeks, months, time zones: [module 08](../../overview.en.md).
+**Next:** data with dates: weeks, months, time zones: [module 08](../08-time-series/overview.en.md).
 
 ## Related materials
 

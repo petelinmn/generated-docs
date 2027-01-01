@@ -216,7 +216,7 @@ Nothing noticeable: `only` lists what is needed, `defer` what is not. Access to 
 - The needed columns and ready sums instead of whole objects.
 - The new fetch mode removes N+1 without listing fields.
 
-**Next:** what to do with work that cannot be made faster: [module 12](../../overview.en.md).
+**Next:** what to do with work that cannot be made faster: [module 12](../12-async-and-tasks/overview.en.md).
 
 ## Related materials
 

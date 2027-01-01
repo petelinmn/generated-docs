@@ -27,7 +27,7 @@ updated: 2026-12-31
 | `WithScheme` | известные типы |
 | `WithObjects`, `WithLists`, `WithRuntimeObjects` | исходные объекты |
 | `WithStatusSubresource` | типы с подресурсом `status` |
-| `WithIndex` | индекс для `MatchingFields` ([модуль 11](../../overview.ru.md)) |
+| `WithIndex` | индекс для `MatchingFields` ([модуль 11](../11-performance-and-ha/overview.ru.md)) |
 | `WithInterceptorFuncs` | подмена запросов |
 | `WithRESTMapper` | соответствие видов и ресурсов |
 

@@ -351,7 +351,7 @@ It changes only the `status` subresource, which is a separate permission. `spec`
 
 ## Next
 
-The checks in this module were run by hand. How to turn them into tests that run on every change is covered in [module 09](../../overview.en.md).
+The checks in this module were run by hand. How to turn them into tests that run on every change is covered in [module 09](../09-testing/overview.en.md).
 
 ## Related materials
 

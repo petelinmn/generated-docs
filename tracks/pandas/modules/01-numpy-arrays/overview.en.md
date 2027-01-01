@@ -77,3 +77,4 @@ int64 (4,) float64
 - [Data analysis in Python](../../../python/modules/21-data-analysis/overview.en.md)
 - [Python performance](../../../python/modules/18-performance/overview.en.md)
 - [Machine learning](../../../machine-learning/overview.en.md)
+- [01 · Arrays (NumPy)](../../../numpy/modules/01-arrays/overview.en.md)

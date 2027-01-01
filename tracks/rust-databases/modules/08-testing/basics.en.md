@@ -170,7 +170,7 @@ Before the test starts, while running the fixture: the `CHECK` fires.
 - `#[sqlx::test]` gives isolation and migrations.
 - Rules without a database are checked separately and fast.
 
-**Next:** why a correct query may be slow: [module 09](../../overview.en.md).
+**Next:** why a correct query may be slow: [module 09](../09-performance/overview.en.md).
 
 ## Related materials
 

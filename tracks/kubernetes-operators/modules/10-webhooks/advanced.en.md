@@ -88,7 +88,7 @@ Ways not to lose data:
 4. Rewrite all objects and remove `v1` from `status.storedVersions`.
 5. Only now stop serving `v1` and delete it.
 
-Step 4 is covered in [module 12](../../overview.en.md).
+Step 4 is covered in [module 12](../12-delivery/overview.en.md).
 
 ## Related materials
 

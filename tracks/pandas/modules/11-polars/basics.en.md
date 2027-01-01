@@ -213,7 +213,7 @@ The file is read whole, `collect` becomes unnecessary, and `explain` disappears:
 - The lazy mode reads only what is needed.
 - There is no index, the order of groups is not promised.
 
-**Next:** a calculation is right while the data is right. How to check it every day: [module 12](../../overview.en.md).
+**Next:** a calculation is right while the data is right. How to check it every day: [module 12](../12-reliable-pipelines/overview.en.md).
 
 ## Related materials
 

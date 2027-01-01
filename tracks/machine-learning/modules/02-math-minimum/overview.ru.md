@@ -56,3 +56,4 @@ w -= learning_rate * gradient
 
 - Раньше: [01 · Что такое машинное обучение](../01-what-is-machine-learning/overview.ru.md)
 - Дальше: [03 · Подготовка данных](../03-data-preparation/overview.ru.md)
+- [08 · Линейная алгебра (NumPy)](../../../numpy/modules/08-linear-algebra/overview.ru.md)

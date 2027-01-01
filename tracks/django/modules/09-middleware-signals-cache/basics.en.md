@@ -205,7 +205,7 @@ The default lifetime is used, 300 seconds. Forever is `timeout=None`.
 - `get_or_set` computes a value only on a miss.
 - A cache without dropping shows old data until the end of its lifetime.
 
-**Next:** which middleware protects a site: [module 10](../../overview.en.md).
+**Next:** which middleware protects a site: [module 10](../10-security/overview.en.md).
 
 ## Related materials
 

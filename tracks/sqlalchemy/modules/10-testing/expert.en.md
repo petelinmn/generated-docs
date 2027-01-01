@@ -64,7 +64,7 @@ python race.py
 sold: 5 refused: 3 left: 0
 ```
 
-Eight buyers, five packs: exactly five are sold. Remove `with_for_update=True`, and two read the same remainder and write the same number, while more than five packs are sold. The `CHECK` constraint does not notice this: the remainder does not become negative. Locks are the topic of [module 12](../../overview.en.md).
+Eight buyers, five packs: exactly five are sold. Remove `with_for_update=True`, and two read the same remainder and write the same number, while more than five packs are sold. The `CHECK` constraint does not notice this: the remainder does not become negative. Locks are the topic of [module 12](../12-concurrency/overview.en.md).
 
 ## Running in parallel
 

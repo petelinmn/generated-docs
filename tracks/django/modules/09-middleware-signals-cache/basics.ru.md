@@ -205,7 +205,7 @@ print(response.status_code, response["X-Request-Id"], response.content.decode())
 - `get_or_set` вычисляет значение только при промахе.
 - Кэш без сброса показывает старое до конца срока.
 
-**Дальше:** какие middleware защищают сайт — [модуль 10](../../overview.ru.md).
+**Дальше:** какие middleware защищают сайт — [модуль 10](../10-security/overview.ru.md).
 
 ## Связанные материалы
 

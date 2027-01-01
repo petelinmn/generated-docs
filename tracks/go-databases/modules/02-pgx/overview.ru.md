@@ -113,7 +113,7 @@ true no rows in result set
 |---|---|
 | Сервис на PostgreSQL | pgx |
 | Несколько СУБД или библиотека, ждущая `*sql.DB` | [database/sql](../01-database-sql/overview.ru.md) |
-| Типизированный код из SQL | sqlc поверх pgx ([модуль 05](../../overview.ru.md)) |
+| Типизированный код из SQL | sqlc поверх pgx ([модуль 05](../05-sqlc/overview.ru.md)) |
 
 ## Уровни материала
 

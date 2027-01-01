@@ -79,3 +79,4 @@ total: 4400
 - [01 · Массивы NumPy](../01-numpy-arrays/overview.ru.md)
 - [Анализ данных на Python](../../../python/modules/21-data-analysis/overview.ru.md)
 - [Трек SQL](../../../sql/overview.ru.md)
+- [12 · Связь с другими инструментами (NumPy)](../../../numpy/modules/12-interop/overview.ru.md)

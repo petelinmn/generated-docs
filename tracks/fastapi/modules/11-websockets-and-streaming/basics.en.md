@@ -196,7 +196,7 @@ FastAPI cancels the generator at the nearest `await`: the code in `finally` runs
 - WebSocket is a loop of receiving and sending.
 - A broken connection is an ordinary event and not an accident.
 
-**Next:** what happens beneath these functions: [module 12](../../overview.en.md).
+**Next:** what happens beneath these functions: [module 12](../12-asgi-internals/overview.en.md).
 
 ## Related materials
 

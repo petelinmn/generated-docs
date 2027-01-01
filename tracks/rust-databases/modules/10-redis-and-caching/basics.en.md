@@ -219,7 +219,7 @@ No: only the code invalidates. The lifetime limits the damage.
 - A lifetime is mandatory, invalidation follows a change.
 - For decisions about money and stock the database is asked.
 
-**Next:** what to do when the database itself does not answer: [module 11](../../overview.en.md).
+**Next:** what to do when the database itself does not answer: [module 11](../11-reliability/overview.en.md).
 
 ## Related materials
 

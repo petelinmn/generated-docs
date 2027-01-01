@@ -100,7 +100,7 @@ true
 |---|---|
 | A script or utility | a client-go client |
 | Learning how controllers work | client-go: informer and queue |
-| A new operator | controller-runtime and Kubebuilder ([module 04](../../overview.en.md)) |
+| A new operator | controller-runtime and Kubebuilder ([module 04](../04-first-operator/overview.en.md)) |
 
 ## Material levels
 

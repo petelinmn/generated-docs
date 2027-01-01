@@ -221,7 +221,7 @@ No: the code compares the name with the list. Without this check the token would
 - A signature protects from forging but not from reading.
 - The check lives in one dependency.
 
-**Next:** how to check all this automatically: [module 09](../../overview.en.md).
+**Next:** how to check all this automatically: [module 09](../09-testing/overview.en.md).
 
 ## Related materials
 

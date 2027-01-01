@@ -321,7 +321,7 @@ It is created: the generator checks types and not `minimum`. This is fixed in [a
 - The generator takes over parsing, types and the client.
 - The compiler checks completeness but not constraints on values.
 
-**Next:** the created client uses `http.Client`. How to set it up so that someone else's failure does not become yours: [module 08](../../overview.en.md).
+**Next:** the created client uses `http.Client`. How to set it up so that someone else's failure does not become yours: [module 08](../08-http-client/overview.en.md).
 
 ## Related materials
 

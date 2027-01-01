@@ -70,3 +70,4 @@ print(f"{n:08b}", f"{n:02X}")
 - Types and overflow in an analytical DBMS: [Data types and schema](../../../clickhouse/modules/02-data-types-and-schema/overview.en.md)
 - C#: [strings and text in .NET](../../../csharp/modules/02a-strings-and-text/overview.en.md)
 - Numbers: [02b · .NET numbers and math reference](../../../csharp/modules/02b-numeric-types-and-math/overview.en.md) — overflow, precision, `decimal`, rounding, generic math
+- [06 · Data types (NumPy)](../../../numpy/modules/06-dtypes/overview.en.md)

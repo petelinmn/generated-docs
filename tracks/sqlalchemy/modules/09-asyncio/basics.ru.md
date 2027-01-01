@@ -237,7 +237,7 @@ RuntimeWarning: Enable tracemalloc to get the object allocation traceback
 - Связи загружаются заранее.
 - `expire_on_commit=False` избавляет от скрытых запросов.
 
-**Дальше:** как проверять код с базой, не мешая тестам друг другу, — [модуль 10](../../overview.ru.md).
+**Дальше:** как проверять код с базой, не мешая тестам друг другу, — [модуль 10](../10-testing/overview.ru.md).
 
 ## Связанные материалы
 

@@ -88,3 +88,4 @@ south  book          1    2      12.00
 - [clickhouse-connect — the Python ClickHouse client](../../../clickhouse/libraries/clickhouse-connect/overview.en.md)
 - [02 · Series and DataFrame (pandas)](../../../pandas/modules/02-series-and-dataframe/overview.en.md)
 - [09 · Visualization (pandas)](../../../pandas/modules/09-visualization/overview.en.md)
+- [01 · Arrays (NumPy)](../../../numpy/modules/01-arrays/overview.en.md)

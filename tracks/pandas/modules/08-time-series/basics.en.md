@@ -198,7 +198,7 @@ There are no gaps, but the first values are computed from fewer days.
 - The format is given explicitly.
 - Equal days of the week are compared.
 
-**Next:** a trend is easier to see than to read in a table: [module 09](../../overview.en.md).
+**Next:** a trend is easier to see than to read in a table: [module 09](../09-visualization/overview.en.md).
 
 ## Related materials
 

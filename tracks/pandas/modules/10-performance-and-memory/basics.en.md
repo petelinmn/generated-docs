@@ -230,7 +230,7 @@ The first is tens of times slower: the function is called a million times.
 - Types reduce memory several times.
 - Parquet is better than CSV for intermediate files.
 
-**Next:** a library that rearranges the steps itself and uses all cores: [module 11](../../overview.en.md).
+**Next:** a library that rearranges the steps itself and uses all cores: [module 11](../11-polars/overview.en.md).
 
 ## Related materials
 

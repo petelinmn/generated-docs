@@ -477,7 +477,7 @@ No. The pass would occupy a worker by waiting. When the cache is updated, the ev
 
 ## Next
 
-The operator is tested, secured and ready for load. What remains is to deliver it to a cluster and to upgrade it without breaking running shops, see [module 12](../../overview.en.md).
+The operator is tested, secured and ready for load. What remains is to deliver it to a cluster and to upgrade it without breaking running shops, see [module 12](../12-delivery/overview.en.md).
 
 ## Related materials
 

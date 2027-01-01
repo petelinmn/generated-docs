@@ -610,7 +610,7 @@ The same object with `image` as one string: the server called the conversion.
 
 ## Next
 
-The webhook and the operator read a cache, while shops grow to thousands. What happens to memory and speed, and how to run two instances that do not fight over objects, is covered in [module 11](../../overview.en.md).
+The webhook and the operator read a cache, while shops grow to thousands. What happens to memory and speed, and how to run two instances that do not fight over objects, is covered in [module 11](../11-performance-and-ha/overview.en.md).
 
 ## Related materials
 

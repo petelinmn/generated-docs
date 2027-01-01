@@ -267,7 +267,7 @@ They start influencing each other, and order numbers become random.
 - Building the application is separated from running it.
 - External systems are passed from outside.
 
-**Next:** how a service survives overload and a restart: [module 10](../../overview.en.md).
+**Next:** how a service survives overload and a restart: [module 10](../10-reliability/overview.en.md).
 
 ## Related materials
 

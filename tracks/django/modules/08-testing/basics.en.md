@@ -227,7 +227,7 @@ No: the database is rolled back, and `setUpTestData` gives every test a copy of 
 - The client checks the whole path of a request.
 - Refusals are checked just like success.
 
-**Next:** what happens to a request before the view: [module 09](../../overview.en.md).
+**Next:** what happens to a request before the view: [module 09](../09-middleware-signals-cache/overview.en.md).
 
 ## Related materials
 

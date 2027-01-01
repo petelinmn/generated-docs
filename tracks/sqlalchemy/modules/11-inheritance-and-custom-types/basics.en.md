@@ -288,7 +288,7 @@ An error: `No such polymorphic_identity 'cup' is defined`. SQLAlchemy does not k
 - A custom type hides the storage format.
 - A hybrid describes a calculation once.
 
-**Next:** two people change one row at the same time: [module 12](../../overview.en.md).
+**Next:** two people change one row at the same time: [module 12](../12-concurrency/overview.en.md).
 
 ## Related materials
 
