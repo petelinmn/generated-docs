@@ -142,3 +142,69 @@ updated: 2027-01-01
 <!-- match: `OriginalDefinition` -->
 
 Исходное объявление обобщённого типа или метода без подставленных типов. [Подробнее](modules/03-semantic-model/expert.ru.md)
+
+## CodeFixProvider
+
+<!-- match: `CodeFixProvider` -->
+
+Расширение, которое предлагает готовую правку для диагностики. [Подробнее](modules/06-code-fixes/basics.ru.md)
+
+## CodeAction
+
+<!-- match: `CodeAction` -->
+
+Действие в меню редактора: название и функция, создающая изменение. [Подробнее](modules/06-code-fixes/basics.ru.md)
+
+## Workspace
+
+<!-- match: `Workspace`, `AdhocWorkspace`, `MSBuildWorkspace` -->
+
+Хранит решение с проектами и документами и принимает изменения. [Подробнее](modules/06-code-fixes/expert.ru.md)
+
+## Simplifier
+
+<!-- match: `Simplifier` -->
+
+Сокращает полные имена и лишние скобки в помеченных узлах. [Подробнее](modules/06-code-fixes/advanced.ru.md)
+
+## FixAllProvider
+
+<!-- match: `FixAllProvider`, `BatchFixer` -->
+
+Применяет исправление ко всем местам документа, проекта или решения. [Подробнее](modules/06-code-fixes/advanced.ru.md)
+
+## equivalenceKey
+
+<!-- match: `equivalenceKey` -->
+
+Строка, по которой «исправить всё» узнаёт одинаковый вид правки. [Подробнее](modules/06-code-fixes/advanced.ru.md)
+
+## Анализатор
+
+<!-- match: `DiagnosticAnalyzer`, анализатор, анализатора, анализаторы, анализаторов -->
+
+Расширение компилятора, которое проверяет код и сообщает диагностики. [Подробнее](modules/05-analyzers/basics.ru.md)
+
+## DiagnosticDescriptor
+
+<!-- match: `DiagnosticDescriptor` -->
+
+Описание правила: код, название, текст, категория и важность. [Подробнее](modules/05-analyzers/basics.ru.md)
+
+## .editorconfig
+
+<!-- match: `.editorconfig` -->
+
+Файл настроек редактора и правил анализа; действует на папку и вложенные. [Подробнее](modules/05-analyzers/basics.ru.md)
+
+## AD0001
+
+<!-- match: `AD0001` -->
+
+Предупреждение компилятора об исключении внутри анализатора. [Подробнее](modules/05-analyzers/expert.ru.md)
+
+## AdditionalFiles
+
+<!-- match: `AdditionalFiles` -->
+
+Файлы проекта, которые передаются анализаторам и генераторам. [Подробнее](modules/05-analyzers/advanced.ru.md)

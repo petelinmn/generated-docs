@@ -142,3 +142,69 @@ A description of the meaning of code after binding, the same for different notat
 <!-- match: `OriginalDefinition` -->
 
 The original declaration of a generic type or method without substituted types. [More](modules/03-semantic-model/expert.en.md)
+
+## CodeFixProvider
+
+<!-- match: `CodeFixProvider` -->
+
+An extension that offers a ready edit for a diagnostic. [More](modules/06-code-fixes/basics.en.md)
+
+## CodeAction
+
+<!-- match: `CodeAction` -->
+
+An action in the menu of an editor: a title and a function that creates a change. [More](modules/06-code-fixes/basics.en.md)
+
+## Workspace
+
+<!-- match: `Workspace`, `AdhocWorkspace`, `MSBuildWorkspace` -->
+
+Keeps a solution with projects and documents and accepts changes. [More](modules/06-code-fixes/expert.en.md)
+
+## Simplifier
+
+<!-- match: `Simplifier` -->
+
+Shortens full names and superfluous parentheses in marked nodes. [More](modules/06-code-fixes/advanced.en.md)
+
+## FixAllProvider
+
+<!-- match: `FixAllProvider`, `BatchFixer` -->
+
+Applies a fix to all places of a document, a project or a solution. [More](modules/06-code-fixes/advanced.en.md)
+
+## equivalenceKey
+
+<!-- match: `equivalenceKey` -->
+
+A string by which "fix all" recognises the same kind of edit. [More](modules/06-code-fixes/advanced.en.md)
+
+## Analyzer
+
+<!-- match: `DiagnosticAnalyzer`, analyzer, analyzers -->
+
+An extension of the compiler that checks code and reports diagnostics. [More](modules/05-analyzers/basics.en.md)
+
+## DiagnosticDescriptor
+
+<!-- match: `DiagnosticDescriptor` -->
+
+The description of a rule: an id, a title, a text, a category and a severity. [More](modules/05-analyzers/basics.en.md)
+
+## .editorconfig
+
+<!-- match: `.editorconfig` -->
+
+A file of editor settings and analysis rules; it applies to a folder and the nested ones. [More](modules/05-analyzers/basics.en.md)
+
+## AD0001
+
+<!-- match: `AD0001` -->
+
+A compiler warning about an exception inside an analyzer. [More](modules/05-analyzers/expert.en.md)
+
+## AdditionalFiles
+
+<!-- match: `AdditionalFiles` -->
+
+Files of a project that are passed to analyzers and generators. [More](modules/05-analyzers/advanced.en.md)

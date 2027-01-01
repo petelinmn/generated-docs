@@ -246,7 +246,7 @@ The former text: the method returned a new tree, and it was thrown away.
 - One place is `ReplaceNode`, many is `ReplaceNodes`, a rule is `CSharpSyntaxRewriter`.
 - A new node comes from a text through `Parse…`.
 
-**Next:** the program is run by hand, while a rule has to work as the code is being written. For that it is turned into an analyzer: [module 05](../../overview.en.md).
+**Next:** the program is run by hand, while a rule has to work as the code is being written. For that it is turned into an analyzer: [module 05](../05-analyzers/overview.en.md).
 
 ## Related materials
 

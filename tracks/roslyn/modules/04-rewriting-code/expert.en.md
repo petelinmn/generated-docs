@@ -88,7 +88,7 @@ A `SyntaxAnnotation` is an invisible mark of a node. It survives replacements an
 | `RenameAnnotation.Create()` | the IDE offers to enter a name |
 | your own | your next pass |
 
-Formatting and simplification are in the Workspaces package; their work is shown in [module 06](../../overview.en.md).
+Formatting and simplification are in the Workspaces package; their work is shown in [module 06](../06-code-fixes/overview.en.md).
 
 ## Reference of methods
 
