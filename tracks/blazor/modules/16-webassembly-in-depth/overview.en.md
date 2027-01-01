@@ -62,3 +62,4 @@ In WebAssembly these are `True` and `WebAssembly`.
 - Prerequisites: [08 · Render modes](../08-render-modes/overview.en.md), [11 · JavaScript interop](../11-js-interop/overview.en.md)
 - Next: [17 · Interactive Server in depth](../17-interactive-server-in-depth/overview.en.md)
 - [JavaScript: modules](../../../javascript/overview.en.md)
+- [01 · The WebAssembly model (Rust Wasm)](../../../rust-wasm/modules/01-wasm-model/overview.en.md)

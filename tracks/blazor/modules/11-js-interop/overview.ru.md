@@ -63,3 +63,4 @@ Blazor не заменяет всё API браузера, поэтому C# ум
 - [JavaScript](../../../javascript/overview.ru.md)
 - [14 · Тестирование компонентов Blazor](../14-testing-bunit/overview.ru.md)
 - [16 · Blazor WebAssembly подробно](../16-webassembly-in-depth/overview.ru.md)
+- [03 · wasm-bindgen (Rust Wasm)](../../../rust-wasm/modules/03-wasm-bindgen/overview.ru.md)

@@ -55,3 +55,4 @@ requestAnimationFrame(() => box.style.transform = 'translateX(100px)');
 
 - Before: [01 · How a page works](../01-how-a-page-works/overview.en.md), [04 · Box model](../04-box-model-and-flow/overview.en.md)
 - Next: [10 · Resource loading](../10-resource-loading/overview.en.md)
+- [04 · Web APIs (Rust Wasm)](../../../rust-wasm/modules/04-web-apis/overview.en.md)

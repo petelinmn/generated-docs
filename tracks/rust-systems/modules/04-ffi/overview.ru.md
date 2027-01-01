@@ -91,3 +91,4 @@ true
 - [Безопасные обёртки](../03-safe-abstractions/overview.ru.md)
 - [Интерфейсы ОС](../08-os-interfaces/overview.ru.md)
 - [Вызов нативного кода из .NET](../../../csharp/modules/20a-interop-and-unsafe/overview.ru.md)
+- [07 · Компонентная модель (Rust Wasm)](../../../rust-wasm/modules/07-component-model/overview.ru.md)

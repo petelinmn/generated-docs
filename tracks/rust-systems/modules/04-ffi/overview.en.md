@@ -91,3 +91,4 @@ true
 - [Safe abstractions](../03-safe-abstractions/overview.en.md)
 - [OS interfaces](../08-os-interfaces/overview.en.md)
 - [Calling native code from .NET](../../../csharp/modules/20a-interop-and-unsafe/overview.en.md)
+- [07 · The component model (Rust Wasm)](../../../rust-wasm/modules/07-component-model/overview.en.md)

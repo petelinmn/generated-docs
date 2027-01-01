@@ -9,7 +9,7 @@ tags: [rust, webassembly, wasm-bindgen, wasi]
 versions: "Rust 1.101, wasm-bindgen 0.2, WASI"
 default_level: 4
 status: draft
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Rust and WebAssembly
@@ -25,6 +25,8 @@ WebAssembly is a portable binary format that runs in the browser and in standalo
 ## How to read the track
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is price and discount calculation of an online shop, shared by the browser and the server.
+
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
 
 ## Environment
 

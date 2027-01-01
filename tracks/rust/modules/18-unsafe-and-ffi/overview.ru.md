@@ -94,3 +94,4 @@ fn main() {
 - [10 · Pin и самоссылки (Rust async)](../../../rust-async/modules/10-pin-and-self-references/overview.ru.md)
 - [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.ru.md)
 - [02 · Сырые указатели (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.ru.md)
+- [02 · Первый модуль в браузере (Rust Wasm)](../../../rust-wasm/modules/02-first-module/overview.ru.md)

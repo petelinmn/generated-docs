@@ -62,3 +62,4 @@ Blazor WebAssembly выполняет .NET прямо в браузере. Пр�
 - Пререквизиты: [08 · Режимы рендеринга](../08-render-modes/overview.ru.md), [11 · JavaScript interop](../11-js-interop/overview.ru.md)
 - Дальше: [17 · Interactive Server подробно](../17-interactive-server-in-depth/overview.ru.md)
 - [JavaScript: модули](../../../javascript/overview.ru.md)
+- [01 · Модель WebAssembly (Rust Wasm)](../../../rust-wasm/modules/01-wasm-model/overview.ru.md)

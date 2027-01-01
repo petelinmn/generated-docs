@@ -63,3 +63,4 @@ Blazor does not replace the whole browser API, so C# can call JavaScript and Jav
 - [JavaScript](../../../javascript/overview.en.md)
 - [14 · Testing Blazor components](../14-testing-bunit/overview.en.md)
 - [16 · Blazor WebAssembly in depth](../16-webassembly-in-depth/overview.en.md)
+- [03 · wasm-bindgen (Rust Wasm)](../../../rust-wasm/modules/03-wasm-bindgen/overview.en.md)

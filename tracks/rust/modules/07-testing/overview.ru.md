@@ -96,3 +96,4 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - [Проектирование для тестируемости](../../../software-design/modules/14-designing-for-testability/overview.ru.md)
 - [09 · Тестирование асинхронного кода (Rust async)](../../../rust-async/modules/09-testing-async/overview.ru.md)
 - [08 · Тестирование утилит (Rust CLI)](../../../rust-cli/modules/08-testing/overview.ru.md)
+- [10 · Тестирование и отладка (Rust Wasm)](../../../rust-wasm/modules/10-testing-and-debugging/overview.ru.md)

@@ -85,3 +85,4 @@ wrong: false
 - [Middleware](../03-middleware/overview.en.md)
 - [Authentication and security (Go)](../../../go-web/modules/06-authentication/overview.en.md)
 - [The runtime and tasks (Rust async)](../../../rust-async/modules/02-runtime-and-tasks/overview.en.md)
+- [05 · UI frameworks (Rust Wasm)](../../../rust-wasm/modules/05-frameworks/overview.en.md)

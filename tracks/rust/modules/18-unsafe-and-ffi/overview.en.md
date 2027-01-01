@@ -94,3 +94,4 @@ fn main() {
 - [10 · Pin and self-references (Rust async)](../../../rust-async/modules/10-pin-and-self-references/overview.en.md)
 - [04 · FFI (Rust systems)](../../../rust-systems/modules/04-ffi/overview.en.md)
 - [02 · Raw pointers (Rust systems)](../../../rust-systems/modules/02-raw-pointers/overview.en.md)
+- [02 · The first module in a browser (Rust Wasm)](../../../rust-wasm/modules/02-first-module/overview.en.md)

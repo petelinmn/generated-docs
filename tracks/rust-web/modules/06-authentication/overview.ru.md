@@ -85,3 +85,4 @@ wrong: false
 - [Middleware](../03-middleware/overview.ru.md)
 - [Аутентификация и безопасность (Go)](../../../go-web/modules/06-authentication/overview.ru.md)
 - [Среда выполнения и задачи (Rust async)](../../../rust-async/modules/02-runtime-and-tasks/overview.ru.md)
+- [05 · Фреймворки интерфейса (Rust Wasm)](../../../rust-wasm/modules/05-frameworks/overview.ru.md)
