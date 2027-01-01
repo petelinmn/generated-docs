@@ -78,3 +78,4 @@ using (var span = source.StartActivity("PlaceOrder"))     // null when nobody li
 - [Логи и конфигурация в Go](../../../golang/modules/14-logging-and-configuration/overview.ru.md)
 - Безопасность приложений: [Логи и обработка ошибок](../../../application-security/modules/13-logging-and-errors/overview.ru.md)
 - ASP.NET Core: [Развёртывание и наблюдаемость](../../../aspnet-core/modules/19-deployment-and-observability/overview.ru.md)
+- [.NET изнутри: инструменты диагностики](../../../dotnet-internals/modules/10-diagnostics-tools/overview.ru.md)

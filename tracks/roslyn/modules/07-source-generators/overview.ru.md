@@ -96,3 +96,4 @@ static class ShopInfo { public const string Name = "Tea shop"; }
 - [03 · Семантическая модель](../03-semantic-model/overview.ru.md)
 - [05 · Анализаторы](../05-analyzers/overview.ru.md)
 - [C#: отражение и генераторы](../../../csharp/modules/20-reflection-and-source-generators/overview.ru.md)
+- [.NET изнутри: Native AOT и обрезка](../../../dotnet-internals/modules/11-native-aot-and-trimming/overview.ru.md)

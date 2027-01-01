@@ -141,7 +141,7 @@ The conclusion: **allocating is cheap, keeping is expensive**. The worst are "mi
 
 ## How much it cost
 
-`GC.CollectionCount(n)` is the number of collections of generation `n` and higher, `GC.GetTotalPauseDuration()` is the sum of pauses since the start. From outside `dotnet-counters` shows the same, see [module 10](../../overview.en.md#roadmap).
+`GC.CollectionCount(n)` is the number of collections of generation `n` and higher, `GC.GetTotalPauseDuration()` is the sum of pauses since the start. From outside `dotnet-counters` shows the same, see [module 10](../10-diagnostics-tools/overview.en.md).
 
 Pauses up to 5% of the time usually go unnoticed. More than 10% is a reason to look for the cause.
 

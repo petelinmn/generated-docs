@@ -205,7 +205,7 @@ The calling thread: until the first `await` everything is ordinary.
 - Any free thread continues.
 - An exception is kept in the task until `await`.
 
-**Next:** exceptions may be expensive, and some cannot be caught, see [module 09](../../overview.en.md#roadmap).
+**Next:** exceptions may be expensive, and some cannot be caught, see [module 09](../09-exceptions-and-stacks/overview.en.md).
 
 ## Related materials
 

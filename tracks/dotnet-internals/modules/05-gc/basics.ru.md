@@ -141,7 +141,7 @@ cycle of two objects: alive False
 
 ## Сколько это стоило
 
-`GC.CollectionCount(n)` — число сборок поколения `n` и выше, `GC.GetTotalPauseDuration()` — сумма пауз с начала работы. Снаружи то же показывает `dotnet-counters`, о нём — [модуль 10](../../overview.ru.md#дорожная-карта).
+`GC.CollectionCount(n)` — число сборок поколения `n` и выше, `GC.GetTotalPauseDuration()` — сумма пауз с начала работы. Снаружи то же показывает `dotnet-counters`, о нём — [модуль 10](../10-diagnostics-tools/overview.ru.md).
 
 Пауз до 5% времени обычно не замечают. Больше 10% — повод искать причину.
 

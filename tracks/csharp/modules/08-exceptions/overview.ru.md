@@ -84,3 +84,4 @@ finally
 - [Ошибки в интерфейсе Blazor](../../../blazor/modules/13-error-handling-and-logging/overview.ru.md)
 - ASP.NET Core: [Обработка ошибок](../../../aspnet-core/modules/08-error-handling/overview.ru.md)
 - Справочник: [08a · Справочник исключений и обработки ошибок .NET](../08a-exceptions-catalog/overview.ru.md)
+- [.NET изнутри: исключения и стек](../../../dotnet-internals/modules/09-exceptions-and-stacks/overview.ru.md)

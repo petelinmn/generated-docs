@@ -256,3 +256,63 @@ Data of a logical chain of calls that moves between threads; `AsyncLocal` rests 
 <!-- match: runtime async -->
 
 The .NET 11 mode in which the runtime itself manages stopping and continuing `async` methods. [More](modules/08-async-internals/expert.en.md)
+
+## Stack unwinding
+
+<!-- match: unwinding -->
+
+The second pass of an exception: methods end one after another, `finally` blocks run. [More](modules/09-exceptions-and-stacks/basics.en.md)
+
+## Exception filter
+
+<!-- match: `when` filter, filter -->
+
+The `when` condition of a `catch`; runs before the stack is unwound. [More](modules/09-exceptions-and-stacks/basics.en.md)
+
+## Crash dump
+
+<!-- match: crash dump -->
+
+A copy of memory the runtime saves when a process crashes. [More](modules/09-exceptions-and-stacks/expert.en.md)
+
+## EventPipe
+
+<!-- match: EventPipe -->
+
+The runtime mechanism that passes events and stacks to tools on any system. [More](modules/10-diagnostics-tools/expert.en.md)
+
+## Trace
+
+<!-- match: trace -->
+
+A record of a program's events and stacks over several seconds. [More](modules/10-diagnostics-tools/basics.en.md)
+
+## Runtime counter
+
+<!-- match: counters, counter -->
+
+A number the runtime updates constantly: load, allocations, pauses. [More](modules/10-diagnostics-tools/basics.en.md)
+
+## Diagnostic port
+
+<!-- match: diagnostic port -->
+
+The channel through which tools connect to a .NET process. [More](modules/10-diagnostics-tools/expert.en.md)
+
+## Trimming
+
+<!-- match: trimming -->
+
+Removing the code that cannot be reached from the entry point. [More](modules/11-native-aot-and-trimming/basics.en.md)
+
+## Native AOT
+
+<!-- match: Native AOT, AOT -->
+
+Compiling a .NET program into a native executable before the start, without the JIT. [More](modules/11-native-aot-and-trimming/basics.en.md)
+
+## False trail
+
+<!-- match: false trail, false trails -->
+
+A striking sign that is not connected with the reason of an accident. [More](modules/12-investigations/advanced.en.md)

@@ -134,7 +134,7 @@ Number = 1001
 City = Omsk
 ```
 
-В [Native AOT](../../overview.ru.md#дорожная-карта) машинный код создать во время работы нельзя, поэтому новые библиотеки переходят на [генераторы исходного кода](../../../roslyn/modules/07-source-generators/overview.ru.md).
+В [Native AOT](../11-native-aot-and-trimming/overview.ru.md) машинный код создать во время работы нельзя, поэтому новые библиотеки переходят на [генераторы исходного кода](../../../roslyn/modules/07-source-generators/overview.ru.md).
 
 ## Типичные ошибки
 

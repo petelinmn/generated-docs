@@ -96,3 +96,4 @@ static class ShopInfo { public const string Name = "Tea shop"; }
 - [03 · The semantic model](../03-semantic-model/overview.en.md)
 - [05 · Analyzers](../05-analyzers/overview.en.md)
 - [C#: reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md)
+- [.NET internals: Native AOT and trimming](../../../dotnet-internals/modules/11-native-aot-and-trimming/overview.en.md)

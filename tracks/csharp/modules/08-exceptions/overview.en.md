@@ -84,3 +84,4 @@ finally
 - [Errors in the Blazor UI](../../../blazor/modules/13-error-handling-and-logging/overview.en.md)
 - ASP.NET Core: [Error handling](../../../aspnet-core/modules/08-error-handling/overview.en.md)
 - Reference: [08a · Exceptions and error handling reference for .NET](../08a-exceptions-catalog/overview.en.md)
+- [.NET internals: exceptions and the stack](../../../dotnet-internals/modules/09-exceptions-and-stacks/overview.en.md)

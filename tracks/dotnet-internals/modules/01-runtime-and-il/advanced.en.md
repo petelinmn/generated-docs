@@ -134,7 +134,7 @@ Number = 1001
 City = Omsk
 ```
 
-In [Native AOT](../../overview.en.md#roadmap) machine code cannot be created at run time, so new libraries move to [source generators](../../../roslyn/modules/07-source-generators/overview.en.md).
+In [Native AOT](../11-native-aot-and-trimming/overview.en.md) machine code cannot be created at run time, so new libraries move to [source generators](../../../roslyn/modules/07-source-generators/overview.en.md).
 
 ## Typical mistakes
 
