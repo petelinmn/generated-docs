@@ -26,6 +26,8 @@ A track about command-line programs in [Rust](../rust/overview.en.md): argument 
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is a utility that manages the catalogue of an online shop.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

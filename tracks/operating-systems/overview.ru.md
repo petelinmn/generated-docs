@@ -69,6 +69,7 @@ updated: 2026-12-28
 - [Внутреннее устройство .NET](../dotnet-internals/overview.ru.md)
 - [Go: конкурентность](../go-concurrency/overview.ru.md)
 - [Rust: системное программирование](../rust-systems/overview.ru.md)
+- [07 · Процессы и сигналы (Rust CLI)](../rust-cli/modules/07-processes-and-signals/overview.ru.md)
 
 ## Источники
 

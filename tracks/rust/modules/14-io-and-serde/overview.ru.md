@@ -103,3 +103,4 @@ User { id: 1, name: "Ann", email: None }
 - [Веб-сервисы на Rust](../15-web-services/overview.ru.md)
 - [02 · Извлекатели и ответы (Rust web)](../../../rust-web/modules/02-extractors-and-responses/overview.ru.md)
 - [07 · Сеть и ввод-вывод (Rust async)](../../../rust-async/modules/07-networking-and-io/overview.ru.md)
+- [03 · Файлы и потоки (Rust CLI)](../../../rust-cli/modules/03-files-and-streams/overview.ru.md)

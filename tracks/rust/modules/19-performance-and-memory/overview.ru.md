@@ -120,3 +120,4 @@ collect a range: 1
 - [Производительность в Python](../../../python/modules/18-performance/overview.ru.md)
 - [11 · Диагностика и производительность (Rust async)](../../../rust-async/modules/11-diagnostics/overview.ru.md)
 - [12 · Производительность и поставка (Rust web)](../../../rust-web/modules/12-delivery/overview.ru.md)
+- [10 · Производительность утилиты (Rust CLI)](../../../rust-cli/modules/10-performance/overview.ru.md)

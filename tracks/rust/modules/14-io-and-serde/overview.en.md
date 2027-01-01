@@ -103,3 +103,4 @@ User { id: 1, name: "Ann", email: None }
 - [Rust web services](../15-web-services/overview.en.md)
 - [02 · Extractors and responses (Rust web)](../../../rust-web/modules/02-extractors-and-responses/overview.en.md)
 - [07 · Networking and I/O (Rust async)](../../../rust-async/modules/07-networking-and-io/overview.en.md)
+- [03 · Files and streams (Rust CLI)](../../../rust-cli/modules/03-files-and-streams/overview.en.md)

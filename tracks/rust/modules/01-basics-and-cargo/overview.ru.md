@@ -82,3 +82,4 @@ zero small medium negative large
 - [Платформа .NET](../../../csharp/modules/01-dotnet-platform/overview.ru.md)
 - [Владение и заимствование в Rust](../02-ownership-and-borrowing/overview.ru.md)
 - [Модули и крейты в Rust](../06-modules-and-crates/overview.ru.md)
+- [01 · Первая утилита (Rust CLI)](../../../rust-cli/modules/01-first-tool/overview.ru.md)

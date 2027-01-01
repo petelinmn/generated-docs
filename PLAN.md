@@ -104,7 +104,7 @@ flowchart LR
 - [ ] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей
 - [x] [Go: конкурентность](tracks/go-concurrency/overview.ru.md) — 11 модулей
 - [ ] [Go: микросервисы](tracks/go-microservices/overview.ru.md) — 11 модулей
-- [ ] [Rust: консольные утилиты](tracks/rust-cli/overview.ru.md) — 11 модулей
+- [x] [Rust: консольные утилиты](tracks/rust-cli/overview.ru.md) — 11 модулей
 - [ ] [Rust: системное программирование](tracks/rust-systems/overview.ru.md) — 11 модулей
 - [ ] [Rust и WebAssembly](tracks/rust-wasm/overview.ru.md) — 11 модулей
 - [ ] [Rust: встраиваемые системы](tracks/rust-embedded/overview.ru.md) — 11 модулей

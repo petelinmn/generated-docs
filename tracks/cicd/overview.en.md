@@ -105,6 +105,7 @@ Modules are generated at detail level **4** by default (theory and self-check, n
 - [gRPC and Protocol Buffers](../grpc-and-protobuf/overview.en.md)
 - [Observability](../observability/overview.en.md)
 - [Unity](../unity/overview.en.md)
+- [11 · Distribution (Rust CLI)](../rust-cli/modules/11-distribution/overview.en.md)
 
 ## Sources
 

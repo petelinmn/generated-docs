@@ -69,6 +69,7 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [.NET internals](../dotnet-internals/overview.en.md)
 - [Go: concurrency](../go-concurrency/overview.en.md)
 - [Rust: systems programming](../rust-systems/overview.en.md)
+- [07 · Processes and signals (Rust CLI)](../rust-cli/modules/07-processes-and-signals/overview.en.md)
 
 ## Sources
 

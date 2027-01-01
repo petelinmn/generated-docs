@@ -105,6 +105,7 @@ CI/CD — практика, при которой каждое изменени�
 - [gRPC и Protocol Buffers](../grpc-and-protobuf/overview.ru.md)
 - [Наблюдаемость](../observability/overview.ru.md)
 - [Unity](../unity/overview.ru.md)
+- [11 · Распространение (Rust CLI)](../rust-cli/modules/11-distribution/overview.ru.md)
 
 ## Источники
 

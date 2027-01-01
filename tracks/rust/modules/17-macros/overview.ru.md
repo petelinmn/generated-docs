@@ -86,3 +86,4 @@ fn main() {
 - [Декораторы и замыкания в Python](../../../python/modules/10-decorators-and-closures/overview.ru.md)
 - [Рефлексия, unsafe и кодогенерация в Go](../../../golang/modules/18-reflection-unsafe-and-codegen/overview.ru.md)
 - [02 · Проверка запросов при компиляции (Rust databases)](../../../rust-databases/modules/02-checked-queries/overview.ru.md)
+- [02 · Разбор аргументов с clap (Rust CLI)](../../../rust-cli/modules/02-clap/overview.ru.md)
