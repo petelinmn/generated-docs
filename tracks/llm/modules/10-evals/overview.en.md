@@ -93,3 +93,4 @@ Strict matching gives 0.33, a containment check gives 0.67: the choice of metric
 - In the Claude track: [Evals](../../../claude/modules/14-evals/overview.en.md)
 - [Recipe: an evaluation pipeline](../../recipes/llm-eval-pipeline/overview.en.md)
 - [Recipe: data extraction](../../recipes/data-extraction/overview.en.md)
+- [10 · Evaluation and testing (.NET AI)](../../../dotnet-ai/modules/10-evaluation-and-testing/overview.en.md)

@@ -226,7 +226,7 @@ Both: edges are independent, and a message goes along every suitable one.
 - Waiting for a person is a part of the graph and occupies no thread.
 - The route is predictable, the model works inside the steps.
 
-**Next:** part 2 is complete: the assistant searches, asks, returns money. But how well it does this and whether an edit of the prompt has made it worse is in [module 10](../../overview.en.md#roadmap).
+**Next:** part 2 is complete: the assistant searches, asks, returns money. But how well it does this and whether an edit of the prompt has made it worse is in [module 10](../10-evaluation-and-testing/overview.en.md).
 
 ## Related materials
 

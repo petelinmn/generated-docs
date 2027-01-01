@@ -93,3 +93,4 @@ contains [True, True, False] 0.67
 - В треке Claude: [Оценка качества](../../../claude/modules/14-evals/overview.ru.md)
 - [Рецепт: пайплайн оценки](../../recipes/llm-eval-pipeline/overview.ru.md)
 - [Рецепт: извлечение данных](../../recipes/data-extraction/overview.ru.md)
+- [10 · Оценка и тесты (.NET AI)](../../../dotnet-ai/modules/10-evaluation-and-testing/overview.ru.md)

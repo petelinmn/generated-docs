@@ -27,7 +27,7 @@ updated: 2027-01-01
 | `Microsoft.Extensions.AI.Abstractions` | interfaces, messages, content, tools | authors of libraries |
 | `Microsoft.Extensions.AI` | a pipeline, function calling, a cache, telemetry, structured output | applications |
 | `Microsoft.Extensions.AI.OpenAI` | conversion of OpenAI clients | applications |
-| `Microsoft.Extensions.AI.Evaluation.*` | quality evaluation, [module 10](../../overview.en.md#roadmap) | tests |
+| `Microsoft.Extensions.AI.Evaluation.*` | quality evaluation, [module 10](../10-evaluation-and-testing/overview.en.md) | tests |
 
 Besides `IChatClient` there are `IEmbeddingGenerator`, `IImageGenerator`, `ISpeechToTextClient`, `ITextToSpeechClient`, `IRealtimeClient`, `IDecisionClient`, `IHostedFileClient`; some of them are marked experimental.
 

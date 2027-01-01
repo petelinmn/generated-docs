@@ -27,7 +27,7 @@ updated: 2027-01-01
 | `Microsoft.Extensions.AI.Abstractions` | интерфейсы, сообщения, содержимое, инструменты | авторам библиотек |
 | `Microsoft.Extensions.AI` | конвейер, вызов функций, кэш, телеметрия, структурированный ответ | приложениям |
 | `Microsoft.Extensions.AI.OpenAI` | преобразование клиентов OpenAI | приложениям |
-| `Microsoft.Extensions.AI.Evaluation.*` | оценка качества, [модуль 10](../../overview.ru.md#дорожная-карта) | тестам |
+| `Microsoft.Extensions.AI.Evaluation.*` | оценка качества, [модуль 10](../10-evaluation-and-testing/overview.ru.md) | тестам |
 
 Кроме `IChatClient` есть `IEmbeddingGenerator`, `IImageGenerator`, `ISpeechToTextClient`, `ITextToSpeechClient`, `IRealtimeClient`, `IDecisionClient`, `IHostedFileClient`; часть из них помечена экспериментальной.
 

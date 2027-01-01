@@ -256,3 +256,33 @@ A saved state of a workflow from which it is continued. [More](modules/09-workfl
 <!-- match: superstep, supersteps -->
 
 One pass of the graph: ready steps work in parallel, messages are delivered in the next one. [More](modules/09-workflows/expert.en.md)
+
+## Evaluation
+
+<!-- match: evaluation, evaluations, evals, `IEvaluator` -->
+
+Measuring the answers of a model on an example set: the share of right ones, an average metric. [More](modules/10-evaluation-and-testing/basics.en.md)
+
+## Example set
+
+<!-- match: example set -->
+
+A constant list of questions with expected answers on which versions are compared. [More](modules/10-evaluation-and-testing/basics.en.md)
+
+## LLM judge
+
+<!-- match: judge, judges -->
+
+A model that rates the answers of another model on a described scale. [More](modules/10-evaluation-and-testing/advanced.en.md)
+
+## Groundedness
+
+<!-- match: groundedness, `GroundednessEvaluator` -->
+
+How much an answer is based on the given context and not invented. [More](modules/10-evaluation-and-testing/advanced.en.md)
+
+## hit@k
+
+<!-- match: `hit@k` -->
+
+The share of questions whose needed document got into the first k found. [More](modules/10-evaluation-and-testing/advanced.en.md)
