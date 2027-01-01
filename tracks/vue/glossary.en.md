@@ -112,3 +112,87 @@ A suffix such as `.prevent` or `.enter` that refines the handling of an event. [
 <!-- match: `v-memo` -->
 
 Skipping the update of a part of a template while the given values are the same. [More](modules/03-templates/expert.en.md)
+
+## Props
+
+<!-- match: props, `defineProps` -->
+
+Parameters of a component passed by the parent; they are read-only. [More](modules/04-components/basics.en.md)
+
+## Component event
+
+<!-- match: `defineEmits`, `emit` -->
+
+A message from a child component to the parent about what happened. [More](modules/04-components/basics.en.md)
+
+## Slot
+
+<!-- match: slot, slots, `<slot>` -->
+
+A place in a component where the parent inserts its markup. [More](modules/04-components/basics.en.md)
+
+## v-model
+
+<!-- match: `v-model`, `defineModel` -->
+
+A two-way link of a value of the parent with a field or a component. [More](modules/04-components/basics.en.md)
+
+## KeepAlive
+
+<!-- match: `KeepAlive`, `<KeepAlive>` -->
+
+A built-in component that keeps the state of hidden components. [More](modules/04-components/expert.en.md)
+
+## Teleport
+
+<!-- match: `Teleport`, `<Teleport>` -->
+
+A built-in component that puts markup in another place of the page. [More](modules/04-components/expert.en.md)
+
+## Lifecycle
+
+<!-- match: lifecycle -->
+
+The stages of a component from creation to removal. [More](modules/05-lifecycle-and-composables/basics.en.md)
+
+## onMounted
+
+<!-- match: `onMounted`, `onUnmounted` -->
+
+Hooks: code after a component appears on the page and after it is removed. [More](modules/05-lifecycle-and-composables/basics.en.md)
+
+## Composable
+
+<!-- match: composable, composables -->
+
+A `use…` function that joins state and hooks for reuse. [More](modules/05-lifecycle-and-composables/basics.en.md)
+
+## useTemplateRef
+
+<!-- match: `useTemplateRef` -->
+
+Access to an element or a component from the template. [More](modules/05-lifecycle-and-composables/basics.en.md)
+
+## onErrorCaptured
+
+<!-- match: `onErrorCaptured` -->
+
+A hook that receives errors of descendants; the basis of an error boundary. [More](modules/05-lifecycle-and-composables/expert.en.md)
+
+## Zod
+
+<!-- match: Zod -->
+
+A schema library: it describes the shape of data, checks it and infers a TypeScript type. [More](modules/06-forms/advanced.en.md)
+
+## Validation
+
+<!-- match: validation -->
+
+Checking that the input follows the rules; it is required on the server. [More](modules/06-forms/basics.en.md)
+
+## useId
+
+<!-- match: `useId` -->
+
+A unique identifier for linking elements, the same on the server and in the browser. [More](modules/06-forms/expert.en.md)

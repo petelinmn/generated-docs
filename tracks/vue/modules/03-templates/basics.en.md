@@ -283,7 +283,7 @@ The browser sends the form and reloads the page: all the state is lost.
 - `key` links an element to a record, not to a place.
 - The simple things are in the template, the rest is in `computed`.
 
-**Next:** a card is repeated on three pages, and how to make a part of it is in [module 04](../../overview.en.md).
+**Next:** a card is repeated on three pages, and how to make a part of it is in [module 04](../04-components/overview.en.md).
 
 ## Related materials
 

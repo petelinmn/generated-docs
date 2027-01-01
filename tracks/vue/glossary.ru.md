@@ -112,3 +112,87 @@ HTML с привязками к данным; Vue компилирует его 
 <!-- match: `v-memo` -->
 
 Пропуск обновления части шаблона, пока указанные значения прежние. [Подробнее](modules/03-templates/expert.ru.md)
+
+## Props
+
+<!-- match: props, `defineProps` -->
+
+Параметры компонента, которые передаёт родитель; доступны только для чтения. [Подробнее](modules/04-components/basics.ru.md)
+
+## Событие компонента
+
+<!-- match: `defineEmits`, `emit` -->
+
+Сообщение дочернего компонента родителю о случившемся. [Подробнее](modules/04-components/basics.ru.md)
+
+## Слот
+
+<!-- match: слот, слоты, слота, слоте, слотом, слотов, `<slot>` -->
+
+Место в компоненте, куда родитель вставляет свою разметку. [Подробнее](modules/04-components/basics.ru.md)
+
+## v-model
+
+<!-- match: `v-model`, `defineModel` -->
+
+Двусторонняя связь значения родителя с полем или компонентом. [Подробнее](modules/04-components/basics.ru.md)
+
+## KeepAlive
+
+<!-- match: `KeepAlive`, `<KeepAlive>` -->
+
+Встроенный компонент, который хранит состояние скрытых компонентов. [Подробнее](modules/04-components/expert.ru.md)
+
+## Teleport
+
+<!-- match: `Teleport`, `<Teleport>` -->
+
+Встроенный компонент, который выводит разметку в другом месте страницы. [Подробнее](modules/04-components/expert.ru.md)
+
+## Жизненный цикл
+
+<!-- match: жизненный цикл, жизненного цикла -->
+
+Стадии компонента от создания до удаления. [Подробнее](modules/05-lifecycle-and-composables/basics.ru.md)
+
+## onMounted
+
+<!-- match: `onMounted`, `onUnmounted` -->
+
+Хуки: код после появления компонента на странице и после его удаления. [Подробнее](modules/05-lifecycle-and-composables/basics.ru.md)
+
+## Composable
+
+<!-- match: composable, composables -->
+
+Функция `use…`, которая объединяет состояние и хуки для повторного использования. [Подробнее](modules/05-lifecycle-and-composables/basics.ru.md)
+
+## useTemplateRef
+
+<!-- match: `useTemplateRef` -->
+
+Доступ к элементу или компоненту из шаблона. [Подробнее](modules/05-lifecycle-and-composables/basics.ru.md)
+
+## onErrorCaptured
+
+<!-- match: `onErrorCaptured` -->
+
+Хук, который получает ошибки потомков; основа границы ошибок. [Подробнее](modules/05-lifecycle-and-composables/expert.ru.md)
+
+## Zod
+
+<!-- match: Zod -->
+
+Библиотека схем: описывает форму данных, проверяет их и выводит тип TypeScript. [Подробнее](modules/06-forms/advanced.ru.md)
+
+## Валидация
+
+<!-- match: проверка ввода, проверку ввода, валидация, валидации -->
+
+Проверка, что введённые данные соответствуют правилам; на сервере обязательна. [Подробнее](modules/06-forms/basics.ru.md)
+
+## useId
+
+<!-- match: `useId` -->
+
+Уникальный идентификатор для связи элементов, одинаковый на сервере и в браузере. [Подробнее](modules/06-forms/expert.ru.md)

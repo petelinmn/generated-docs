@@ -234,7 +234,7 @@ Cup
 90
 ```
 
-The card is described once and used twice. The data comes from outside through **props**, the parameters of a component. `:price` has a colon: it is a number, not a string. The details are in [module 04](../../overview.en.md).
+The card is described once and used twice. The data comes from outside through **props**, the parameters of a component. `:price` has a colon: it is a number, not a string. The details are in [module 04](../04-components/overview.en.md).
 
 ## When to use it
 

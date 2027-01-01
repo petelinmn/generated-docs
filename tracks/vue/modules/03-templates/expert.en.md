@@ -30,7 +30,7 @@ updated: 2027-01-01
 | `v-for` | an array, an object, a number, a string, any iterable |
 | `v-on` (`@`) | an event; an object `v-on="{ click: f }"` |
 | `v-bind` (`:`) | an attribute; the modifiers `.prop`, `.attr`, `.camel`; the short form `:id` for `:id="id"` |
-| `v-model` | a two-way link, [module 06](../../overview.en.md) |
+| `v-model` | a two-way link, [module 06](../06-forms/overview.en.md) |
 | `v-slot` (`#`) | the content of a slot |
 | `v-pre` | do not compile the content |
 | `v-once` | show once |
