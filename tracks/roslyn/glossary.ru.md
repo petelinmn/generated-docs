@@ -1,0 +1,144 @@
+---
+title: "Словарь терминов: Roslyn"
+lang: ru
+track: roslyn
+kind: track
+doc: glossary
+slug: roslyn
+tags: [roslyn, glossary]
+versions: ".NET 11, Microsoft.CodeAnalysis.CSharp 5.13"
+status: draft
+updated: 2027-01-01
+---
+
+# Словарь терминов: Roslyn
+
+🌐 **Русский** · [English](glossary.en.md)
+
+Короткие объяснения понятий. На сайте эти слова в тексте слегка подсвечены, по клику открывается объяснение. Подсветку можно выключить переключателем «Подсказки» в шапке сайта.
+
+## Roslyn
+
+<!-- match: Roslyn -->
+
+Компилятор C# и Visual Basic, доступный как библиотека. [Подробнее](modules/01-compiler-pipeline/basics.ru.md)
+
+## Compilation
+
+<!-- match: `Compilation`, `CSharpCompilation` -->
+
+Программа целиком: все файлы, ссылки на сборки и настройки. Неизменяема. [Подробнее](modules/01-compiler-pipeline/basics.ru.md)
+
+## Диагностика
+
+<!-- match: `Diagnostic`, диагностика, диагностики, диагностику, диагностик -->
+
+Сообщение компилятора или анализатора: код, важность, место и текст. [Подробнее](modules/01-compiler-pipeline/basics.ru.md)
+
+## Привязка
+
+<!-- match: привязка имён, привязки имён, привязку имён -->
+
+Этап, на котором имена в коде связываются с типами, методами и переменными. [Подробнее](modules/01-compiler-pipeline/basics.ru.md)
+
+## Emit
+
+<!-- match: `Emit` -->
+
+Выпуск сборки: создание IL и отладочной информации. [Подробнее](modules/01-compiler-pipeline/basics.ru.md)
+
+## Понижение
+
+<!-- match: понижение, понижения, понижении -->
+
+Внутренний этап: сложные конструкции языка переписываются через простые. [Подробнее](modules/01-compiler-pipeline/expert.ru.md)
+
+## Синтаксическое дерево
+
+<!-- match: `SyntaxTree`, синтаксическое дерево, синтаксического дерева, синтаксические деревья -->
+
+Разобранный файл: вложенные конструкции языка вместе с пробелами и комментариями. [Подробнее](modules/02-syntax-trees/basics.ru.md)
+
+## Узел
+
+<!-- match: `SyntaxNode`, узел, узла, узлы, узлов -->
+
+Конструкция языка в дереве: метод, вызов, выражение. [Подробнее](modules/02-syntax-trees/basics.ru.md)
+
+## Токен
+
+<!-- match: `SyntaxToken`, токен, токена, токены, токенов -->
+
+Лист дерева: слово, знак или литерал. [Подробнее](modules/02-syntax-trees/basics.ru.md)
+
+## Trivia
+
+<!-- match: trivia, `SyntaxTrivia` -->
+
+Пробелы, переводы строк, комментарии и директивы, прикреплённые к токенам. [Подробнее](modules/02-syntax-trees/basics.ru.md)
+
+## SyntaxWalker
+
+<!-- match: `CSharpSyntaxWalker`, обходчик, обходчика -->
+
+Класс для обхода дерева: метод `Visit…` на каждый вид узла. [Подробнее](modules/02-syntax-trees/advanced.ru.md)
+
+## Красные и зелёные узлы
+
+<!-- match: зелёные узлы, зелёных узлов, красные узлы -->
+
+Два слоя дерева: зелёный без позиций переиспользуется, красный добавляет родителя и место. [Подробнее](modules/02-syntax-trees/expert.ru.md)
+
+## SyntaxRewriter
+
+<!-- match: `CSharpSyntaxRewriter`, `SyntaxRewriter` -->
+
+Обходчик, методы которого возвращают узел: тот же или замену. [Подробнее](modules/04-rewriting-code/basics.ru.md)
+
+## SyntaxFactory
+
+<!-- match: `SyntaxFactory` -->
+
+Методы для создания узлов: по частям или разбором текста. [Подробнее](modules/04-rewriting-code/basics.ru.md)
+
+## NormalizeWhitespace
+
+<!-- match: `NormalizeWhitespace` -->
+
+Расставляет стандартные пробелы в узле, заменяя прежнее оформление. [Подробнее](modules/04-rewriting-code/advanced.ru.md)
+
+## SyntaxAnnotation
+
+<!-- match: `SyntaxAnnotation` -->
+
+Невидимая метка узла, которая переживает правки дерева. [Подробнее](modules/04-rewriting-code/expert.ru.md)
+
+## Семантическая модель
+
+<!-- match: `SemanticModel`, семантическая модель, семантической модели, семантическую модель -->
+
+Ответы компилятора на вопросы о смысле узлов: символ, тип, преобразование. [Подробнее](modules/03-semantic-model/basics.ru.md)
+
+## Символ
+
+<!-- match: `ISymbol`, символ, символа, символы, символов -->
+
+Тип, метод, свойство или переменная как сущность, общая для всех упоминаний. [Подробнее](modules/03-semantic-model/basics.ru.md)
+
+## SymbolEqualityComparer
+
+<!-- match: `SymbolEqualityComparer` -->
+
+Сравнение символов по существу, а не по ссылке. [Подробнее](modules/03-semantic-model/basics.ru.md)
+
+## IOperation
+
+<!-- match: `IOperation`, `IInvocationOperation` -->
+
+Описание смысла кода после привязки, одинаковое для разных записей. [Подробнее](modules/03-semantic-model/advanced.ru.md)
+
+## OriginalDefinition
+
+<!-- match: `OriginalDefinition` -->
+
+Исходное объявление обобщённого типа или метода без подставленных типов. [Подробнее](modules/03-semantic-model/expert.ru.md)

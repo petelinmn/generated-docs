@@ -63,6 +63,7 @@ updated: 2026-12-28
 - [Архитектура компьютера](../computer-architecture/overview.ru.md) — целевая машина генератора кода
 - [C# / .NET](../csharp/overview.ru.md) — Roslyn, IL и JIT на практике
 - [Unity](../unity/overview.ru.md)
+- [02 · Синтаксические деревья (Roslyn)](../roslyn/modules/02-syntax-trees/overview.ru.md)
 
 ## Источники
 

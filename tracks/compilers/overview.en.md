@@ -63,6 +63,7 @@ Default module detail level: **4** (theory and self-check), see [detail levels](
 - [Computer architecture](../computer-architecture/overview.en.md) — the target machine of code generation
 - [C# / .NET](../csharp/overview.en.md) — Roslyn, IL and JIT in practice
 - [Unity](../unity/overview.en.md)
+- [02 · Syntax trees (Roslyn)](../roslyn/modules/02-syntax-trees/overview.en.md)
 
 ## Sources
 

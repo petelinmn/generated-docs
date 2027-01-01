@@ -26,6 +26,8 @@ Roslyn is the [C#](../csharp/overview.en.md) compiler available as a library: sy
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is a set of rules and generators for the code of an online shop.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |
