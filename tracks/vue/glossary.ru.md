@@ -196,3 +196,87 @@ HTML с привязками к данным; Vue компилирует его 
 <!-- match: `useId` -->
 
 Уникальный идентификатор для связи элементов, одинаковый на сервере и в браузере. [Подробнее](modules/06-forms/expert.ru.md)
+
+## Vue Router
+
+<!-- match: Vue Router, ~маршрутизатор, ~маршрутизатора -->
+
+Официальная библиотека, которая сопоставляет адрес страницы и компонент. [Подробнее](modules/07-routing/basics.ru.md)
+
+## SPA
+
+<!-- match: SPA, одностраничным -->
+
+Приложение, которое меняет экраны без загрузки новой страницы с сервера. [Подробнее](modules/07-routing/basics.ru.md)
+
+## RouterView
+
+<!-- match: `RouterView` -->
+
+Место в шаблоне, куда выводится компонент текущего маршрута. [Подробнее](modules/07-routing/basics.ru.md)
+
+## RouterLink
+
+<!-- match: `RouterLink` -->
+
+Ссылка, которая меняет адрес без перезагрузки страницы. [Подробнее](modules/07-routing/basics.ru.md)
+
+## Охранник навигации
+
+<!-- match: охранник, охранника, охраннике, охранником, охранники -->
+
+Функция, которая перед переходом решает: пустить, остановить или перенаправить. [Подробнее](modules/07-routing/advanced.ru.md)
+
+## Pinia
+
+<!-- match: Pinia -->
+
+Официальная библиотека общих хранилищ состояния для Vue. [Подробнее](modules/08-state/basics.ru.md)
+
+## provide и inject
+
+<!-- match: `provide`, `inject`, `InjectionKey` -->
+
+Передача значения от предка любому потомку без props. [Подробнее](modules/08-state/basics.ru.md)
+
+## storeToRefs
+
+<!-- match: `storeToRefs` -->
+
+Достаёт из хранилища состояние как `ref`, сохраняя связь. [Подробнее](modules/08-state/basics.ru.md)
+
+## Оптимистичное обновление
+
+<!-- match: оптимистичное обновление, оптимистичного обновления -->
+
+Показ результата до ответа сервера с возвратом при сбое. [Подробнее](modules/08-state/advanced.ru.md)
+
+## TanStack Query
+
+<!-- match: TanStack Query, `useQuery`, `useMutation` -->
+
+Библиотека кеша запросов: объединяет одинаковые, следит за свежестью, повторяет при сбое. [Подробнее](modules/09-data-and-async/advanced.ru.md)
+
+## AbortController
+
+<!-- match: `AbortController` -->
+
+Объект браузера для отмены запроса. [Подробнее](modules/09-data-and-async/advanced.ru.md)
+
+## Suspense
+
+<!-- match: `Suspense` -->
+
+Компонент, который показывает запасное содержимое, пока не готовы асинхронные потомки. [Подробнее](modules/09-data-and-async/expert.ru.md)
+
+## staleTime
+
+<!-- match: `staleTime` -->
+
+Сколько времени данные в кеше считаются свежими. [Подробнее](modules/09-data-and-async/advanced.ru.md)
+
+## Гонка ответов
+
+<!-- match: гонка ответов, гонки ответов -->
+
+Поздний ответ на старый запрос затирает результат нового. [Подробнее](modules/09-data-and-async/advanced.ru.md)

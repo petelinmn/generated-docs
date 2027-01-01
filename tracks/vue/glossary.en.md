@@ -196,3 +196,87 @@ Checking that the input follows the rules; it is required on the server. [More](
 <!-- match: `useId` -->
 
 A unique identifier for linking elements, the same on the server and in the browser. [More](modules/06-forms/expert.en.md)
+
+## Vue Router
+
+<!-- match: Vue Router, ~router -->
+
+The official library that matches a page address and a component. [More](modules/07-routing/basics.en.md)
+
+## SPA
+
+<!-- match: SPA, single-page application -->
+
+An application that changes screens without loading a new page from the server. [More](modules/07-routing/basics.en.md)
+
+## RouterView
+
+<!-- match: `RouterView` -->
+
+The place in a template where the component of the current route is rendered. [More](modules/07-routing/basics.en.md)
+
+## RouterLink
+
+<!-- match: `RouterLink` -->
+
+A link that changes the address without reloading the page. [More](modules/07-routing/basics.en.md)
+
+## Navigation guard
+
+<!-- match: guard, guards -->
+
+A function that decides before a navigation: allow, stop or redirect. [More](modules/07-routing/advanced.en.md)
+
+## Pinia
+
+<!-- match: Pinia -->
+
+The official library of shared state stores for Vue. [More](modules/08-state/basics.en.md)
+
+## provide and inject
+
+<!-- match: `provide`, `inject`, `InjectionKey` -->
+
+Passing a value from an ancestor to any descendant without props. [More](modules/08-state/basics.en.md)
+
+## storeToRefs
+
+<!-- match: `storeToRefs` -->
+
+Takes the state out of a store as `ref` values, keeping the link. [More](modules/08-state/basics.en.md)
+
+## Optimistic update
+
+<!-- match: optimistic update -->
+
+Showing a result before the server answers, with a rollback on a failure. [More](modules/08-state/advanced.en.md)
+
+## TanStack Query
+
+<!-- match: TanStack Query, `useQuery`, `useMutation` -->
+
+A request cache library: it joins identical requests, watches the freshness, retries on a failure. [More](modules/09-data-and-async/advanced.en.md)
+
+## AbortController
+
+<!-- match: `AbortController` -->
+
+A browser object for cancelling a request. [More](modules/09-data-and-async/advanced.en.md)
+
+## Suspense
+
+<!-- match: `Suspense` -->
+
+A component that shows fallback content until asynchronous descendants are ready. [More](modules/09-data-and-async/expert.en.md)
+
+## staleTime
+
+<!-- match: `staleTime` -->
+
+How long the data in the cache is considered fresh. [More](modules/09-data-and-async/advanced.en.md)
+
+## Race of answers
+
+<!-- match: race of answers -->
+
+A late answer to an old request overwrites the result of a new one. [More](modules/09-data-and-async/advanced.en.md)

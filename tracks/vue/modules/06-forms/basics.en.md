@@ -213,7 +213,7 @@ An empty string: it cannot be turned into a number. The check has to take this i
 - Errors are derived and shown in time.
 - Sending goes through the `submit` event.
 
-**Next:** after an order a "Thank you" page with its own address is needed, in [module 07](../../overview.en.md).
+**Next:** after an order a "Thank you" page with its own address is needed, in [module 07](../07-routing/overview.en.md).
 
 ## Related materials
 
