@@ -286,3 +286,21 @@ How much an answer is based on the given context and not invented. [More](module
 <!-- match: `hit@k` -->
 
 The share of questions whose needed document got into the first k found. [More](modules/10-evaluation-and-testing/advanced.en.md)
+
+## Prompt injection
+
+<!-- match: prompt injection, indirect injection, direct injection -->
+
+A command inside a text that a model reads; the model carries it out instead of the owner's task. [More](modules/11-safety/basics.en.md)
+
+## Masking
+
+<!-- match: masking -->
+
+Replacing personal data with marks before sending it to a model and putting it back in the answer. [More](modules/11-safety/advanced.en.md)
+
+## Trust border
+
+<!-- match: trust border -->
+
+The place where data stops being considered reliable and is checked by code. [More](modules/11-safety/basics.en.md)

@@ -98,7 +98,7 @@ The answer was cut off by the limit.
 
 A message consists of parts (`AIContent`): text, reasoning, a tool call, a file. `Text` joins only the text ones. `FinishReason` must be checked: `Length` means the response is cut off, `ContentFilter` that it was rejected by a filter, `ToolCalls` that the model asks for a tool, `Stop` is an ordinary end.
 
-A **token** is a piece of a word, the unit of payment. `Usage` shows the consumption; the cost is computed from it, [module 12](../../overview.en.md#roadmap).
+A **token** is a piece of a word, the unit of payment. `Usage` shows the consumption; the cost is computed from it, [module 12](../12-production/overview.en.md).
 
 ## Pictures and files
 

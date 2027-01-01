@@ -140,7 +140,7 @@ The fake client has returned everything it received, and both parts of the reque
 
 - **Role and context**: the shop, today's date. A model does not know the date itself.
 - **Rules** as a list: language, length, what to do when the answer is unknown. Without the last one the model will make an answer up.
-- **Boundaries of the data**: the letter is inside the `<letter>` tags. The tags help the model tell data from rules but do not protect completely — [module 11](../../overview.en.md#roadmap).
+- **Boundaries of the data**: the letter is inside the `<letter>` tags. The tags help the model tell data from rules but do not protect completely — [module 11](../11-safety/overview.en.md).
 
 A prompt is an ordinary C# string, so it is convenient to keep it in a method with parameters: no template engine is needed. The `"""` literal keeps line breaks and needs no escaping of quotes.
 
