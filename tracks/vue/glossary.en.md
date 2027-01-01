@@ -280,3 +280,57 @@ How long the data in the cache is considered fresh. [More](modules/09-data-and-a
 <!-- match: race of answers -->
 
 A late answer to an old request overwrites the result of a new one. [More](modules/09-data-and-async/advanced.en.md)
+
+## vue-tsc
+
+<!-- match: `vue-tsc` -->
+
+A type check for `.vue` files, templates included; a wrapper over `tsc`. [More](modules/10-typescript/basics.en.md)
+
+## Generic component
+
+<!-- match: generic component, generic components -->
+
+A component with a type parameter inferred from the props. [More](modules/10-typescript/advanced.en.md)
+
+## defineSlots
+
+<!-- match: `defineSlots` -->
+
+Describes the types of the data a component passes to slots. [More](modules/10-typescript/advanced.en.md)
+
+## MaybeRefOrGetter
+
+<!-- match: `MaybeRefOrGetter` -->
+
+A parameter type: a value, a `ref` or a function; it is read through `toValue`. [More](modules/10-typescript/advanced.en.md)
+
+## Vue Test Utils
+
+<!-- match: Vue Test Utils -->
+
+The official library for testing Vue components. [More](modules/11-testing/basics.en.md)
+
+## jsdom
+
+<!-- match: jsdom -->
+
+A page without a browser: the DOM and events in Node.js, without layout. [More](modules/11-testing/basics.en.md)
+
+## flushPromises
+
+<!-- match: `flushPromises` -->
+
+Waits for the ready promises and the DOM update in a test. [More](modules/11-testing/advanced.en.md)
+
+## Component stub
+
+<!-- match: stub, stubs -->
+
+An empty replacement of a child component in a test. [More](modules/11-testing/expert.en.md)
+
+## effectScope
+
+<!-- match: `effectScope` -->
+
+A group of reactive effects that can be stopped at once. [More](modules/11-testing/advanced.en.md)

@@ -280,3 +280,57 @@ HTML с привязками к данным; Vue компилирует его 
 <!-- match: гонка ответов, гонки ответов -->
 
 Поздний ответ на старый запрос затирает результат нового. [Подробнее](modules/09-data-and-async/advanced.ru.md)
+
+## vue-tsc
+
+<!-- match: `vue-tsc` -->
+
+Проверка типов в файлах `.vue`, включая шаблоны; обёртка над `tsc`. [Подробнее](modules/10-typescript/basics.ru.md)
+
+## Обобщённый компонент
+
+<!-- match: обобщённый компонент, обобщённого компонента, обобщённые компоненты -->
+
+Компонент с параметром типа, который выводится из props. [Подробнее](modules/10-typescript/advanced.ru.md)
+
+## defineSlots
+
+<!-- match: `defineSlots` -->
+
+Описывает типы данных, которые компонент передаёт в слоты. [Подробнее](modules/10-typescript/advanced.ru.md)
+
+## MaybeRefOrGetter
+
+<!-- match: `MaybeRefOrGetter` -->
+
+Тип параметра: значение, `ref` или функция; читается через `toValue`. [Подробнее](modules/10-typescript/advanced.ru.md)
+
+## Vue Test Utils
+
+<!-- match: Vue Test Utils -->
+
+Официальная библиотека для тестов компонентов Vue. [Подробнее](modules/11-testing/basics.ru.md)
+
+## jsdom
+
+<!-- match: jsdom -->
+
+Страница без браузера: DOM и события в Node.js, без раскладки. [Подробнее](modules/11-testing/basics.ru.md)
+
+## flushPromises
+
+<!-- match: `flushPromises` -->
+
+Ждёт завершения готовых промисов и обновления DOM в тесте. [Подробнее](modules/11-testing/advanced.ru.md)
+
+## Заглушка компонента
+
+<!-- match: заглушка, заглушкой, заглушки, заглушками -->
+
+Пустая замена дочернего компонента в тесте. [Подробнее](modules/11-testing/expert.ru.md)
+
+## effectScope
+
+<!-- match: `effectScope` -->
+
+Группа реактивных эффектов, которую можно остановить разом. [Подробнее](modules/11-testing/advanced.ru.md)
