@@ -107,3 +107,4 @@ context deadline exceeded true
 - [03 · Пул и context (Go databases)](../../../go-databases/modules/03-pool-and-context/overview.ru.md)
 - [02 · client-go (Kubernetes operators)](../../../kubernetes-operators/modules/02-client-go/overview.ru.md)
 - [05 · Таймауты и остановка (Rust async)](../../../rust-async/modules/05-timeouts-and-shutdown/overview.ru.md)
+- [03 · Отмена и сроки (Go concurrency)](../../../go-concurrency/modules/03-cancellation/overview.ru.md)

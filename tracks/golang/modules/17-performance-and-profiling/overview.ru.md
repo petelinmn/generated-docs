@@ -116,3 +116,4 @@ BenchmarkJoin/builder/1000-12             56019         20700 ns/op       11328 
 - [Производительность Python](../../../python/modules/18-performance/overview.ru.md)
 - [Производительность и память в Rust](../../../rust/modules/19-performance-and-memory/overview.ru.md)
 - [11 · Производительность и отказоустойчивость (Kubernetes operators)](../../../kubernetes-operators/modules/11-performance-and-ha/overview.ru.md)
+- [11 · Производительность (Go concurrency)](../../../go-concurrency/modules/11-performance/overview.ru.md)

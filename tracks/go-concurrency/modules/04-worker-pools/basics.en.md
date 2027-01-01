@@ -217,7 +217,7 @@ most were not started: true
 
 - there are two or three calls → `errgroup` without a limit;
 - tasks must not be lost at a restart → a [message broker](../../../kafka/overview.en.md);
-- the limit is set in requests per second → a rate limiter from [module 06](../../overview.en.md).
+- the limit is set in requests per second → a rate limiter from [module 06](../06-backpressure/overview.en.md).
 
 | | A pool with a channel | A semaphore | `errgroup` |
 |---|---|---|---|
@@ -268,7 +268,7 @@ No, it stays 3, but all 20 goroutines are created at once. With a million tasks 
 - Channels are closed in the order the data moves.
 - For a one-time batch of tasks take `errgroup` with `SetLimit`.
 
-**Next:** an order passes several stages of different speed, in [module 05](../../overview.en.md).
+**Next:** an order passes several stages of different speed, in [module 05](../05-pipelines/overview.en.md).
 
 ## Related materials
 

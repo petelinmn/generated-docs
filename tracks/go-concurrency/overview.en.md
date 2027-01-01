@@ -26,6 +26,8 @@ A track about concurrent programs in [Go](../golang/overview.en.md): patterns ov
 
 Read the modules in order: in each, `basics` first, then `advanced`, `expert`, the quiz and exercises as you wish. The running example is processing the order stream of an online shop.
 
+Unfamiliar concepts are explained in the [glossary](glossary.en.md): on the site they are tinted in the text, and a click opens a hint.
+
 ## Environment
 
 | What | Tool |

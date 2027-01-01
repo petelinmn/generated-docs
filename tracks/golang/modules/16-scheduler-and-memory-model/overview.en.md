@@ -94,3 +94,4 @@ fast
 - [15 · Memory and the garbage collector](../../modules/15-memory-and-gc/overview.en.md)
 - [Concurrency in C#](../../../csharp/modules/18-concurrency/overview.en.md)
 - [Go performance and profiling](../17-performance-and-profiling/overview.en.md)
+- [09 · The memory model and atomics (Go concurrency)](../../../go-concurrency/modules/09-memory-model-and-atomics/overview.en.md)

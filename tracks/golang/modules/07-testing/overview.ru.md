@@ -94,3 +94,4 @@ ok      learn    0.453s
 - [Тестирование в Rust](../../../rust/modules/07-testing/overview.ru.md)
 - Безопасность приложений: [Безопасная разработка](../../../application-security/modules/14-secure-sdlc/overview.ru.md)
 - [09 · Тестирование операторов (Kubernetes operators)](../../../kubernetes-operators/modules/09-testing/overview.ru.md)
+- [08 · Тестирование конкурентного кода (Go concurrency)](../../../go-concurrency/modules/08-testing-concurrency/overview.ru.md)

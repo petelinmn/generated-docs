@@ -94,3 +94,4 @@ ok      learn    0.453s
 - [Testing in Rust](../../../rust/modules/07-testing/overview.en.md)
 - Application security: [Secure development](../../../application-security/modules/14-secure-sdlc/overview.en.md)
 - [09 · Testing operators (Kubernetes operators)](../../../kubernetes-operators/modules/09-testing/overview.en.md)
+- [08 · Testing concurrent code (Go concurrency)](../../../go-concurrency/modules/08-testing-concurrency/overview.en.md)

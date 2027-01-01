@@ -116,3 +116,4 @@ BenchmarkJoin/builder/1000-12             56019         20700 ns/op       11328 
 - [Python performance](../../../python/modules/18-performance/overview.en.md)
 - [Rust performance and memory](../../../rust/modules/19-performance-and-memory/overview.en.md)
 - [11 · Performance and high availability (Kubernetes operators)](../../../kubernetes-operators/modules/11-performance-and-ha/overview.en.md)
+- [11 · Performance (Go concurrency)](../../../go-concurrency/modules/11-performance/overview.en.md)

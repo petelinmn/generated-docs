@@ -94,3 +94,4 @@ fast
 - [15 · Память и сборщик мусора](../../modules/15-memory-and-gc/overview.ru.md)
 - [Конкурентность в C#](../../../csharp/modules/18-concurrency/overview.ru.md)
 - [Производительность и профилирование Go](../17-performance-and-profiling/overview.ru.md)
+- [09 · Модель памяти и атомарные операции (Go concurrency)](../../../go-concurrency/modules/09-memory-model-and-atomics/overview.ru.md)

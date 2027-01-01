@@ -93,3 +93,4 @@ func main() {
 - [Многопоточность в Rust](../../../rust/modules/12-concurrency/overview.ru.md)
 - Аналог в C#: [справочник асинхронности .NET](../../../csharp/modules/10a-async-catalog/overview.ru.md)
 - [03 · Каналы и синхронизация (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.ru.md)
+- [01 · Жизненный цикл горутин (Go concurrency)](../../../go-concurrency/modules/01-goroutine-lifecycle/overview.ru.md)

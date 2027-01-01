@@ -93,3 +93,4 @@ func main() {
 - [Rust concurrency](../../../rust/modules/12-concurrency/overview.en.md)
 - C# counterpart: [.NET async catalog](../../../csharp/modules/10a-async-catalog/overview.en.md)
 - [03 · Channels and synchronization (Rust async)](../../../rust-async/modules/03-channels-and-sync/overview.en.md)
+- [01 · The goroutine lifecycle (Go concurrency)](../../../go-concurrency/modules/01-goroutine-lifecycle/overview.en.md)
