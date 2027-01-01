@@ -86,3 +86,4 @@ Ann
 - [14 · Testing: vitest](../14-testing-vitest/overview.en.md)
 - [21 · TypeScript in production](../21-typescript-in-production/overview.en.md) — migrating from JavaScript, strictness, API design
 - [Validated configuration](../../recipes/validated-config/overview.en.md) — environment variables and a schema
+- [10 · TypeScript (Vue)](../../../vue/modules/10-typescript/overview.en.md)

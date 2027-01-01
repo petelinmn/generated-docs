@@ -54,3 +54,4 @@ const useCount = create<{ n: number; inc: () => void }>()((set) => ({ n: 0, inc:
 
 - Пререквизиты: [пользовательские хуки](../../modules/09-custom-hooks/overview.ru.md)
 - Альтернативы: [Redux Toolkit](../redux/overview.ru.md), [MobX](../mobx/overview.ru.md)
+- [08 · Общее состояние (Vue)](../../../vue/modules/08-state/overview.ru.md)

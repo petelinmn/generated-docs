@@ -54,3 +54,4 @@ const q = useQuery({ queryKey: ['todos'], queryFn: fetchTodos });
 
 - Пререквизиты: [эффекты](../../modules/06-effects/overview.ru.md)
 - Альтернативы: [RTK Query](../redux/overview.ru.md)
+- [09 · Данные с сервера (Vue)](../../../vue/modules/09-data-and-async/overview.ru.md)

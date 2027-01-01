@@ -68,3 +68,4 @@ export function useToggle(initial = false) {
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [10 · Testing](../10-testing/overview.en.md)
 - [Zustand](../../libraries/zustand/overview.en.md)
+- [05 · Lifecycle and composables (Vue)](../../../vue/modules/05-lifecycle-and-composables/overview.en.md)

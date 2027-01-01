@@ -77,3 +77,4 @@ function Down() { return <><Field /><Expensive /></>; }
 - [MobX](../../libraries/mobx/overview.en.md)
 - [Angular change detection](../../../angular/modules/12-change-detection/overview.en.md)
 - [Angular performance](../../../angular/modules/15-performance/overview.en.md)
+- [13 · Rendering and performance (Vue)](../../../vue/modules/13-rendering-and-performance/overview.en.md)

@@ -54,3 +54,4 @@ const useCount = create<{ n: number; inc: () => void }>()((set) => ({ n: 0, inc:
 
 - Prerequisites: [custom hooks](../../modules/09-custom-hooks/overview.en.md)
 - Alternatives: [Redux Toolkit](../redux/overview.en.md), [MobX](../mobx/overview.en.md)
+- [08 · Shared state (Vue)](../../../vue/modules/08-state/overview.en.md)

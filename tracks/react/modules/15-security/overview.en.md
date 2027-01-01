@@ -60,3 +60,4 @@ renderToStaticMarkup(<p>{review}</p>);
 
 - Prerequisites: [01 · Components and JSX](../01-components-and-jsx/overview.en.md), [14 · Server rendering](../14-server-rendering/overview.en.md)
 - In other tracks: [XSS](../../../application-security/modules/03-xss/overview.en.md), [cross-site requests](../../../application-security/modules/04-cross-site-requests/overview.en.md), [Blazor: security](../../../blazor/modules/18-security/overview.en.md)
+- [15 · Architecture and security (Vue)](../../../vue/modules/15-architecture-and-security/overview.en.md)

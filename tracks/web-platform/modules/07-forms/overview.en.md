@@ -58,3 +58,4 @@ A form is how a page passes data to a server. The browser itself collects field 
 
 - Before: [06 · Responsive design](../06-responsive-design/overview.en.md)
 - Next: [08 · Accessibility](../08-accessibility/overview.en.md)
+- [06 · Forms (Vue)](../../../vue/modules/06-forms/overview.en.md)

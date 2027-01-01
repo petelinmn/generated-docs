@@ -388,3 +388,63 @@ HTML с привязками к данным; Vue компилирует его 
 <!-- match: Vapor Mode -->
 
 Компиляция шаблонов Vue без виртуального DOM. [Подробнее](modules/13-rendering-and-performance/expert.ru.md)
+
+## XSS
+
+<!-- match: XSS -->
+
+Выполнение чужого скрипта на странице от имени посетителя. [Подробнее](modules/15-architecture-and-security/basics.ru.md)
+
+## v-html
+
+<!-- match: `v-html` -->
+
+Вставляет строку как HTML без очистки; опасно для данных пользователя. [Подробнее](modules/15-architecture-and-security/basics.ru.md)
+
+## DOMPurify
+
+<!-- match: DOMPurify, `DOMPurify` -->
+
+Библиотека, которая удаляет из HTML опасное. [Подробнее](modules/15-architecture-and-security/advanced.ru.md)
+
+## CSP
+
+<!-- match: CSP -->
+
+Заголовок, который перечисляет разрешённые источники скриптов и ресурсов. [Подробнее](modules/15-architecture-and-security/expert.ru.md)
+
+## Граница ошибок
+
+<!-- match: граница ошибок, `onErrorCaptured` -->
+
+Компонент, который перехватывает сбой внутри и показывает замену. [Подробнее](modules/15-architecture-and-security/advanced.ru.md)
+
+## SSR
+
+<!-- match: SSR -->
+
+Серверный рендеринг: HTML страницы создаётся на сервере по запросу. [Подробнее](modules/14-ssr-and-nuxt/basics.ru.md)
+
+## SSG
+
+<!-- match: SSG -->
+
+HTML всех страниц создаётся заранее, при сборке. [Подробнее](modules/14-ssr-and-nuxt/basics.ru.md)
+
+## Гидратация
+
+<!-- match: гидратация, гидратации, гидратацию -->
+
+Подключение приложения к HTML, который прислал сервер. [Подробнее](modules/14-ssr-and-nuxt/basics.ru.md)
+
+## Nuxt
+
+<!-- match: Nuxt -->
+
+Фреймворк на основе Vue: маршруты из файлов, серверный рендеринг, обработчики API. [Подробнее](modules/14-ssr-and-nuxt/basics.ru.md)
+
+## Расхождение гидратации
+
+<!-- match: расхождение при гидратации, расхождения при гидратации -->
+
+Первая отрисовка в браузере отличается от HTML сервера. [Подробнее](modules/14-ssr-and-nuxt/advanced.ru.md)

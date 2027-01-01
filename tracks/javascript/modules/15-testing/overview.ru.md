@@ -84,3 +84,4 @@ $ node --test
 - Аналог в Python: [Тестирование с pytest](../../../python/modules/12-testing-pytest/overview.ru.md)
 - [RxJS: тестирование потоков](../../../rxjs/modules/09-testing/overview.ru.md)
 - [Angular: тестирование](../../../angular/modules/13-testing/overview.ru.md)
+- [11 · Тестирование (Vue)](../../../vue/modules/11-testing/overview.ru.md)

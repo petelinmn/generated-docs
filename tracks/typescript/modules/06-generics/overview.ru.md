@@ -81,3 +81,4 @@ console.log(a, b, c);
 - [10 · Условные типы и infer](../10-conditional-types/overview.ru.md)
 - Аналог: [C#: коллекции и дженерики](../../../csharp/modules/06-collections-and-generics/overview.ru.md)
 - [17 · Устройство системы типов](../17-type-system-internals/overview.ru.md)
+- [10 · TypeScript (Vue)](../../../vue/modules/10-typescript/overview.ru.md)

@@ -58,3 +58,4 @@ updated: 2026-12-30
 
 - Раньше: [06 · Адаптивная вёрстка](../06-responsive-design/overview.ru.md)
 - Дальше: [08 · Доступность](../08-accessibility/overview.ru.md)
+- [06 · Формы (Vue)](../../../vue/modules/06-forms/overview.ru.md)

@@ -77,3 +77,4 @@ function Down() { return <><Field /><Expensive /></>; }
 - [MobX](../../libraries/mobx/overview.ru.md)
 - [Angular: обнаружение изменений](../../../angular/modules/12-change-detection/overview.ru.md)
 - [Angular: производительность](../../../angular/modules/15-performance/overview.ru.md)
+- [13 · Рендеринг и производительность (Vue)](../../../vue/modules/13-rendering-and-performance/overview.ru.md)

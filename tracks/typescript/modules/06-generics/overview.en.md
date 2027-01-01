@@ -81,3 +81,4 @@ console.log(a, b, c);
 - [10 · Conditional types and infer](../10-conditional-types/overview.en.md)
 - Analogue: [C#: collections and generics](../../../csharp/modules/06-collections-and-generics/overview.en.md)
 - [17 · Type system internals](../17-type-system-internals/overview.en.md)
+- [10 · TypeScript (Vue)](../../../vue/modules/10-typescript/overview.en.md)

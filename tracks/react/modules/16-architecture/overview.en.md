@@ -64,3 +64,4 @@ src/
 - Prerequisites: [08 · Context and reducers](../08-context-and-reducers/overview.en.md), [09 · Custom hooks](../09-custom-hooks/overview.en.md)
 - Libraries: [TanStack Query](../../libraries/tanstack-query/overview.en.md), [Zustand](../../libraries/zustand/overview.en.md), [React Router](../../libraries/react-router/overview.en.md)
 - In other tracks: [architectural patterns](../../../software-design/modules/10-architectural-patterns/overview.en.md), [Angular: architecture](../../../angular/modules/19-architecture/overview.en.md), [Blazor: architecture](../../../blazor/modules/20-architecture/overview.en.md)
+- [15 · Architecture and security (Vue)](../../../vue/modules/15-architecture-and-security/overview.en.md)

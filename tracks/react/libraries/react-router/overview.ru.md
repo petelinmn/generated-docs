@@ -54,3 +54,4 @@ const router = createBrowserRouter([{ path: '/', element: <p>home</p> }]);
 
 - Пререквизиты: [props и композиция](../../modules/02-props-and-composition/overview.ru.md)
 - Дальше: [загрузка данных](../../recipes/data-fetching/overview.ru.md)
+- [07 · Маршрутизация (Vue)](../../../vue/modules/07-routing/overview.ru.md)

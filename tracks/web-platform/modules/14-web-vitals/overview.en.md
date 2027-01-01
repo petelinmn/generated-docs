@@ -55,3 +55,4 @@ new PerformanceObserver(list => console.log(list.getEntries().at(-1)))
 
 - Before: [09 · Rendering](../09-browser-rendering/overview.en.md), [10 · Loading](../10-resource-loading/overview.en.md), [11 · Images and fonts](../11-images-fonts-media/overview.en.md)
 - Next: [15 · Diagnostics](../15-performance-diagnostics/overview.en.md)
+- [13 · Rendering and performance (Vue)](../../../vue/modules/13-rendering-and-performance/overview.en.md)

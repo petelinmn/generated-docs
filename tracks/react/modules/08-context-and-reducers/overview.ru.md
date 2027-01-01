@@ -80,3 +80,4 @@ function Counter() {
 - [MobX](../../libraries/mobx/overview.ru.md)
 - [Zustand](../../libraries/zustand/overview.ru.md)
 - [Angular: управление состоянием](../../../angular/modules/11-state-management/overview.ru.md)
+- [08 · Общее состояние (Vue)](../../../vue/modules/08-state/overview.ru.md)

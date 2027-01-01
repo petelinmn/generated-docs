@@ -76,3 +76,4 @@ function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 - [React Router](../../libraries/react-router/overview.en.md)
 - [Angular component interaction](../../../angular/modules/04-component-interaction/overview.en.md)
 - [Angular dynamic components and DI](../../../angular/modules/17-dynamic-components-and-advanced-di/overview.en.md)
+- [04 · Components (Vue)](../../../vue/modules/04-components/overview.en.md)

@@ -64,3 +64,4 @@ src/
 - Пререквизиты: [08 · Context и редьюсеры](../08-context-and-reducers/overview.ru.md), [09 · Пользовательские хуки](../09-custom-hooks/overview.ru.md)
 - Библиотеки: [TanStack Query](../../libraries/tanstack-query/overview.ru.md), [Zustand](../../libraries/zustand/overview.ru.md), [React Router](../../libraries/react-router/overview.ru.md)
 - В других треках: [архитектурные паттерны](../../../software-design/modules/10-architectural-patterns/overview.ru.md), [Angular: архитектура](../../../angular/modules/19-architecture/overview.ru.md), [Blazor: архитектура](../../../blazor/modules/20-architecture/overview.ru.md)
+- [15 · Архитектура и безопасность (Vue)](../../../vue/modules/15-architecture-and-security/overview.ru.md)

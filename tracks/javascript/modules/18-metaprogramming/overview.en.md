@@ -81,3 +81,4 @@ Reading the property went through the `get` trap.
 - Next: module 19 · Performance and memory (in the [roadmap](../../overview.en.md))
 - Analogues in other tracks: [C#: reflection and source generators](../../../csharp/modules/20-reflection-and-source-generators/overview.en.md), [Python](../../../python/overview.en.md) (magic methods, metaclasses)
 - Next: [19 · Performance and memory](../19-performance-and-memory/overview.en.md)
+- [12 · Reactivity internals (Vue)](../../../vue/modules/12-reactivity-internals/overview.en.md)

@@ -81,3 +81,4 @@ test('increments on click', async () => {
 - Next: the following module of the [React roadmap](../../overview.en.md)
 - [Project: task board](../../projects/task-board/overview.en.md)
 - [Angular testing](../../../angular/modules/13-testing/overview.en.md)
+- [11 · Testing (Vue)](../../../vue/modules/11-testing/overview.en.md)

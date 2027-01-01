@@ -55,3 +55,4 @@ element.textContent = userInput; // never element.innerHTML
 
 - Before: [07 · Forms](../07-forms/overview.en.md)
 - Next: [18 · Web components](../18-web-components/overview.en.md)
+- [15 · Architecture and security (Vue)](../../../vue/modules/15-architecture-and-security/overview.en.md)

@@ -194,7 +194,7 @@ All the values are strings. In a component they are given by `useRoute()`, and n
 **Not suitable, take something else:**
 
 - one page with a widget → no router is needed;
-- a blog, documentation → Nuxt or VitePress with ready HTML ([module 14](../../overview.en.md)).
+- a blog, documentation → Nuxt or VitePress with ready HTML ([module 14](../14-ssr-and-nuxt/overview.en.md)).
 
 | | Vue Router | Nuxt | Ordinary server pages |
 |---|---|---|---|

@@ -84,3 +84,4 @@ $ node --test
 - Python analogue: [Testing with pytest](../../../python/modules/12-testing-pytest/overview.en.md)
 - [RxJS testing streams](../../../rxjs/modules/09-testing/overview.en.md)
 - [Angular testing](../../../angular/modules/13-testing/overview.en.md)
+- [11 · Testing (Vue)](../../../vue/modules/11-testing/overview.en.md)

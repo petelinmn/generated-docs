@@ -388,3 +388,63 @@ A long list in which only the visible rows are created. [More](modules/13-render
 <!-- match: Vapor Mode -->
 
 Compiling Vue templates without a virtual DOM. [More](modules/13-rendering-and-performance/expert.en.md)
+
+## XSS
+
+<!-- match: XSS -->
+
+Running a foreign script on a page on behalf of a visitor. [More](modules/15-architecture-and-security/basics.en.md)
+
+## v-html
+
+<!-- match: `v-html` -->
+
+Inserts a string as HTML without cleaning; dangerous for user data. [More](modules/15-architecture-and-security/basics.en.md)
+
+## DOMPurify
+
+<!-- match: DOMPurify, `DOMPurify` -->
+
+A library that removes dangerous things from HTML. [More](modules/15-architecture-and-security/advanced.en.md)
+
+## CSP
+
+<!-- match: CSP, Content-Security-Policy -->
+
+A header that lists the allowed sources of scripts and resources. [More](modules/15-architecture-and-security/expert.en.md)
+
+## Error boundary
+
+<!-- match: error boundary, `onErrorCaptured` -->
+
+A component that catches a failure inside and shows a replacement. [More](modules/15-architecture-and-security/advanced.en.md)
+
+## SSR
+
+<!-- match: SSR -->
+
+Server-side rendering: the HTML of a page is created on the server on request. [More](modules/14-ssr-and-nuxt/basics.en.md)
+
+## SSG
+
+<!-- match: SSG -->
+
+The HTML of all pages is created in advance, at build time. [More](modules/14-ssr-and-nuxt/basics.en.md)
+
+## Hydration
+
+<!-- match: hydration -->
+
+Attaching an application to the HTML sent by the server. [More](modules/14-ssr-and-nuxt/basics.en.md)
+
+## Nuxt
+
+<!-- match: Nuxt -->
+
+A framework based on Vue: routes from files, server rendering, API handlers. [More](modules/14-ssr-and-nuxt/basics.en.md)
+
+## Hydration mismatch
+
+<!-- match: hydration mismatch -->
+
+The first render in the browser differs from the HTML of the server. [More](modules/14-ssr-and-nuxt/advanced.en.md)

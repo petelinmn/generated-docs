@@ -55,3 +55,4 @@ element.textContent = userInput; // never element.innerHTML
 
 - Раньше: [07 · Формы](../07-forms/overview.ru.md)
 - Дальше: [18 · Веб-компоненты](../18-web-components/overview.ru.md)
+- [15 · Архитектура и безопасность (Vue)](../../../vue/modules/15-architecture-and-security/overview.ru.md)

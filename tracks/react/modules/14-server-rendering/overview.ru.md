@@ -72,3 +72,4 @@ hydrateRoot(document.getElementById('root')!, <Counter />);
 - Пререквизиты: [06 · Эффекты](../06-effects/overview.ru.md), [12 · Конкурентные возможности](../12-concurrent-features/overview.ru.md), [13 · Actions](../13-actions/overview.ru.md)
 - Дальнейшие темы: [дорожная карта React](../../overview.ru.md)
 - [Angular: SSR и гидратация](../../../angular/modules/16-ssr-and-hydration/overview.ru.md)
+- [14 · SSR и Nuxt (Vue)](../../../vue/modules/14-ssr-and-nuxt/overview.ru.md)

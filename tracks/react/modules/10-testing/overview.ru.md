@@ -81,3 +81,4 @@ test('increments on click', async () => {
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [Проект: доска задач](../../projects/task-board/overview.ru.md)
 - [Angular: тестирование](../../../angular/modules/13-testing/overview.ru.md)
+- [11 · Тестирование (Vue)](../../../vue/modules/11-testing/overview.ru.md)

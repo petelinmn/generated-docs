@@ -68,3 +68,4 @@ export function useToggle(initial = false) {
 - Дальше: следующий модуль по [дорожной карте React](../../overview.ru.md)
 - [10 · Тестирование](../10-testing/overview.ru.md)
 - [Zustand](../../libraries/zustand/overview.ru.md)
+- [05 · Жизненный цикл и composables (Vue)](../../../vue/modules/05-lifecycle-and-composables/overview.ru.md)

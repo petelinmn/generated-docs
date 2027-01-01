@@ -54,3 +54,4 @@ const q = useQuery({ queryKey: ['todos'], queryFn: fetchTodos });
 
 - Prerequisites: [effects](../../modules/06-effects/overview.en.md)
 - Alternatives: [RTK Query](../redux/overview.en.md)
+- [09 · Server data (Vue)](../../../vue/modules/09-data-and-async/overview.en.md)

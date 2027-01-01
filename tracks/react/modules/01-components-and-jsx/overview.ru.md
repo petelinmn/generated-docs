@@ -74,3 +74,4 @@ console.log(renderToStaticMarkup(<Greeting />));
 - [Angular: основы и CLI](../../../angular/modules/01-basics-and-cli/overview.ru.md)
 - [Angular: шаблоны](../../../angular/modules/02-templates/overview.ru.md)
 - Аналог на C#: [Blazor: компоненты и Razor](../../../blazor/modules/02-components-and-razor/overview.ru.md)
+- [01 · Первое приложение (Vue)](../../../vue/modules/01-first-app/overview.ru.md)

@@ -60,3 +60,4 @@ renderToStaticMarkup(<p>{review}</p>);
 
 - Пререквизиты: [01 · Компоненты и JSX](../01-components-and-jsx/overview.ru.md), [14 · Серверный рендеринг](../14-server-rendering/overview.ru.md)
 - В других треках: [XSS](../../../application-security/modules/03-xss/overview.ru.md), [межсайтовые запросы](../../../application-security/modules/04-cross-site-requests/overview.ru.md), [Blazor: безопасность](../../../blazor/modules/18-security/overview.ru.md)
+- [15 · Архитектура и безопасность (Vue)](../../../vue/modules/15-architecture-and-security/overview.ru.md)

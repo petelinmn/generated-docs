@@ -81,3 +81,4 @@ get a
 - Дальше: модуль 19 · Производительность и память (в [дорожной карте](../../overview.ru.md))
 - Аналоги в других треках: [C#: отражение и генераторы кода](../../../csharp/modules/20-reflection-and-source-generators/overview.ru.md), [Python](../../../python/overview.ru.md) (магические методы, метаклассы)
 - Дальше: [19 · Производительность и память](../19-performance-and-memory/overview.ru.md)
+- [12 · Устройство реактивности (Vue)](../../../vue/modules/12-reactivity-internals/overview.ru.md)

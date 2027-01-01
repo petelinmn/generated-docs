@@ -70,3 +70,4 @@ function Upper() {
 - [13 · Actions](../13-actions/overview.ru.md)
 - [Рецепт: проверка форм](../../recipes/form-validation/overview.ru.md)
 - [Angular: формы](../../../angular/modules/09-forms/overview.ru.md)
+- [06 · Формы (Vue)](../../../vue/modules/06-forms/overview.ru.md)

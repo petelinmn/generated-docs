@@ -54,3 +54,4 @@ const router = createBrowserRouter([{ path: '/', element: <p>home</p> }]);
 
 - Prerequisites: [props and composition](../../modules/02-props-and-composition/overview.en.md)
 - Next: [data fetching](../../recipes/data-fetching/overview.en.md)
+- [07 · Routing (Vue)](../../../vue/modules/07-routing/overview.en.md)

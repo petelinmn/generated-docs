@@ -194,7 +194,7 @@ Not here: the order is the same. But when rows are rearranged, Vue starts rewrit
 - The one who read is updated.
 - A component is a boundary of an update.
 
-**Next:** the page is still empty until the JavaScript is loaded. Ready HTML from a server is in [module 14](../../overview.en.md).
+**Next:** the page is still empty until the JavaScript is loaded. Ready HTML from a server is in [module 14](../14-ssr-and-nuxt/overview.en.md).
 
 ## Related materials
 
