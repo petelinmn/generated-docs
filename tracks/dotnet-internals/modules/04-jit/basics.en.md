@@ -232,7 +232,7 @@ The `call` returns.
 - Inlining removes calls and opens up the other optimizations.
 - ReadyToRun makes the start faster without hindering tier 1.
 
-**Next:** the JIT removes a part of allocations, the rest goes to the garbage collector, see [module 05](../../overview.en.md#roadmap).
+**Next:** the JIT removes a part of allocations, the rest goes to the garbage collector, see [module 05](../05-gc/overview.en.md).
 
 ## Related materials
 
