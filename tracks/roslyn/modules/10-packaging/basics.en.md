@@ -360,7 +360,7 @@ No: the assembly becomes an ordinary reference of the application, the compiler 
 - The release log keeps the history of rules.
 - A package is checked by installing it.
 
-**Next:** so far the compiler worked on files of a project. Running code from a string and replacing calls is in [module 11](../../overview.en.md).
+**Next:** so far the compiler worked on files of a project. Running code from a string and replacing calls is in [module 11](../11-interceptors-and-scripting/overview.en.md).
 
 ## Related materials
 

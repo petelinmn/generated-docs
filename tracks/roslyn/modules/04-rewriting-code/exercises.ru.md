@@ -177,7 +177,7 @@ class Order
 class Logger { public void Log(string text) { } }
 ```
 
-Полное переименование сложнее: другие файлы, переопределения, `nameof`, конфликт имён. Это делает `Renamer` из [модуля 12](../../overview.ru.md).
+Полное переименование сложнее: другие файлы, переопределения, `nameof`, конфликт имён. Это делает `Renamer` из [модуля 12](../12-tooling/overview.ru.md).
 
 </details>
 

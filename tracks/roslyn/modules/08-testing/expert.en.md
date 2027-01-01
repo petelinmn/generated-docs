@@ -257,6 +257,6 @@ Change `ReferenceAssemblies`, for example to `NetStandard.NetStandard20`: a type
 
 ## Sources
 
-- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn-sdk/blob/main/src/Microsoft.CodeAnalysis.Testing/README.md)
+- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn/blob/main/src/RoslynSdk/Microsoft.CodeAnalysis.Testing/README.md)
 - [IncrementalStepRunReason](https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.incrementalsteprunreason)
 - [GeneratorDriverOptions](https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.generatordriveroptions)

@@ -100,7 +100,7 @@ old language: CS0649 Warning, CS8107 Error
 - Without `nullableContextOptions` the notation `string?` causes the warning `CS8632`, while the real danger, `note.Length`, goes unnoticed.
 - In the second line `CS8602` became an error: this is how `<WarningsAsErrors>` works in a project.
 
-If a tool checks someone else's project, these options have to come from the project, otherwise the errors will differ from those of `dotnet build`. `MSBuildWorkspace` does that, see [module 12](../../overview.en.md).
+If a tool checks someone else's project, these options have to come from the project, otherwise the errors will differ from those of `dotnet build`. `MSBuildWorkspace` does that, see [module 12](../12-tooling/overview.en.md).
 
 ## References to assemblies
 

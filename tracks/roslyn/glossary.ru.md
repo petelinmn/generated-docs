@@ -292,3 +292,39 @@ updated: 2027-01-01
 <!-- match: `DevelopmentDependency` -->
 
 Пометка пакета, который нужен только при разработке и не передаётся дальше. [Подробнее](modules/10-packaging/basics.ru.md)
+
+## Перехватчик
+
+<!-- match: перехватчик, перехватчика, перехватчики, перехватчиков, перехватчиком, `InterceptsLocation` -->
+
+Метод, которым компилятор заменяет один конкретный вызов при сборке. [Подробнее](modules/11-interceptors-and-scripting/basics.ru.md)
+
+## Scripting API
+
+<!-- match: Scripting API, `CSharpScript` -->
+
+Библиотека Roslyn, которая компилирует и выполняет строку C# внутри программы. [Подробнее](modules/11-interceptors-and-scripting/basics.ru.md)
+
+## AssemblyLoadContext
+
+<!-- match: `AssemblyLoadContext` -->
+
+Область загрузки сборок; собираемую можно выгрузить. [Подробнее](modules/11-interceptors-and-scripting/advanced.ru.md)
+
+## SymbolFinder
+
+<!-- match: `SymbolFinder` -->
+
+Поиск ссылок, реализаций и наследников символа во всём решении. [Подробнее](modules/12-tooling/basics.ru.md)
+
+## TryApplyChanges
+
+<!-- match: `TryApplyChanges` -->
+
+Записывает новый снимок решения на диск; `false`, если решение успело измениться. [Подробнее](modules/12-tooling/basics.ru.md)
+
+## Пробная сборка
+
+<!-- match: пробная сборка, пробной сборки, пробную сборку -->
+
+Выполнение целей MSBuild без компиляции, чтобы узнать файлы, ссылки и параметры проекта. [Подробнее](modules/12-tooling/expert.ru.md)

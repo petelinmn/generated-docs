@@ -223,13 +223,13 @@ dotnet test --project Shop.Rules.Tests
 
 ```text
 Running tests from Shop.Rules.Tests\bin\Debug\net11.0\Shop.Rules.Tests.dll (net11.0|x64)
-Shop.Rules.Tests\bin\Debug\net11.0\Shop.Rules.Tests.dll (net11.0|x64) passed [+4/x0/?0] (4s 724ms)
+Shop.Rules.Tests\bin\Debug\net11.0\Shop.Rules.Tests.dll (net11.0|x64) passed [+4/x0/?0] (5s 678ms)
 Test run summary: Passed!
   total: 4
   failed: 0
   succeeded: 4
   skipped: 0
-  duration: 7s 029ms
+  duration: 7s 938ms
 ```
 
 The time includes downloading the .NET 9 assemblies and starting the compiler; the following runs are faster.
@@ -309,6 +309,6 @@ No: the comment stands after the semicolon and does not belong to the node. To c
 
 ## Sources
 
-- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn-sdk/blob/main/src/Microsoft.CodeAnalysis.Testing/README.md)
-- [Markup syntax](https://github.com/dotnet/roslyn-sdk/blob/main/src/Microsoft.CodeAnalysis.Testing/README.md#markup-syntax)
+- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn/blob/main/src/RoslynSdk/Microsoft.CodeAnalysis.Testing/README.md)
+- [Testing: basic use cases](https://github.com/dotnet/roslyn/blob/main/src/RoslynSdk/Microsoft.CodeAnalysis.Testing/README.md#basic-use-cases)
 - [Tutorial: Write your first analyzer and code fix](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/tutorials/how-to-write-csharp-analyzer-code-fix)

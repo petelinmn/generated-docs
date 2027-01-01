@@ -177,7 +177,7 @@ class Order
 class Logger { public void Log(string text) { } }
 ```
 
-A full renaming is harder: other files, overrides, `nameof`, a conflict of names. `Renamer` from [module 12](../../overview.en.md) does that.
+A full renaming is harder: other files, overrides, `nameof`, a conflict of names. `Renamer` from [module 12](../12-tooling/overview.en.md) does that.
 
 </details>
 

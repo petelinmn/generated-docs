@@ -322,6 +322,6 @@ A ready library for this is Verify with the package `Verify.SourceGenerators`: i
 
 ## Sources
 
-- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn-sdk/blob/main/src/Microsoft.CodeAnalysis.Testing/README.md)
+- [Microsoft.CodeAnalysis.Testing](https://github.com/dotnet/roslyn/blob/main/src/RoslynSdk/Microsoft.CodeAnalysis.Testing/README.md)
 - [Testing source generators: cookbook](https://github.com/dotnet/roslyn/blob/main/docs/features/source-generators.cookbook.md#unit-testing-of-generators)
 - [Verify: maintenance fee](https://github.com/VerifyTests/Verify/blob/main/docs/maintenance-fee.md)

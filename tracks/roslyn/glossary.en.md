@@ -292,3 +292,39 @@ A warning: an analyzer is built for a newer compiler and is not loaded. [More](m
 <!-- match: `DevelopmentDependency` -->
 
 A mark of a package that is needed only during development and is not passed further. [More](modules/10-packaging/basics.en.md)
+
+## Interceptor
+
+<!-- match: interceptor, interceptors, `InterceptsLocation` -->
+
+A method by which the compiler replaces one particular call at build time. [More](modules/11-interceptors-and-scripting/basics.en.md)
+
+## Scripting API
+
+<!-- match: Scripting API, `CSharpScript` -->
+
+A Roslyn library that compiles and runs a string of C# inside a program. [More](modules/11-interceptors-and-scripting/basics.en.md)
+
+## AssemblyLoadContext
+
+<!-- match: `AssemblyLoadContext` -->
+
+A scope of loading assemblies; a collectible one can be unloaded. [More](modules/11-interceptors-and-scripting/advanced.en.md)
+
+## SymbolFinder
+
+<!-- match: `SymbolFinder` -->
+
+A search for references, implementations and descendants of a symbol over a whole solution. [More](modules/12-tooling/basics.en.md)
+
+## TryApplyChanges
+
+<!-- match: `TryApplyChanges` -->
+
+Writes a new snapshot of a solution to disk; `false` if the solution has changed meanwhile. [More](modules/12-tooling/basics.en.md)
+
+## Design-time build
+
+<!-- match: design-time build, design-time builds -->
+
+Running MSBuild targets without compiling to learn the files, references and options of a project. [More](modules/12-tooling/expert.en.md)
