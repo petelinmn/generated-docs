@@ -79,7 +79,7 @@ temperature 0 again  answer 3
 streaming: pieces 2, calls of the model 4
 ```
 
-The key is a hash of the messages and options. An extra space gives a new key, while "temperature 0 again" hit the cache. Streaming is stored under a separate key: the model was called once more although there already was an ordinary answer to the same question. Similar but different questions are united by a **semantic cache** based on the [closeness of vectors](../../overview.en.md#roadmap); it may return an answer to another question, so it needs a careful threshold.
+The key is a hash of the messages and options. An extra space gives a new key, while "temperature 0 again" hit the cache. Streaming is stored under a separate key: the model was called once more although there already was an ordinary answer to the same question. Similar but different questions are united by a **semantic cache** based on the [closeness of vectors](../05-embeddings-and-vector-search/overview.en.md); it may return an answer to another question, so it needs a careful threshold.
 
 The lifetime of an entry is set by the storage: the default implementation stores entries without an expiration, so a limit is set by overriding `WriteCacheAsync` or by a Redis setting.
 

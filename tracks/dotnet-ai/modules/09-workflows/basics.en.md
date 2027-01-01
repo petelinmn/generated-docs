@@ -99,7 +99,7 @@ flowchart TD
 - `Build` builds the graph anew for every run: steps made from functions cannot be reused, the library throws an exception.
 - `ToMermaidString` draws the diagram right from the code: the documentation does not diverge from the program.
 
-In a real assistant the step `read` calls a model with [structured output](../../overview.en.md#roadmap). The rest does not change: the decision of the model is data, the route is code.
+In a real assistant the step `read` calls a model with [structured output](../02-prompts-and-structured-output/overview.en.md). The rest does not change: the decision of the model is data, the route is code.
 
 ## Waiting for a person
 

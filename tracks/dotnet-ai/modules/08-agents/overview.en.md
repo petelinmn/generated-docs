@@ -81,7 +81,7 @@ Which order?
 | Task | Choice |
 |---|---|
 | the steps are not known in advance | an agent |
-| the steps are known | code or a [workflow](../../overview.en.md#roadmap) |
+| the steps are known | code or a [workflow](../09-workflows/overview.en.md) |
 | one question — one answer | `IChatClient` |
 
 ## Material levels

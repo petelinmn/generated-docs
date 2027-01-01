@@ -104,7 +104,7 @@ Contents: Tea is returned within 30 days.
 Include citations to the source document with document name and link if document name and link is available.
 ```
 
-`TextSearchProvider` joins [RAG](../../overview.en.md#roadmap) with an agent: it takes your search function and adds what is found itself, as a message with a request to name the sources. The other mode, `OnDemandFunctionCalling`, gives the search as a tool.
+`TextSearchProvider` joins [RAG](../06-rag/overview.en.md) with an agent: it takes your search function and adds what is found itself, as a message with a request to name the sources. The other mode, `OnDemandFunctionCalling`, gives the search as a tool.
 
 ## A loop until the result
 

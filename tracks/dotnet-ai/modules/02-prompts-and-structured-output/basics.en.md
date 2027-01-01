@@ -247,7 +247,7 @@ In the first call the schema is passed to the provider as a separate parameter, 
 
 - a person reads the response → ordinary text and streaming;
 - the format is strict and known → a parser or a regular expression;
-- the model has to perform an action → [tool calling](../../overview.en.md#roadmap), module 03.
+- the model has to perform an action → [tool calling](../03-tool-calling/overview.en.md), module 03.
 
 | Way | Form of the response | When |
 |---|---|---|

@@ -104,7 +104,7 @@ Contents: Tea is returned within 30 days.
 Include citations to the source document with document name and link if document name and link is available.
 ```
 
-`TextSearchProvider` соединяет [RAG](../../overview.ru.md#дорожная-карта) с агентом: принимает вашу функцию поиска и сам добавляет найденное сообщением с просьбой указать источники. Другой режим, `OnDemandFunctionCalling`, отдаёт поиск инструментом.
+`TextSearchProvider` соединяет [RAG](../06-rag/overview.ru.md) с агентом: принимает вашу функцию поиска и сам добавляет найденное сообщением с просьбой указать источники. Другой режим, `OnDemandFunctionCalling`, отдаёт поиск инструментом.
 
 ## Цикл до результата
 
