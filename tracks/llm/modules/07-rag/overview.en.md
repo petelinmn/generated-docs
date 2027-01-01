@@ -114,3 +114,4 @@ The simplest lexical search returned `d1` and `d2`; for a query with no matches 
 - [pgvector](../../libraries/pgvector/overview.en.md)
 - [Recipe: RAG over documentation](../../recipes/rag-over-docs/overview.en.md)
 - Next: [08a · Agentic RAG](../08a-agentic-rag/overview.en.md)
+- [06 · Answers from your own data (RAG) (.NET AI)](../../../dotnet-ai/modules/06-rag/overview.en.md)

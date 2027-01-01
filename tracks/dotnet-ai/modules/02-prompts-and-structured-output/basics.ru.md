@@ -68,7 +68,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");

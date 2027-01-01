@@ -108,3 +108,4 @@ The handler answers `tools/list` and `tools/call`. An error inside the tool (the
 - Security: [16 · LLM security](../16-security/overview.en.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.en.md)
 - [Recipe: your own MCP server](../../recipes/mcp-server/overview.en.md)
+- [07 · MCP servers and clients (.NET AI)](../../../dotnet-ai/modules/07-mcp/overview.en.md)

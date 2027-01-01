@@ -124,3 +124,135 @@ A second model used when the main one fails. [More](modules/04-pipeline-and-di/a
 <!-- match: semantic cache -->
 
 A cache that finds an answer to a question with a similar meaning. [More](modules/04-pipeline-and-di/expert.en.md)
+
+## Embedding
+
+<!-- match: embedding, embeddings -->
+
+A vector of numbers expressing the meaning of a text. [More](modules/05-embeddings-and-vector-search/basics.en.md)
+
+## Cosine similarity
+
+<!-- match: cosine similarity, cosine -->
+
+A measure of how similar the directions of two vectors are: 1 is the same, 0 is nothing in common. [More](modules/05-embeddings-and-vector-search/basics.en.md)
+
+## Vector store
+
+<!-- match: vector store, `VectorStoreCollection`, `InMemoryVectorStore` -->
+
+A store of records with vectors that finds the ones nearest to a query. [More](modules/05-embeddings-and-vector-search/basics.en.md)
+
+## IEmbeddingGenerator
+
+<!-- match: `IEmbeddingGenerator` -->
+
+The common .NET interface to embedding models. [More](modules/05-embeddings-and-vector-search/basics.en.md)
+
+## Hybrid search
+
+<!-- match: hybrid search -->
+
+A combination of search by meaning and by words. [More](modules/05-embeddings-and-vector-search/expert.en.md)
+
+## HNSW
+
+<!-- match: `Hnsw`, HNSW -->
+
+An approximate index: a graph used to find close vectors quickly. [More](modules/05-embeddings-and-vector-search/expert.en.md)
+
+## RAG
+
+<!-- match: RAG -->
+
+Finding suitable pieces of documents and answering only from them. [More](modules/06-rag/basics.en.md)
+
+## Chunk
+
+<!-- match: piece, pieces, chunk, chunks -->
+
+A meaningful part of a document that is clear on its own; the unit of search. [More](modules/06-rag/basics.en.md)
+
+## Reranking
+
+<!-- match: reranking -->
+
+A second, more precise rating of the found pieces before passing them to a model. [More](modules/06-rag/expert.en.md)
+
+## recall@k
+
+<!-- match: recall@k -->
+
+The share of questions for which the needed document got into the first k results. [More](modules/06-rag/expert.en.md)
+
+## MCP
+
+<!-- match: MCP -->
+
+A protocol for connecting tools, resources and prompts to an application with a model. [More](modules/07-mcp/basics.en.md)
+
+## MCP server
+
+<!-- match: `McpServerTool`, `AddMcpServer`, MCP server, MCP servers -->
+
+A program that publishes tools, resources and prompts. [More](modules/07-mcp/basics.en.md)
+
+## stdio
+
+<!-- match: stdio -->
+
+A transport through the standard input and output of a child process. [More](modules/07-mcp/basics.en.md)
+
+## MCP resource
+
+<!-- match: `McpServerResource` -->
+
+Data at an address that an application reads and puts into a request. [More](modules/07-mcp/advanced.en.md)
+
+## Agent
+
+<!-- match: agent, agents, `AIAgent` -->
+
+A model with a role, tools and a memory that chooses the steps itself. [More](modules/08-agents/basics.en.md)
+
+## Agent session
+
+<!-- match: session, sessions, `AgentSession` -->
+
+The state of one dialog with an agent; saved to JSON. [More](modules/08-agents/basics.en.md)
+
+## Context provider
+
+<!-- match: context provider, context providers, `AIContextProvider` -->
+
+Adds information to an agent before a call and remembers new things after it. [More](modules/08-agents/advanced.en.md)
+
+## Workflow
+
+<!-- match: workflow, workflows, `Workflow`, `WorkflowBuilder` -->
+
+A graph of steps with models, people and code whose order is set by the programmer. [More](modules/09-workflows/basics.en.md)
+
+## Executor
+
+<!-- match: executor, executors, `Executor` -->
+
+A step of a workflow: takes a message and gives a result. [More](modules/09-workflows/basics.en.md)
+
+## RequestPort
+
+<!-- match: `RequestPort` -->
+
+The place of a workflow where it waits for an answer of a person or an external system. [More](modules/09-workflows/basics.en.md)
+
+## Checkpoint
+
+<!-- match: checkpoint, checkpoints, `CheckpointManager` -->
+
+A saved state of a workflow from which it is continued. [More](modules/09-workflows/advanced.en.md)
+
+## Superstep
+
+<!-- match: superstep, supersteps -->
+
+One pass of the graph: ready steps work in parallel, messages are delivered in the next one. [More](modules/09-workflows/expert.en.md)

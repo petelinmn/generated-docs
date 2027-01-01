@@ -114,3 +114,4 @@ Question: How many days for refunds?
 - [pgvector](../../libraries/pgvector/overview.ru.md)
 - [Рецепт: RAG по документации](../../recipes/rag-over-docs/overview.ru.md)
 - Дальше: [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md)
+- [06 · Ответы по своим данным (RAG) (.NET AI)](../../../dotnet-ai/modules/06-rag/overview.ru.md)

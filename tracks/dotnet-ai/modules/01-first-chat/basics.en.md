@@ -67,7 +67,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -234,7 +240,7 @@ Only the creation of the client changes; the rest of the code of the track stays
 |---|---|
 | Microsoft.Extensions.AI | the foundation: a common interface, tools, a cache, tracing |
 | the library of a provider | its special features are needed |
-| Microsoft Agent Framework | agents and workflows, [module 08](../../overview.en.md#roadmap) |
+| Microsoft Agent Framework | agents and workflows, [module 08](../08-agents/overview.en.md) |
 | Semantic Kernel | existing projects; for new agents Microsoft develops Agent Framework |
 
 ## Try it yourself

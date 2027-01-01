@@ -96,3 +96,4 @@ scaled vector same score: 1.0
 - [Qdrant](../../libraries/qdrant/overview.ru.md)
 - [pgvector](../../libraries/pgvector/overview.ru.md)
 - [Рецепт: RAG по документации](../../recipes/rag-over-docs/overview.ru.md)
+- [05 · Эмбеддинги и векторный поиск (.NET AI)](../../../dotnet-ai/modules/05-embeddings-and-vector-search/overview.ru.md)

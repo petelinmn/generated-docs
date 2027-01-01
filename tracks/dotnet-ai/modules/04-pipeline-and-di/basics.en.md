@@ -67,7 +67,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -260,7 +266,7 @@ When the client is first taken from the container: there is no `IDistributedCach
 - `AddChatClient` makes the pipeline an ordinary service.
 - A cache, a log and tools are added with one line each.
 
-**Next:** the fundamentals are complete — the assistant answers, calls methods and is built into an application. But it does not know the rules of the shop written in documents. How to search text by meaning is in [module 05](../../overview.en.md#roadmap).
+**Next:** the fundamentals are complete — the assistant answers, calls methods and is built into an application. But it does not know the rules of the shop written in documents. How to search text by meaning is in [module 05](../05-embeddings-and-vector-search/overview.en.md).
 
 ## Related materials
 

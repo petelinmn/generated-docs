@@ -96,3 +96,4 @@ The vectors here are made up and three-dimensional: real ones have hundreds or t
 - [Qdrant](../../libraries/qdrant/overview.en.md)
 - [pgvector](../../libraries/pgvector/overview.en.md)
 - [Recipe: RAG over documentation](../../recipes/rag-over-docs/overview.en.md)
+- [05 · Embeddings and vector search (.NET AI)](../../../dotnet-ai/modules/05-embeddings-and-vector-search/overview.en.md)

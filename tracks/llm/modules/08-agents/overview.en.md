@@ -102,3 +102,5 @@ The stub planner picks steps by the accumulated observations; the loop ends with
 - [Agent frameworks](../../libraries/agent-frameworks/overview.en.md)
 - [Recipe: an agent with tools](../../recipes/agent-with-tools/overview.en.md)
 - Next: [08a · Agentic RAG](../08a-agentic-rag/overview.en.md), [12a · Harness engineering](../12a-harness-engineering/overview.en.md)
+- [08 · Agents (.NET AI)](../../../dotnet-ai/modules/08-agents/overview.en.md)
+- [09 · Workflows of several agents (.NET AI)](../../../dotnet-ai/modules/09-workflows/overview.en.md)

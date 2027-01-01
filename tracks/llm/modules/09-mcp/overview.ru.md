@@ -108,3 +108,4 @@ for req in [
 - Безопасность: [16 · Безопасность LLM](../16-security/overview.ru.md)
 - [MCP SDK](../../libraries/mcp-sdk/overview.ru.md)
 - [Рецепт: свой MCP-сервер](../../recipes/mcp-server/overview.ru.md)
+- [07 · MCP-серверы и клиенты (.NET AI)](../../../dotnet-ai/modules/07-mcp/overview.ru.md)

@@ -67,7 +67,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -260,7 +266,7 @@ You have 30 days to return the tea.
 - `AddChatClient` делает конвейер обычным сервисом.
 - Кэш, журнал и инструменты добавляются одной строкой каждый.
 
-**Дальше:** основы пройдены — помощник отвечает, вызывает методы и встроен в приложение. Но он не знает правил магазина, записанных в документах. Как искать текст по смыслу — [модуль 05](../../overview.ru.md#дорожная-карта).
+**Дальше:** основы пройдены — помощник отвечает, вызывает методы и встроен в приложение. Но он не знает правил магазина, записанных в документах. Как искать текст по смыслу — [модуль 05](../05-embeddings-and-vector-search/overview.ru.md).
 
 ## Связанные материалы
 

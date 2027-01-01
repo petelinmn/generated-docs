@@ -102,3 +102,5 @@ observations: ['price=40, qty=3', '120']
 - [Агентные фреймворки](../../libraries/agent-frameworks/overview.ru.md)
 - [Рецепт: агент с инструментами](../../recipes/agent-with-tools/overview.ru.md)
 - Дальше: [08a · Agentic RAG](../08a-agentic-rag/overview.ru.md), [12a · Harness engineering](../12a-harness-engineering/overview.ru.md)
+- [08 · Агенты (.NET AI)](../../../dotnet-ai/modules/08-agents/overview.ru.md)
+- [09 · Сценарии из нескольких агентов (.NET AI)](../../../dotnet-ai/modules/09-workflows/overview.ru.md)

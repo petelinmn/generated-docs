@@ -71,7 +71,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -215,14 +221,14 @@ A model chooses a tool by its name and description, so they are written as a hin
 **Not suitable, better take something else:**
 
 - the data is needed in every answer → put it into the request, it is cheaper;
-- large texts are needed by meaning → search in documents, [module 06](../../overview.en.md#roadmap);
+- large texts are needed by meaning → search in documents, [module 06](../06-rag/overview.en.md);
 - the sequence is rigid → ordinary code.
 
 | Way | Who decides what to run | Predictability |
 |---|---|---|
 | code calls the model | the programmer | high |
 | tools | the model within the list | medium |
-| an agent with many steps, [module 08](../../overview.en.md#roadmap) | the model | low |
+| an agent with many steps, [module 08](../08-agents/overview.en.md) | the model | low |
 
 ## Try it yourself
 

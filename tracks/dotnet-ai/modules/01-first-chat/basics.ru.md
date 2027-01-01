@@ -67,7 +67,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -234,7 +240,7 @@ Console.WriteLine(await client.GetResponseAsync("Say hello to a customer of a te
 |---|---|
 | Microsoft.Extensions.AI | основа: общий интерфейс, инструменты, кэш, трассировка |
 | библиотека поставщика | нужны его особые возможности |
-| Microsoft Agent Framework | агенты и сценарии, [модуль 08](../../overview.ru.md#дорожная-карта) |
+| Microsoft Agent Framework | агенты и сценарии, [модуль 08](../08-agents/overview.ru.md) |
 | Semantic Kernel | существующие проекты; для новых агентов Microsoft развивает Agent Framework |
 
 ## Попробуйте сами

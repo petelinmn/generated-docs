@@ -71,7 +71,13 @@ public sealed class FakeChatClient(Func<IList<ChatMessage>, ChatOptions?, ChatMe
         IEnumerable<ChatMessage> messages, ChatOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        foreach (var word in reply([.. messages], options).Text.Split(' '))
+        var message = reply([.. messages], options);
+        if (message.Text.Length == 0)                       // a tool call comes in one piece
+        {
+            yield return new ChatResponseUpdate(message.Role, message.Contents);
+            yield break;
+        }
+        foreach (var word in message.Text.Split(' '))
         {
             await Task.Delay(1, cancellationToken);
             yield return new ChatResponseUpdate(ChatRole.Assistant, word + " ");
@@ -215,14 +221,14 @@ assistant | It is on its way.
 **Не подходит, лучше взять другое:**
 
 - данные нужны в каждом ответе → положить в запрос, это дешевле;
-- нужны большие тексты по смыслу → поиск по документам, [модуль 06](../../overview.ru.md#дорожная-карта);
+- нужны большие тексты по смыслу → поиск по документам, [модуль 06](../06-rag/overview.ru.md);
 - последовательность жёсткая → обычный код.
 
 | Способ | Кто решает, что выполнить | Предсказуемость |
 |---|---|---|
 | код вызывает модель | программист | высокая |
 | инструменты | модель в рамках списка | средняя |
-| агент со многими шагами, [модуль 08](../../overview.ru.md#дорожная-карта) | модель | низкая |
+| агент со многими шагами, [модуль 08](../08-agents/overview.ru.md) | модель | низкая |
 
 ## Попробуйте сами
 
