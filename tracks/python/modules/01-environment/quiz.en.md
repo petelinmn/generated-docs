@@ -8,8 +8,8 @@ slug: 01-environment
 part: 1
 tags: [python, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2027-01-02
 ---
 
 # Quiz: environment and tools
@@ -84,7 +84,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **C.** `.venv/` is a local platform-dependent artifact.
-→ [Advanced](advanced.en.md#dependency-management)
+→ [Advanced](advanced.en.md#dependencies-with-uv)
 
 </details>
 
@@ -98,7 +98,7 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **A.** `sys.executable` points to the interpreter executable.
-→ [Advanced](advanced.en.md#interpreter-selection)
+→ [Advanced](advanced.en.md#which-interpreter-is-running)
 
 </details>
 
@@ -112,11 +112,11 @@ updated: 2026-11-25
 <details><summary>Answer</summary>
 
 **B.** A lock file enables reproducible installation after dependency resolution.
-→ [Advanced](advanced.en.md#dependency-management)
+→ [Advanced](advanced.en.md#dependencies-with-uv)
 
 </details>
 
-## 8. 🟡 What does this print outside and inside a virtual environment when prefixes match?
+## 8. 🟡 What does this print outside and inside a virtual environment?
 
 ```python
 import sys
@@ -130,8 +130,8 @@ print(sys.prefix == sys.base_prefix)
 
 <details><summary>Answer</summary>
 
-**B.** In the base interpreter the prefixes match; inside a virtual environment they usually differ.
-→ [Expert](expert.en.md#virtual-environments)
+**B.** In the base interpreter the prefixes match; inside a virtual environment `sys.prefix` points to the environment folder.
+→ [Expert](expert.en.md#the-structure-of-a-virtual-environment)
 
 </details>
 
@@ -142,7 +142,7 @@ print(sys.prefix == sys.base_prefix)
 <details><summary>Answer</summary>
 
 `pip` probably belongs to another interpreter or virtual environment. Check `sys.executable` and use `uv add rich` or `python -m pip install rich`.
-→ [Expert](expert.en.md#2-two-python-installations-and-one-pip)
+→ [Expert](expert.en.md#2-two-pythons-and-one-pip)
 
 </details>
 
@@ -158,4 +158,4 @@ Name three project artifacts and explain which ones belong in Git.
 
 </details>
 
-→ [Advanced](advanced.en.md#dependency-management)
+→ [Advanced](advanced.en.md#dependencies-with-uv)

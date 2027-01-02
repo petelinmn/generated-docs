@@ -8,8 +8,8 @@ slug: 01-environment
 part: 1
 tags: [python, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+"
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2027-01-02
 ---
 
 # Квиз: окружение и инструменты
@@ -84,7 +84,7 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **C.** `.venv/` является локальным зависимым от платформы артефактом.
-→ [Продвинутая теория](advanced.ru.md#управление-зависимостями)
+→ [Продвинутая теория](advanced.ru.md#зависимости-с-uv)
 
 </details>
 
@@ -98,7 +98,7 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **A.** `sys.executable` указывает на исполняемый файл интерпретатора.
-→ [Продвинутая теория](advanced.ru.md#выбор-интерпретатора)
+→ [Продвинутая теория](advanced.ru.md#какой-интерпретатор-работает)
 
 </details>
 
@@ -112,11 +112,11 @@ updated: 2026-11-25
 <details><summary>Ответ</summary>
 
 **B.** Lock-файл нужен для воспроизводимой установки после разрешения зависимостей.
-→ [Продвинутая теория](advanced.ru.md#управление-зависимостями)
+→ [Продвинутая теория](advanced.ru.md#зависимости-с-uv)
 
 </details>
 
-## 8. 🟡 Что выведет этот код вне и внутри virtual environment при равных префиксах?
+## 8. 🟡 Что выведет этот код вне виртуального окружения и внутри него?
 
 ```python
 import sys
@@ -130,8 +130,8 @@ print(sys.prefix == sys.base_prefix)
 
 <details><summary>Ответ</summary>
 
-**B.** В базовом интерпретаторе префиксы совпадают; в virtual environment обычно отличаются.
-→ [Экспертная теория](expert.ru.md#виртуальные-окружения)
+**B.** В базовом интерпретаторе префиксы совпадают; в виртуальном окружении `sys.prefix` указывает на папку окружения.
+→ [Экспертная теория](expert.ru.md#устройство-виртуального-окружения)
 
 </details>
 
@@ -158,4 +158,4 @@ print(sys.prefix == sys.base_prefix)
 
 </details>
 
-→ [Продвинутая теория](advanced.ru.md#управление-зависимостями)
+→ [Продвинутая теория](advanced.ru.md#зависимости-с-uv)

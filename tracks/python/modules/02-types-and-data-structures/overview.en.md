@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [types, numbers, strings, list, tuple, dict, set, mutability, references]
 versions: "Python 3.12+"
-status: draft
-updated: 2026-12-09
+status: verified
+updated: 2027-01-02
 ---
 
 # Types and data structures
@@ -58,15 +58,15 @@ list
 - ✅ Use `dict` for named key–value pairs.
 - ✅ Use `set` for unique unordered elements.
 - ❌ Do not use a mutable object as a dictionary key or set element.
-- ❌ Do not rely on an interned singleton of a type; use `is None` for `None`.
+- ❌ Do not keep money in `float`; use `Decimal` or whole cents.
 
 ## Levels of this material
 
 | Level | What's inside |
 |---|---|
 | [1. Basics](basics.en.md) | types, numbers, strings, lists, tuples, dictionaries, sets |
-| [2. Advanced](advanced.en.md) | mutability, copying, identity, comparisons, representation |
-| [3. Expert](expert.en.md) | type reference, object model internals, traps, interview questions |
+| [2. Advanced](advanced.en.md) | slices, sorting by a key, `collections`, the cost of operations, money, text and bytes, formatting |
+| [3. Expert](expert.en.md) | method reference, internals of lists, dictionaries and strings, new in 3.15, traps, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |

@@ -7,8 +7,8 @@ doc: exercises
 slug: 02-types-and-data-structures
 part: 1
 tags: [types, list, tuple, dict, set, copy]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2027-01-02
 ---
 
 # Exercises: types and data structures
@@ -21,7 +21,7 @@ updated: 2026-11-25
 
 **Task:** write a loop that prints the type of each element in a list.
 
-**Expected result:** `42:int`, `3.14:float`, `hello:str`, `True:bool`, `None:NoneType`.
+**Expected result:** `42:int`, `3.14:float`, `'hello':str`, `True:bool`, `None:NoneType`.
 
 <details><summary>Hint</summary>
 

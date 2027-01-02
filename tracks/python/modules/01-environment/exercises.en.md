@@ -7,8 +7,8 @@ doc: exercises
 slug: 01-environment
 part: 1
 tags: [python, uv, virtual-environment, pyproject, ruff]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2027-01-02
 ---
 
 # Exercises: environment and tools
@@ -55,7 +55,7 @@ Do not use global `pip`; first run `uv add`.
 
 ```bash
 uv add rich
-uv run python -c "import rich; print(rich.__version__)"
+uv run python -c "from importlib.metadata import version; print(version('rich'))"
 ```
 
 </details>

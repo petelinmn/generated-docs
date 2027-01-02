@@ -7,8 +7,8 @@ doc: exercises
 slug: 02-types-and-data-structures
 part: 1
 tags: [types, list, tuple, dict, set, copy]
-status: draft
-updated: 2026-11-25
+status: verified
+updated: 2027-01-02
 ---
 
 # Упражнения: типы и структуры данных
@@ -21,7 +21,7 @@ updated: 2026-11-25
 
 **Задача:** напишите цикл для вывода типа каждого элемента списка.
 
-**Ожидаемый результат:** строки `42:int`, `3.14:float`, `hello:str`, `True:bool`, `None:NoneType`.
+**Ожидаемый результат:** строки `42:int`, `3.14:float`, `'hello':str`, `True:bool`, `None:NoneType`.
 
 <details><summary>Подсказка</summary>
 

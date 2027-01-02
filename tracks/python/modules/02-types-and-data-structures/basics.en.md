@@ -8,8 +8,8 @@ slug: 02-types-and-data-structures
 part: 1
 tags: [types, list, tuple, dict, set, mutability, references, str]
 versions: "Python 3.12+ (examples run on 3.13)"
-status: draft
-updated: 2026-12-24
+status: verified
+updated: 2027-01-02
 ---
 
 # Types and data structures: basics

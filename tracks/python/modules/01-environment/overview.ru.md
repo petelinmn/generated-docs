@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [python, interpreter, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+"
-status: draft
-updated: 2026-12-09
+status: verified
+updated: 2027-01-02
 ---
 
 # Окружение и инструменты
@@ -39,7 +39,7 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 ```
 
 ```text
-3.12.x
+3.15.3
 ```
 
 > Точный выпуск зависит от установленного Python.
@@ -57,8 +57,8 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 | Уровень | Что внутри |
 |---|---|
 | [1. Базовая теория](basics.ru.md) | установка, запуск, uv, REPL, `pyproject.toml`, Ruff |
-| [2. Продвинутая теория](advanced.ru.md) | пути модулей, выбор интерпретатора, зависимости, переменные окружения |
-| [3. Экспертная теория](expert.ru.md) | внутреннее устройство запуска, справочник и типичные подвохи |
+| [2. Продвинутая теория](advanced.ru.md) | выбор интерпретатора, пути модулей, зависимости и lock-файл, скрипты PEP 723, переменные окружения |
+| [3. Экспертная теория](expert.ru.md) | справочник флагов и команд uv, устройство запуска, venv и кэша байт-кода, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | [5. Запускаемые примеры](code/examples/) | примеры и [решения упражнений](code/solutions/) |
 | [6. Тесты](code/tests/) | проверки `uv run pytest` |

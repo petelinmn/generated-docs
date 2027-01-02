@@ -8,8 +8,8 @@ slug: 01-environment
 part: 1
 tags: [python, interpreter, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+ (примеры запущены на 3.13, pip 25.2, rich 15.0)"
-status: draft
-updated: 2026-12-24
+status: verified
+updated: 2027-01-02
 ---
 
 # Окружение и инструменты: базовая теория
@@ -217,17 +217,21 @@ line-length = 88
 uv — современный менеджер проектов: он сам скачивает нужную версию Python, создаёт окружение, ведёт зависимости в `pyproject.toml` и фиксирует точные версии в файле `uv.lock`.
 
 ```bash
-uv init demo
-cd demo
+uv init shop-uv
+cd shop-uv
 uv add rich
-uv run python -c "import rich; print(rich.__version__)"
+uv run python -c "from importlib.metadata import version; print(version('rich'))"
 ```
 
-- `uv init` создаёт каркас проекта.
+```text
+15.0.0
+```
+
+- `uv init` создаёт каркас проекта: `pyproject.toml`, `README.md`, `.gitignore`, папку `src/` с пакетом и файл `.python-version` с версией Python.
 - `uv add` дописывает зависимость в `pyproject.toml`, обновляет `uv.lock` и ставит пакет.
 - `uv run` проверяет, что окружение соответствует проекту, и запускает команду в нём.
 
-> ⚠️ Проверить: команды uv в этом разделе не запускались на машине, где проверялись остальные примеры, — описание основано на документации [uv projects](https://docs.astral.sh/uv/guides/projects/). Остальной модуль не зависит от uv: те же шаги выполняются через `venv` и `pip`.
+uv ставится отдельно: `python -m pip install uv` или [установщиком](https://docs.astral.sh/uv/getting-started/installation/). Остальной модуль от него не зависит: те же шаги выполняются через `venv` и `pip`.
 
 ## Ruff
 
@@ -304,7 +308,7 @@ Total: 3.00
 ## Попробуйте сами
 
 1. Добавьте в `shop/pricing.py` функцию `discount(total, percent)` и вызовите её из `cli.py`. Что произойдёт, если запустить файл как скрипт, а не через `-m`?
-2. Создайте второе окружение `.venv2` и поставьте в него другую версию `rich` (`rich==13.9.4`). Что покажет `rich.__version__` в каждом?
+2. Создайте второе окружение `.venv2` и поставьте в него другую версию `rich` (`rich==13.9.4`). Что покажет `pip freeze` в каждом?
 3. Запустите `python -c "import sys; print(sys.path)"` из папки `demo` и из другой папки. Чем отличаются списки?
 
 <details>

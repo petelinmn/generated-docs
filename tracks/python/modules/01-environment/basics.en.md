@@ -8,8 +8,8 @@ slug: 01-environment
 part: 1
 tags: [python, interpreter, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+ (examples run on 3.13, pip 25.2, rich 15.0)"
-status: draft
-updated: 2026-12-24
+status: verified
+updated: 2027-01-02
 ---
 
 # Environment and tools: basics
@@ -217,17 +217,21 @@ The `[project]` section is standard and read by all packaging tools. Sections `[
 uv is a modern project manager: it downloads the needed Python version itself, creates the environment, keeps dependencies in `pyproject.toml` and pins exact versions in the `uv.lock` file.
 
 ```bash
-uv init demo
-cd demo
+uv init shop-uv
+cd shop-uv
 uv add rich
-uv run python -c "import rich; print(rich.__version__)"
+uv run python -c "from importlib.metadata import version; print(version('rich'))"
 ```
 
-- `uv init` creates a project skeleton.
+```text
+15.0.0
+```
+
+- `uv init` creates a project skeleton: `pyproject.toml`, `README.md`, `.gitignore`, a `src/` folder with a package, and a `.python-version` file with the Python version.
 - `uv add` appends a dependency to `pyproject.toml`, updates `uv.lock` and installs the package.
 - `uv run` checks that the environment matches the project and runs the command in it.
 
-> ⚠️ Проверить: the uv commands in this section were not run on the machine where the other examples were checked — the description is based on the [uv projects](https://docs.astral.sh/uv/guides/projects/) documentation. The rest of the module does not depend on uv: the same steps are done with `venv` and `pip`.
+uv is installed separately: `python -m pip install uv` or the [installer](https://docs.astral.sh/uv/getting-started/installation/). The rest of the module does not depend on it: the same steps work through `venv` and `pip`.
 
 ## Ruff
 
@@ -304,7 +308,7 @@ Competing managers (poetry, conda, pipenv) solve the same tasks; conda is especi
 ## Try it yourself
 
 1. Add a function `discount(total, percent)` to `shop/pricing.py` and call it from `cli.py`. What happens if the file is run as a script rather than through `-m`?
-2. Create a second environment `.venv2` and install another version of `rich` into it (`rich==13.9.4`). What does `rich.__version__` show in each?
+2. Create a second environment `.venv2` and install another version of `rich` into it (`rich==13.9.4`). What does `pip freeze` show in each?
 3. Run `python -c "import sys; print(sys.path)"` from the `demo` folder and from another folder. How do the lists differ?
 
 <details>

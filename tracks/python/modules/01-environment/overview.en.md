@@ -9,8 +9,8 @@ part: 1
 levels: [1, 2, 3, 4, 5, 6]
 tags: [python, interpreter, uv, virtual-environment, pyproject, repl, ruff]
 versions: "Python 3.12+"
-status: draft
-updated: 2026-12-09
+status: verified
+updated: 2027-01-02
 ---
 
 # Environment and tools
@@ -39,7 +39,7 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 ```
 
 ```text
-3.12.x
+3.15.3
 ```
 
 > The exact release depends on the installed Python.
@@ -57,8 +57,8 @@ uv run python -c "import sys; print(sys.version.split()[0])"
 | Level | What's inside |
 |---|---|
 | [1. Basics](basics.en.md) | installation, execution, uv, REPL, `pyproject.toml`, Ruff |
-| [2. Advanced](advanced.en.md) | module paths, interpreter selection, dependencies, environment variables |
-| [3. Expert](expert.en.md) | execution internals, reference, and common traps |
+| [2. Advanced](advanced.en.md) | interpreter selection, module paths, dependencies and the lock file, PEP 723 scripts, environment variables |
+| [3. Expert](expert.en.md) | reference for flags and uv commands, startup, venv and bytecode cache internals, traps, interview questions |
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | [5. Runnable examples](code/examples/) | examples and [exercise solutions](code/solutions/) |
 | [6. Tests](code/tests/) | `uv run pytest` checks |

@@ -115,7 +115,7 @@ flowchart LR
 
 - [x] Практикумы: есть во всех инфраструктурных треках и треках серверов, где читатель сам выполняет команды (Docker, Kubernetes, Linux, Git, CI/CD, брокеры, базы данных, Terraform, операторы Kubernetes). Остались RabbitMQ 14-kubernetes и Oracle 12–13 (нужны два сервера). Для языков, теории и Cloud практикумы не нужны
 - [x] `code/` в модулях C#: есть во всех 37
-- [ ] `/verify`: проверено 163 материала (считая overview треков) из 1522; остальные — `draft`
+- [ ] `/verify`: проверено 165 материалов (считая overview треков) из 1522; остальные — `draft`
 - [ ] Модули от 2026-12-29 (react, llm, python, algorithms, postgresql, csharp, kubernetes): `basics` краткие — при необходимости `rewrite basics`
 
 ## Бэклог идей
