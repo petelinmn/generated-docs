@@ -97,17 +97,17 @@ flowchart LR
 - [x] [Операторы Kubernetes на Go](tracks/kubernetes-operators/overview.ru.md) — 12 модулей
 - [x] [REST API](tracks/rest/overview.ru.md) — 14 модулей и словарь (черновики; basics 550–850 слов при ориентире 1500–3000)
 
-Заготовки (2026-12-31): overview с дорожной картой, модулей и словаря нет.
+Вторая волна дочерних треков (2027-01-02): дорожные карты пройдены полностью, все модули уровня 4 — черновики без `/verify`.
 
-- [ ] [AI на .NET](tracks/dotnet-ai/overview.ru.md) — 12 модулей
-- [ ] [Roslyn](tracks/roslyn/overview.ru.md) — 12 модулей
-- [ ] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей
+- [x] [AI на .NET](tracks/dotnet-ai/overview.ru.md) — 12 модулей
+- [x] [Roslyn](tracks/roslyn/overview.ru.md) — 12 модулей
+- [x] [Внутреннее устройство .NET](tracks/dotnet-internals/overview.ru.md) — 12 модулей
 - [x] [Go: конкурентность](tracks/go-concurrency/overview.ru.md) — 11 модулей
-- [ ] [Go: микросервисы](tracks/go-microservices/overview.ru.md) — 11 модулей
+- [x] [Go: микросервисы](tracks/go-microservices/overview.ru.md) — 11 модулей
 - [x] [Rust: консольные утилиты](tracks/rust-cli/overview.ru.md) — 11 модулей
-- [ ] [Rust: системное программирование](tracks/rust-systems/overview.ru.md) — 11 модулей
-- [ ] [Rust и WebAssembly](tracks/rust-wasm/overview.ru.md) — 11 модулей
-- [ ] [Rust: встраиваемые системы](tracks/rust-embedded/overview.ru.md) — 11 модулей
+- [x] [Rust: системное программирование](tracks/rust-systems/overview.ru.md) — 11 модулей
+- [x] [Rust и WebAssembly](tracks/rust-wasm/overview.ru.md) — 11 модулей
+- [x] [Rust: встраиваемые системы](tracks/rust-embedded/overview.ru.md) — 11 модулей
 - [x] [NumPy](tracks/numpy/overview.ru.md) — 12 модулей
 - [x] [Vue](tracks/vue/overview.ru.md) — 15 модулей
 
@@ -115,7 +115,7 @@ flowchart LR
 
 - [ ] Практикумы: не хватает только RabbitMQ 14-kubernetes (нужен кластер). Cloud — практикумы не нужны
 - [x] `code/` в модулях C#: есть во всех 37
-- [ ] `/verify`: проверено 132 overview материалов из 1055
+- [ ] `/verify`: проверено 163 материала (считая overview треков) из 1522; остальные — `draft`
 - [ ] Модули от 2026-12-29 (react, llm, python, algorithms, postgresql, csharp, kubernetes): `basics` краткие — при необходимости `rewrite basics`
 
 ## Бэклог идей
