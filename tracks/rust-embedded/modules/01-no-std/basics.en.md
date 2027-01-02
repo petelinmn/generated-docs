@@ -209,7 +209,7 @@ It prints 221, and then the program stays in the loop: stop QEMU with the keys C
 - `core` is enough for most of the logic.
 - QEMU replaces a board while real devices are not needed.
 
-**Next:** where every byte of a program goes is in [module 02](../../overview.en.md#roadmap).
+**Next:** where every byte of a program goes is in [module 02](../02-toolchain-and-memory/overview.en.md).
 
 ## Related materials
 
