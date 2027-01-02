@@ -24,6 +24,8 @@ updated: 2026-12-16
 
 ## Подготовка
 
+Программы `rman` нет в облегчённом образе `latest-lite`: для этого модуля нужен полный образ `container-registry.oracle.com/database/free:latest` (около 7 ГБ на диске). Весь путь по шагам — в [практикуме](practice.ru.md).
+
 Команды SQL выполняются в SQL\*Plus под `SYSDBA`, команды RMAN — после `rman target /` внутри контейнера.
 
 ```text

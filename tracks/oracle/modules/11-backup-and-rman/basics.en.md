@@ -24,6 +24,8 @@ The module is about backups and recovery. The `latest-lite` image has neither RM
 
 ## Preparation
 
+The smaller `latest-lite` image has no `rman` program: this module needs the full image `container-registry.oracle.com/database/free:latest` (about 7 GB on disk). The whole path step by step is in the [practicum](practice.en.md).
+
 SQL commands run in SQL\*Plus as `SYSDBA`, RMAN commands after `rman target /` inside the container.
 
 ```text

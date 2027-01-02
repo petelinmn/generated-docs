@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, backup, rman, point-in-time-recovery, data-pump, flashback]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Backup and RMAN
@@ -62,6 +62,7 @@ Key     TY LV S Device Type Completion Time     #Pieces #Copies Compressed Tag
 | [2. Advanced](advanced.en.md) | losing a file and recovery, validation |
 | [3. Expert](expert.en.md) | Data Pump, Flashback, point-in-time recovery |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 
