@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, drivers, connection-pool, idempotency, optimistic-concurrency, transactions]
 versions: "MongoDB 8.3, PyMongo 4.20, MongoDB.Driver 3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # MongoDB в приложениях
@@ -83,6 +83,7 @@ second 0
 | [2. Продвинутая](advanced.ru.md) | идемпотентность, версии, транзакции, ошибки |
 | [3. Экспертная](expert.ru.md) | пул, повторы, слои над драйвером |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

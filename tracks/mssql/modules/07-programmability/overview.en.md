@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,stored-procedure,function,trigger,error-handling,sql-injection]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Procedures, functions and triggers
@@ -48,6 +48,7 @@ CREATE PROCEDURE all_products AS SELECT id, name FROM p;
 | [3. Expert](expert.en.md) | plan cache, temporary objects, gotchas |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5–6. Code and tests | `/learn mssql 07 level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

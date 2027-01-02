@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, querying, elemmatch, pagination, projection]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Querying
@@ -72,6 +72,7 @@ printjson(ids({ customer: /^a/i }))
 | [2. Advanced](advanced.en.md) | arrays, pagination, cursors |
 | [3. Expert](expert.en.md) | cursor behaviour and indexes |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

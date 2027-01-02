@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, explain, query-optimizer, profiler]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Query plans
@@ -62,6 +62,7 @@ rejected: 2
 | [2. Advanced](advanced.en.md) | regex, profiler, statistics |
 | [3. Expert](expert.en.md) | plan choice and cache |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

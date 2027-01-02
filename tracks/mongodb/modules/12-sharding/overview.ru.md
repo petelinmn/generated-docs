@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, sharding, shard-key, mongos, balancer]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Шардирование
@@ -55,6 +55,7 @@ SHARD_MERGE 2
 | [2. Продвинутая](advanced.ru.md) | адресность, монотонный ключ, уникальность |
 | [3. Экспертная](expert.ru.md) | диапазоны, балансировщик, resharding |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

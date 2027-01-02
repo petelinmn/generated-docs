@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,performance,execution-plan,statistics,parameter-sniffing,query-store]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Performance and query plans
@@ -49,6 +49,7 @@ SELECT MAX(pad) FROM t WHERE grp = 1;
 | [3. Expert](expert.en.md) | operators, settings, waits |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5–6. Code and tests | `/learn mssql 09 level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

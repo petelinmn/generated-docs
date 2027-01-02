@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,indexes,clustered-index,covering-index,columnstore,sargability]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Индексы
@@ -49,6 +49,7 @@ CREATE INDEX ix_sales_customer ON sales (customer_id) INCLUDE (amount);
 | [3. Экспертная теория](expert.ru.md) | устройство, лимиты, columnstore, обслуживание |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5–6. Код и тесты | `/learn mssql 05 level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

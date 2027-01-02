@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, data-modeling, embedding, referencing, schema-patterns]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Моделирование данных
@@ -58,6 +58,7 @@ db.orders.findOne({ _id: 100 }).lines
 | [2. Продвинутая](advanced.ru.md) | паттерны subset, bucket, computed |
 | [3. Экспертная](expert.ru.md) | дублирование и целостность |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

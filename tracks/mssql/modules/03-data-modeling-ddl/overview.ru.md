@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,ddl,data-types,constraints,clustered-index,identity]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-11-30
+updated: 2027-01-02
 ---
 
 # Моделирование данных и DDL
@@ -53,6 +53,7 @@ CREATE TABLE accounts (
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не созданы — `/learn mssql 03-data-modeling-ddl level 5` |
 | 6. Тесты | ещё не созданы — `/learn mssql 03-data-modeling-ddl level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

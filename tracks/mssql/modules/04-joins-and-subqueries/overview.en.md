@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,join,subquery,apply,cte,recursion]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Joins and subqueries
@@ -51,6 +51,7 @@ JOIN orders o ON o.customer_id = c.id;
 | [3. Expert](expert.en.md) | join algorithms, gotchas |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5–6. Code and tests | `/learn mssql 04 level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

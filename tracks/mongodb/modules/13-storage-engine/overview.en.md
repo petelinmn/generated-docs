@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, wiredtiger, compression, cache, journal]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # The storage engine
@@ -64,6 +64,7 @@ zstd    data KB 4727 | disk KB 196
 | [2. Advanced](advanced.en.md) | indexes, deletion, the write path |
 | [3. Expert](expert.en.md) | MVCC, eviction, recovery |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

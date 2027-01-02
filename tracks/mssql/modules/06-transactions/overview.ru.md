@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,transaction,isolation-level,locking,deadlock,rcsi]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Транзакции и блокировки
@@ -53,6 +53,7 @@ COMMIT;
 | [3. Экспертная теория](expert.ru.md) | режимы блокировок, эскалация, подвохи |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5–6. Код и тесты | `/learn mssql 06 level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

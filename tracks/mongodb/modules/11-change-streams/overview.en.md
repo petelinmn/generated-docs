@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, change-streams, resume-token, cdc, oplog]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Change streams
@@ -63,6 +63,7 @@ delete {"_id":1}
 | [2. Advanced](advanced.en.md) | resume, filter, pre/post images |
 | [3. Expert](expert.en.md) | the oplog and guarantees |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

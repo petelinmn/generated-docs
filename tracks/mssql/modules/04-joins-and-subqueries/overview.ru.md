@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,join,subquery,apply,cte,recursion]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Соединения и подзапросы
@@ -51,6 +51,7 @@ JOIN orders o ON o.customer_id = c.id;
 | [3. Экспертная теория](expert.ru.md) | алгоритмы соединений, подвохи |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5–6. Код и тесты | `/learn mssql 04 level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

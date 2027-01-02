@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, replication, replica-set, elections, oplog, read-preference]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Replication
@@ -57,6 +57,7 @@ docker exec learn-rs2 mongosh --quiet --eval 'rs.status().members.map(m => m.nam
 | [2. Advanced](advanced.en.md) | failure, majority, read preference |
 | [3. Expert](expert.en.md) | elections, rollback, lag |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

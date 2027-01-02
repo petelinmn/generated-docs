@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, schema-validation, json-schema, schema-versioning, migration]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Валидация схемы и её эволюция
@@ -61,6 +61,7 @@ try {
 | [2. Продвинутая](advanced.ru.md) | уровни, аудит, миграция |
 | [3. Экспертная](expert.ru.md) | стратегии эволюции |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

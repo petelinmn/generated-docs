@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, crud, update-operators, upsert, atomicity]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # CRUD
@@ -59,6 +59,7 @@ db.users.findOne({ _id: 1 })
 | [2. Advanced](advanced.en.md) | upsert, replace, atomicity, ordered |
 | [3. Expert](expert.en.md) | write guarantees |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

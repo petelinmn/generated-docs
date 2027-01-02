@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, authentication, rbac, encryption, backup]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Security and operations
@@ -57,6 +57,7 @@ Unauthorized
 | [2. Advanced](advanced.en.md) | backups, encryption, operations |
 | [3. Expert](expert.en.md) | mechanisms, roles, injections |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

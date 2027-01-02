@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,sql-server,sqlcmd,schema,batch]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # SQL Server basics
@@ -51,6 +51,7 @@ SELECT name FROM sys.databases ORDER BY name;
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn mssql 01-mssql-basics level 5` |
 | 6. Tests | not created yet — `/learn mssql 01-mssql-basics level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

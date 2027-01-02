@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,transaction,isolation-level,locking,deadlock,rcsi]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Transactions and locking
@@ -53,6 +53,7 @@ COMMIT;
 | [3. Expert](expert.en.md) | lock modes, escalation, gotchas |
 | [4. Self-check](quiz.en.md) | a quiz and [exercises](exercises.en.md) |
 | 5–6. Code and tests | `/learn mssql 06 level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

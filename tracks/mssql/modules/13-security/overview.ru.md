@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,security,roles,row-level-security,encryption,data-masking]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-12-01
+updated: 2027-01-02
 ---
 
 # Безопасность
@@ -49,6 +49,7 @@ GRANT SELECT ON SCHEMA::sales TO reader;
 | [3. Экспертная теория](expert.ru.md) | шифрование и маскирование |
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5–6. Код и тесты | `/learn mssql 13 level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

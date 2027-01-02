@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, wiredtiger, compression, cache, journal]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Движок хранения
@@ -64,6 +64,7 @@ zstd    data KB 4727 | disk KB 196
 | [2. Продвинутая](advanced.ru.md) | индексы, удаление, путь записи |
 | [3. Экспертная](expert.ru.md) | MVCC, вытеснение, восстановление |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

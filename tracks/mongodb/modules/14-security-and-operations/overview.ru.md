@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, authentication, rbac, encryption, backup]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Безопасность и эксплуатация
@@ -57,6 +57,7 @@ Unauthorized
 | [2. Продвинутая](advanced.ru.md) | бэкапы, шифрование, эксплуатация |
 | [3. Экспертная](expert.ru.md) | механизмы, роли, инъекции |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

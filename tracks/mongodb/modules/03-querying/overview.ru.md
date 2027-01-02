@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, querying, elemmatch, pagination, projection]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Запросы
@@ -72,6 +72,7 @@ printjson(ids({ customer: /^a/i }))
 | [2. Продвинутая](advanced.ru.md) | массивы, пагинация, курсоры |
 | [3. Экспертная](expert.ru.md) | поведение курсора и индексы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

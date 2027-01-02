@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, time-series, full-text-search, vector-search]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Поиск и временные ряды
@@ -58,6 +58,7 @@ timeseries
 | [2. Продвинутая](advanced.ru.md) | text-поиск, Atlas Search |
 | [3. Экспертная](expert.ru.md) | корзины и ограничения |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

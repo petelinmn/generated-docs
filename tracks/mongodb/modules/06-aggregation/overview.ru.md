@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, aggregation, pipeline, lookup, window-functions]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Aggregation pipeline
@@ -59,6 +59,7 @@ db.sales.aggregate([
 | [2. Продвинутая](advanced.ru.md) | соединения, facet, окна, merge |
 | [3. Экспертная](expert.ru.md) | оптимизатор и память |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

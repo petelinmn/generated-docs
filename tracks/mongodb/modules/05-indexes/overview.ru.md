@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, indexes, compound-index, esr-rule, ttl-index]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Индексы
@@ -57,6 +57,7 @@ FETCH <- IXSCAN(ESR) | returned 1240 keys 1265 docs 1240
 | [2. Продвинутая](advanced.ru.md) | ESR, покрытие, partial, unique, TTL |
 | [3. Экспертная](expert.ru.md) | B-дерево и цена |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mongodb, transactions, write-concern, read-concern, consistency]
 versions: "MongoDB 8.3"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Транзакции и согласованность
@@ -59,6 +59,7 @@ db.accounts.find().toArray()
 | [2. Продвинутая](advanced.ru.md) | конфликты, snapshot, write concern |
 | [3. Экспертная](expert.ru.md) | уровни чтения и пределы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

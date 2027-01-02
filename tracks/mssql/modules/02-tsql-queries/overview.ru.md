@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [mssql,t-sql,select,aggregates,window-functions,pagination]
 versions: "SQL Server 2022 (16.x)"
 status: draft
-updated: 2026-11-30
+updated: 2027-01-02
 ---
 
 # Запросы T-SQL
@@ -51,6 +51,7 @@ SELECT customer, SUM(amount) AS total FROM sales GROUP BY customer ORDER BY tota
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не созданы — `/learn mssql 02-tsql-queries level 5` |
 | 6. Тесты | ещё не созданы — `/learn mssql 02-tsql-queries level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 
