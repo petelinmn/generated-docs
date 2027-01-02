@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, transaction, mvcc, undo, isolation-level, lock, deadlock, flashback]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Транзакции и undo
@@ -58,6 +58,7 @@ B> SELECT balance FROM acc WHERE id = 1;
 | [2. Продвинутая](advanced.ru.md) | deadlock, `SERIALIZABLE`, `READ ONLY`, внешние ключи |
 | [3. Экспертная](expert.ru.md) | undo, SCN, flashback, write skew, вопросы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

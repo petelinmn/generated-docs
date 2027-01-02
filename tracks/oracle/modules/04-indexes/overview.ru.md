@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, index, b-tree, composite-index, function-based-index, clustering-factor, execution-plan, code-review]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Индексы
@@ -90,6 +90,7 @@ Predicate Information (identified by operation id):
 | [2. Продвинутая](advanced.ru.md) | составные индексы, `NULL`, частичная уникальность |
 | [3. Экспертная](expert.ru.md) | clustering factor, виды индексов, ревью |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

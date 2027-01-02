@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, security, privilege, role, vpd, audit, encryption, least-privilege, code-review]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Security
@@ -80,6 +80,7 @@ APP_READ_ROLE
 | [2. Advanced](advanced.en.md) | procedures, schema privileges, VPD |
 | [3. Expert](expert.en.md) | audit, encryption, code privileges |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

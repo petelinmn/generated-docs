@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, redo-log, checkpoint, archivelog, instance-recovery, commit]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Redo и восстановление
@@ -62,6 +62,7 @@ ARCHIVELOG   YES
 | [2. Продвинутая](advanced.ru.md) | объём redo, фиксации, восстановление экземпляра |
 | [3. Экспертная](expert.ru.md) | путь изменения, `NOLOGGING`, ожидания |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

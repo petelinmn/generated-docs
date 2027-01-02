@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, instance, sga, pga, multitenant, pluggable-database, tablespace, segment, data-dictionary]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Архитектура Oracle
@@ -58,6 +58,7 @@ FREEPDB1     LEARN      LEARN
 | [2. Продвинутая](advanced.ru.md) | память, процессы, словарь, регистр имён |
 | [3. Экспертная](expert.ru.md) | разбор запросов, high water mark, вопросы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

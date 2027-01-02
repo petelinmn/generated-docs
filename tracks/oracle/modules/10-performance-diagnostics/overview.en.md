@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, wait-event, awr, ash, db-time, tracing, performance]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Performance diagnostics
@@ -62,6 +62,7 @@ PL/SQL lock timer                  Idle                     1          2
 | [2. Advanced](advanced.en.md) | DB time, labelling sessions, ASH and AWR |
 | [3. Expert](expert.en.md) | instrumentation, tracing, order of analysis |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

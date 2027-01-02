@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, shared-pool, parsing, bind-variable, adaptive-cursor-sharing, cursor-sharing]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Курсоры и Shared Pool
@@ -89,6 +89,7 @@ select count(*) from t where id           1
 | [2. Продвинутая](advanced.ru.md) | bind peeking и adaptive cursor sharing |
 | [3. Экспертная](expert.ru.md) | виды разбора, `CURSOR_SHARING`, инвалидация |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

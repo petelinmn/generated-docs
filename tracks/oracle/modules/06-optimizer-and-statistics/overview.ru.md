@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, optimizer, statistics, histogram, cardinality, hint, dbms-stats]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Оптимизатор и статистика
@@ -97,6 +97,7 @@ Plan hash value: 1601196873
 | [2. Продвинутая](advanced.ru.md) | связанные столбцы, устаревшая статистика |
 | [3. Экспертная](expert.ru.md) | формулы оценки, хинты, вопросы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

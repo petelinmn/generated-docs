@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, execution-plan, dbms-xplan, join, nested-loops, hash-join, cardinality]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Execution plans
@@ -92,6 +92,7 @@ Predicate Information (identified by operation id):
 | [2. Advanced](advanced.en.md) | the actual plan, nested loops and hash join |
 | [3. Expert](expert.en.md) | cursors, top-N, transformations, questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

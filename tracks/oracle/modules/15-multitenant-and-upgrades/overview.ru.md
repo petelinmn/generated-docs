@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, multitenant, cdb, pdb, upgrade, patching, release-update]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Multitenant и обновления
@@ -65,6 +65,7 @@ VERSION_FULL
 | [2. Продвинутая](advanced.ru.md) | клон, перенос, пользователи |
 | [3. Экспертная](expert.ru.md) | ресурсы, патчи и обновление |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

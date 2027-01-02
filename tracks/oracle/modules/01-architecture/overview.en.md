@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, instance, sga, pga, multitenant, pluggable-database, tablespace, segment, data-dictionary]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Oracle architecture
@@ -58,6 +58,7 @@ FREEPDB1     LEARN      LEARN
 | [2. Advanced](advanced.en.md) | memory, processes, dictionary, case of names |
 | [3. Expert](expert.en.md) | statement parsing, high water mark, questions |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

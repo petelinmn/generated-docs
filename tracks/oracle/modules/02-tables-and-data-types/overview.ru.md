@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, data-types, null, sequence, identity, constraints, ddl, temporary-table]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Таблицы и типы данных
@@ -75,6 +75,7 @@ ab
 | [2. Продвинутая](advanced.ru.md) | последовательности, DDL, отложенные ограничения, новое в 23ai |
 | [3. Экспертная](expert.ru.md) | преобразования, `NULL`, справочник типов, ревью схемы |
 | [4. Квиз](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

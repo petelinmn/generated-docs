@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [oracle, partitioning, partition-pruning, local-index, global-index, interval-partitioning]
 versions: "Oracle AI Database 26ai Free 23.26"
 status: draft
-updated: 2026-12-16
+updated: 2027-01-02
 ---
 
 # Partitioning
@@ -103,6 +103,7 @@ Plan hash value: 3519235612
 | [2. Advanced](advanced.en.md) | indexes, drop and exchange of partitions |
 | [3. Expert](expert.en.md) | list, hash, row movement |
 | [4. Quiz](quiz.en.md) | quiz and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 
