@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse-client, clickhouse-local, clickhouse, cli, native-protocol]
 versions: "ClickHouse 26.8"
 status: draft
-updated: 2026-12-10
+updated: 2027-01-02
 ---
 
 # clickhouse-client and clickhouse-local
@@ -64,6 +64,7 @@ The commands run in the shell of the track's container (`docker exec -it clickho
 | [2. Advanced](advanced.en.md) | `FROM INFILE`/`INTO OUTFILE`, `file()` on the server, settings, scripts, `clickhouse-local`: schema, stdin, conversion, globs |
 | [3. Expert](expert.en.md) | flag reference, configuration, the native protocol and `INSERT` parsing, pitfalls, interview questions |
 | [4. Self-check](quiz.en.md) | [quiz](quiz.en.md) and [exercises](exercises.en.md) |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

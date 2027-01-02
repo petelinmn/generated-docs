@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, partitioning, ttl, storage-tiers, object-storage, data-retention]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Партиции, TTL и хранение
@@ -80,6 +80,7 @@ SELECT count() AS rows FROM logs;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 09-partitioning-ttl-and-storage level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 09-partitioning-ttl-and-storage level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

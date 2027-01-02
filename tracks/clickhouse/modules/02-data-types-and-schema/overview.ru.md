@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, data-types, low-cardinality, nullable, json, compression-codecs, schema-design]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Типы данных и схема
@@ -75,6 +75,7 @@ SELECT *, day FROM payments ORDER BY id;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 02-data-types-and-schema level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 02-data-types-and-schema level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

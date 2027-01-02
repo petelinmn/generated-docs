@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, mutations, lightweight-delete, replacingmergetree, collapsingmergetree, final]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Changing data and MergeTree engines
@@ -70,6 +70,7 @@ SELECT * FROM profiles FINAL;
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 08-updates-deletes-and-engines level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 08-updates-deletes-and-engines level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

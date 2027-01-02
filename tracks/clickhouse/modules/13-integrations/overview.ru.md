@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, kafka, postgresql, s3, table-functions, named-collections, ingestion]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14; Kafka 4.3.1; PostgreSQL 17"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Интеграции
@@ -64,6 +64,7 @@ ORDER BY city NULLS LAST;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 13-integrations level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 13-integrations level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

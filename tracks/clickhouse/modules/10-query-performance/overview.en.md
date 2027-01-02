@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, query-performance, explain, query-log, skipping-index, bloom-filter, prewhere]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Query performance
@@ -82,6 +82,7 @@ FROM (EXPLAIN ESTIMATE SELECT sum(status) FROM logs WHERE request_id = cityHash6
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 10-query-performance level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 10-query-performance level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

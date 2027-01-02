@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse-client, clickhouse-local, clickhouse, cli, native-protocol]
 versions: "ClickHouse 26.8"
 status: draft
-updated: 2026-12-10
+updated: 2027-01-02
 ---
 
 # clickhouse-client и clickhouse-local
@@ -64,6 +64,7 @@ clickhouse-client -f PrettyCompact -q "SELECT number, number * 2 AS double FROM 
 | [2. Продвинутая](advanced.ru.md) | `FROM INFILE`/`INTO OUTFILE`, `file()` на сервере, настройки, скрипты, `clickhouse-local`: схема, stdin, конвертация, маски |
 | [3. Экспертная](expert.ru.md) | справочник флагов, конфигурация, родной протокол и разбор `INSERT`, подвохи, вопросы с собеседований |
 | [4. Самопроверка](quiz.ru.md) | [квиз](quiz.ru.md) и [упражнения](exercises.ru.md) |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

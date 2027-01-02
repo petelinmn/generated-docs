@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, olap, columnar-storage, sql, async-insert, aggregations]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Основы ClickHouse
@@ -80,6 +80,7 @@ ORDER BY events DESC;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 01-clickhouse-basics level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 01-clickhouse-basics level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, aggregations, combinators, window-functions, arrays, funnel, approximate-algorithms]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Queries and aggregations
@@ -84,6 +84,7 @@ ORDER BY revenue DESC;
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 04-queries-and-aggregations level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 04-queries-and-aggregations level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

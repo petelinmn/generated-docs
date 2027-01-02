@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, mergetree, primary-key, sparse-index, partitioning, lsm-tree]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # MergeTree и первичный ключ
@@ -73,6 +73,7 @@ FROM (EXPLAIN ESTIMATE SELECT sum(v) FROM by_site WHERE site = 'shop' AND user_i
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 03-mergetree-and-primary-key level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 03-mergetree-and-primary-key level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, mergetree, primary-key, sparse-index, partitioning, lsm-tree]
 versions: "ClickHouse 26.8 LTS"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # MergeTree and the primary key
@@ -73,6 +73,7 @@ FROM (EXPLAIN ESTIMATE SELECT sum(v) FROM by_site WHERE site = 'shop' AND user_i
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 03-mergetree-and-primary-key level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 03-mergetree-and-primary-key level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, query-performance, explain, query-log, skipping-index, bloom-filter, prewhere]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Производительность запросов
@@ -82,6 +82,7 @@ FROM (EXPLAIN ESTIMATE SELECT sum(status) FROM logs WHERE request_id = cityHash6
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 10-query-performance level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 10-query-performance level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

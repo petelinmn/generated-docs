@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, async-insert, batching, deduplication, idempotency, formats, ingestion]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Loading data
@@ -66,6 +66,7 @@ errors: 1000
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 05-inserting-data level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 05-inserting-data level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

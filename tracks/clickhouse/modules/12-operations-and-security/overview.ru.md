@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, rbac, row-level-security, quotas, backup-restore, monitoring, upgrades]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Эксплуатация и безопасность
@@ -92,6 +92,7 @@ ACCESS_DENIED
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 12-operations-and-security level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 12-operations-and-security level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

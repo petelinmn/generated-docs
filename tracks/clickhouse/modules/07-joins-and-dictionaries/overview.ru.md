@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, joins, asof-join, dictionaries, denormalization, hash-join]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Соединения и словари
@@ -70,6 +70,7 @@ ORDER BY o.id;
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn clickhouse 07-joins-and-dictionaries level 5` |
 | 6. Тесты | ещё не создан — `/learn clickhouse 07-joins-and-dictionaries level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [clickhouse, replication, sharding, clickhouse-keeper, distributed-table, quorum]
 versions: "ClickHouse 26.8 LTS; clickhouse-connect 1.14"
 status: draft
-updated: 2026-12-08
+updated: 2027-01-02
 ---
 
 # Replication and sharding
@@ -69,6 +69,7 @@ SELECT * FROM remote('learn-ch2', shop.events);
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn clickhouse 11-replication-and-sharding level 5` |
 | 6. Tests | not generated yet — `/learn clickhouse 11-replication-and-sharding level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 
