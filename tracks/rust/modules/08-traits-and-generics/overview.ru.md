@@ -107,3 +107,4 @@ circle of area 3.1
 - [Продвинутая система типов Rust](../16-advanced-types/overview.ru.md)
 - [Макросы в Rust](../17-macros/overview.ru.md)
 - [08 · Async в трейтах и замыканиях (Rust async)](../../../rust-async/modules/08-async-traits-and-closures/overview.ru.md)
+- [04 · HAL и выводы GPIO (Rust embedded)](../../../rust-embedded/modules/04-hal-and-gpio/overview.ru.md)

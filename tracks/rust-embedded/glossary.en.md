@@ -244,3 +244,75 @@ An Embassy cell with one last value and waiting for a new one. [More](modules/08
 <!-- match: time driver, time drivers -->
 
 Ties the Embassy clock to a timer of the chip. [More](modules/08-embassy/expert.en.md)
+
+## RTIC
+
+<!-- match: =RTIC -->
+
+A framework for real-time programs: tasks with priorities right on the interrupts of the processor. [More](modules/09-rtic/basics.en.md)
+
+## priority ceiling
+
+<!-- match: priority ceiling -->
+
+The highest priority among the tasks that use a resource. [More](modules/09-rtic/expert.en.md)
+
+## priority inversion
+
+<!-- match: priority inversion -->
+
+An important task waits for an unimportant one preempted by a middle one. [More](modules/09-rtic/expert.en.md)
+
+## RTIC resource
+
+<!-- match: `#[shared]`, `#[local]` -->
+
+Data of tasks: common ones require `lock`, personal ones do not. [More](modules/09-rtic/basics.en.md)
+
+## DMA
+
+<!-- match: =DMA, =EasyDMA -->
+
+A block of a chip that moves data between a device and memory without the processor. [More](modules/10-dma-and-power/basics.en.md)
+
+## half-buffer
+
+<!-- match: half-buffer, half-buffers -->
+
+A half of a circular buffer: the program reads one while DMA writes into the other. [More](modules/10-dma-and-power/advanced.en.md)
+
+## average current
+
+<!-- match: average current -->
+
+The charge per working cycle divided by its length; the life of a battery is counted by it. [More](modules/10-dma-and-power/basics.en.md)
+
+## compiler_fence
+
+<!-- match: `compiler_fence` -->
+
+Forbids the compiler to move memory accesses across this point. [More](modules/10-dma-and-power/expert.en.md)
+
+## bootloader
+
+<!-- match: bootloader, bootloaders -->
+
+A small program that starts first and chooses a version of the firmware. [More](modules/11-testing-and-updates/basics.en.md)
+
+## slot
+
+<!-- match: slot, slots -->
+
+A part of Flash for one whole version of a program. [More](modules/11-testing-and-updates/basics.en.md)
+
+## rollback
+
+<!-- match: rollback -->
+
+A return to the previous version if the new one has not confirmed that it works. [More](modules/11-testing-and-updates/advanced.en.md)
+
+## VTOR
+
+<!-- match: =VTOR -->
+
+A register with the address of the vector table; Cortex-M0 does not have it. [More](modules/11-testing-and-updates/expert.en.md)

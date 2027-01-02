@@ -89,3 +89,4 @@ fetch_add: 4000000
 - [Multicore and memory models](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.en.md)
 - [Atomics in Go](../../../go-concurrency/modules/09-memory-model-and-atomics/overview.en.md)
 - [11 · Threads and limits (Rust Wasm)](../../../rust-wasm/modules/11-threads-and-limits/overview.en.md)
+- [05 · Interrupts (Rust embedded)](../../../rust-embedded/modules/05-interrupts/overview.en.md)

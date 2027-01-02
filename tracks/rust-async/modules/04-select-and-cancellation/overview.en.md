@@ -95,3 +95,4 @@ next guest
 - [Futures and the executor](../01-futures-and-executor/overview.en.md)
 - [Goroutines and channels (Go)](../../../golang/modules/09-goroutines-and-channels/overview.en.md)
 - [async/await (C#)](../../../csharp/modules/10-async-await/overview.en.md)
+- [08 · Async and Embassy (Rust embedded)](../../../rust-embedded/modules/08-embassy/overview.en.md)

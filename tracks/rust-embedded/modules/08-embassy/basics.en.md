@@ -188,7 +188,7 @@ The second call returns an error: room is set aside for one copy. `pool_size` te
 - While everybody waits, the processor sleeps.
 - Tasks must give the processor away regularly.
 
-**Next:** what to do if something urgent cannot wait for somebody else's `.await` is in [module 09](../../overview.en.md#roadmap).
+**Next:** what to do if something urgent cannot wait for somebody else's `.await` is in [module 09](../09-rtic/overview.en.md).
 
 ## Related materials
 

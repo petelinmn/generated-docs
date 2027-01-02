@@ -97,3 +97,4 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - [09 · Testing asynchronous code (Rust async)](../../../rust-async/modules/09-testing-async/overview.en.md)
 - [08 · Testing tools (Rust CLI)](../../../rust-cli/modules/08-testing/overview.en.md)
 - [10 · Testing and debugging (Rust Wasm)](../../../rust-wasm/modules/10-testing-and-debugging/overview.en.md)
+- [11 · Testing and firmware updates (Rust embedded)](../../../rust-embedded/modules/11-testing-and-updates/overview.en.md)

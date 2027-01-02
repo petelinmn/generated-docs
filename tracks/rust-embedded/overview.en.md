@@ -18,7 +18,7 @@ updated: 2027-01-02
 
 ## In a nutshell
 
-A track about [Rust](../rust/overview.en.md) programs for microcontrollers: running without an operating system, peripherals, interrupts and async. The first modules target the QEMU emulator; a board is only needed for peripherals.
+A track about [Rust](../rust/overview.en.md) programs for microcontrollers: running without an operating system, peripherals, interrupts and async. The examples target the QEMU emulator; no board is needed for them.
 
 **Prerequisites:** Rust: modules 01–09, 18.
 

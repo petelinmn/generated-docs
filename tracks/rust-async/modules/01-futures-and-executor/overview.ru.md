@@ -88,3 +88,4 @@ ready: cup of sencha
 - [async/await в C#](../../../csharp/modules/10-async-await/overview.ru.md)
 - [asyncio в Python](../../../python/modules/14-asyncio/overview.ru.md)
 - [08 · Интерфейсы ОС (Rust systems)](../../../rust-systems/modules/08-os-interfaces/overview.ru.md)
+- [08 · Async и Embassy (Rust embedded)](../../../rust-embedded/modules/08-embassy/overview.ru.md)

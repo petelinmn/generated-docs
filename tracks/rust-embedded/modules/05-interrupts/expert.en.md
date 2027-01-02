@@ -232,7 +232,7 @@ On Cortex-M3 and above the ordinary `fetch_add` and `compare_exchange` work.
 
 ## Gotchas
 
-- **A comparison and `wfi`**: an event between them may be slept through. It is taken apart in [module 10](../../overview.en.md#roadmap).
+- **A comparison and `wfi`**: an event between them may be slept through. It is taken apart in [module 10](../10-dma-and-power/overview.en.md).
 - **An interrupt during a critical section** is not lost, but several equal ones merge into one.
 - **Clearing an event right before the exit**: the write does not reach the device at once, and the handler may be called once more. Clear at the beginning.
 - **`critical-section-single-core`** is wrong for two cores (RP2040): an implementation from the HAL of the chip is needed.

@@ -89,3 +89,4 @@ fetch_add: 4000000
 - [Многоядерность и модели памяти](../../../computer-architecture/modules/08-multicore-and-memory-models/overview.ru.md)
 - [Атомики в Go](../../../go-concurrency/modules/09-memory-model-and-atomics/overview.ru.md)
 - [11 · Потоки и ограничения (Rust Wasm)](../../../rust-wasm/modules/11-threads-and-limits/overview.ru.md)
+- [05 · Прерывания (Rust embedded)](../../../rust-embedded/modules/05-interrupts/overview.ru.md)

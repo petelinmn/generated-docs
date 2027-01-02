@@ -148,7 +148,7 @@ A reference `&Rng` to registers is allowed because there is an `UnsafeCell` insi
 
 ## Gotchas
 
-- **The order of volatile writes** is kept among themselves, but an ordinary write to memory may turn out later. DMA needs a barrier, [module 10](../../overview.en.md#roadmap).
+- **The order of volatile writes** is kept among themselves, but an ordinary write to memory may turn out later. DMA needs a barrier, [module 10](../10-dma-and-power/overview.en.md).
 - **`take()` requires a critical section**: without `critical-section-single-core` the program does not link.
 - **Two PACs in one project** argue over the vector table. The `rt` feature must be on for one of them.
 - **Writing to a switched-off device** is lost silently: first turn on the device or its clock.
