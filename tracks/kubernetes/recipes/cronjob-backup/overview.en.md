@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cronjob,job,backup,postgresql,pg-dump,persistent-volume]
 versions: "Kubernetes 1.37, PostgreSQL 17"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Backups with a CronJob
@@ -69,6 +69,7 @@ backup written: app-<timestamp>.dump
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes recipes/cronjob-backup level 5` |
 | 6. Tests | not created yet — `/learn kubernetes recipes/cronjob-backup level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

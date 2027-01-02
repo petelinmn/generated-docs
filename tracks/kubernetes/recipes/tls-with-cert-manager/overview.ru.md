@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [tls,cert-manager,https,ingress,secret,certificates]
 versions: "Kubernetes 1.37, cert-manager (docs)"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # HTTPS через cert-manager
@@ -94,6 +94,7 @@ verification failed: Hostname mismatch, certificate is not valid for 'other.lear
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes recipes/tls-with-cert-manager level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes recipes/tls-with-cert-manager level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

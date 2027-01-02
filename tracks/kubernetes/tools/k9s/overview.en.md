@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [k9s,tui,kubernetes,kubectl]
 versions: "k9s 0.51.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # k9s: a terminal UI for the cluster
@@ -62,6 +62,7 @@ Inside: `:deploy` ⏎, pick a row, `d` for describe, `esc` to go back, `:q` to q
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes tools/k9s level 5` |
 | 6. Tests | not created yet — `/learn kubernetes tools/k9s level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,python,flask,gunicorn,non-root,healthcheck,layer-cache]
 versions: "Docker 29.6, python:3.12-slim, Flask 3, gunicorn 23"
 status: draft
-updated: 2026-12-04
+updated: 2027-01-02
 ---
 
 # Контейнеризация Python-приложения
@@ -106,6 +106,7 @@ $ for i in $(seq 1 30); do curl -sf localhost:18101/health >/dev/null && break; 
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker containerize-python-app level 5` |
 | 6. Тесты | пока не создан — `/learn docker containerize-python-app level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

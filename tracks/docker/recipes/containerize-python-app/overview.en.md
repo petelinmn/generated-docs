@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dockerfile,python,flask,gunicorn,non-root,healthcheck,layer-cache]
 versions: "Docker 29.6, python:3.12-slim, Flask 3, gunicorn 23"
 status: draft
-updated: 2026-12-04
+updated: 2027-01-02
 ---
 
 # Containerizing a Python application
@@ -106,6 +106,7 @@ The application answers, but `uid` is 0: the process runs as root.
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn docker containerize-python-app level 5` |
 | 6. Tests | not created yet — `/learn docker containerize-python-app level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

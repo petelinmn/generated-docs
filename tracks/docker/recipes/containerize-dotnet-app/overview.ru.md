@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,dotnet,aspnet-core,multi-stage-build,dockerfile,non-root,nuget]
 versions: "Docker 29.6, .NET SDK 10.0.302, ASP.NET Core runtime 10.0.10"
 status: draft
-updated: 2026-12-05
+updated: 2027-01-02
 ---
 
 # Контейнеризация ASP.NET Core
@@ -106,6 +106,7 @@ uid=1654(app) gid=1654(app) groups=1654(app)
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker containerize-dotnet-app level 5` |
 | 6. Тесты | пока не создан — `/learn docker containerize-dotnet-app level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

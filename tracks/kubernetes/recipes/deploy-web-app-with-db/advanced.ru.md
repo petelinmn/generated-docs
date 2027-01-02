@@ -9,7 +9,7 @@ part: 2
 tags: [statefulset,secret,postgresql,readiness-probe,deployment,persistent-volume]
 versions: "Kubernetes 1.37, PostgreSQL 17"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Веб-приложение с БД: продвинутая теория
@@ -59,7 +59,7 @@ $ kubectl -n learn-rdb wait --for=condition=available deployment/web --timeout=1
 deployment.apps/web condition met
 ```
 
-Это осознанный выбор: если бы liveness проверял базу, kubelet перезапускал бы все поды приложения при сбое БД и усугублял его.
+Это осознанный выбор: если бы liveness проверял базу, kubelet перезапускал бы все поды приложения при сбое БД и усугублял его. Одного разделения проверок мало: у приложения должен быть свободный поток для `/healthz`. С одним потоком gunicorn ждёт базу в `/readyz`, liveness не получает ответа, и kubelet перезапускает поды. Поэтому в Dockerfile задано `--threads 4`.
 
 ## Тома
 

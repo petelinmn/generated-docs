@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,image-size,alpine,slim,multi-stage,scratch,static-binary]
 versions: "Docker 29.6, python:3.12-slim, python:3.12-alpine, alpine:3.22, scratch"
 status: draft
-updated: 2026-12-05
+updated: 2027-01-02
 ---
 
 # Минимальный образ
@@ -82,6 +82,7 @@ learn/min:venv  205MB
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker minimal-image level 5` |
 | 6. Тесты | пока не создан — `/learn docker minimal-image level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

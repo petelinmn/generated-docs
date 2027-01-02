@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [k9s,tui,kubernetes,kubectl]
 versions: "k9s 0.51.0, Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # k9s: терминальный интерфейс кластера
@@ -62,6 +62,7 @@ k9s --readonly        # browse without the risk of changing anything
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes tools/k9s level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes tools/k9s level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

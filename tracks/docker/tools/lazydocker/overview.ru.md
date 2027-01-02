@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker, lazydocker, tui, docker-compose, troubleshooting]
 versions: "lazydocker 0.25.2 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # lazydocker
@@ -57,6 +57,7 @@ lazydocker
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker lazydocker level 5` |
 | 6. Тесты | пока не создан — `/learn docker lazydocker level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

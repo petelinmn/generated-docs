@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,compose-watch,bind-mount,hot-reload,flask,development]
 versions: "Docker 29.6 and Compose v5, python:3.12-slim, Flask 3"
 status: draft
-updated: 2026-12-05
+updated: 2027-01-02
 ---
 
 # Разработка с горячей перезагрузкой
@@ -83,6 +83,7 @@ $ sleep 4; curl -s localhost:18131/
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker hot-reload-dev level 5` |
 | 6. Тесты | пока не создан — `/learn docker hot-reload-dev level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

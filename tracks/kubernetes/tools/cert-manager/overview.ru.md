@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [cert-manager,tls,certificates,acme,crd]
 versions: "cert-manager (documentation)"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # cert-manager: сертификаты в кластере
@@ -66,6 +66,7 @@ spec:
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes tools/cert-manager level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes tools/cert-manager level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

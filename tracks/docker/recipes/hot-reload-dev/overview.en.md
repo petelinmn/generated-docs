@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,compose-watch,bind-mount,hot-reload,flask,development]
 versions: "Docker 29.6 and Compose v5, python:3.12-slim, Flask 3"
 status: draft
-updated: 2026-12-05
+updated: 2027-01-02
 ---
 
 # Development with hot reload
@@ -83,6 +83,7 @@ $ sleep 4; curl -s localhost:18131/
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn docker hot-reload-dev level 5` |
 | 6. Tests | not created yet — `/learn docker hot-reload-dev level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

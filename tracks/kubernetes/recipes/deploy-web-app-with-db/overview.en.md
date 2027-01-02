@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [statefulset,secret,postgresql,readiness-probe,deployment,persistent-volume]
 versions: "Kubernetes 1.37, PostgreSQL 17"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # A web application with a database
@@ -76,6 +76,7 @@ $ kubectl -n learn-rdb exec deploy/web -- python -c "import urllib.request as u;
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes recipes/deploy-web-app-with-db level 5` |
 | 6. Tests | not created yet — `/learn kubernetes recipes/deploy-web-app-with-db level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

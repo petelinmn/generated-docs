@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [rolling-update,readiness-probe,pod-disruption-budget,graceful-shutdown,deployment,rollback]
 versions: "Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Zero-downtime deployment
@@ -99,6 +99,7 @@ $ kubectl -n learn-rzd delete pod load --wait=true > /dev/null; kubectl -n learn
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes recipes/zero-downtime-deploy level 5` |
 | 6. Tests | not created yet — `/learn kubernetes recipes/zero-downtime-deploy level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

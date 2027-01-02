@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker, hadolint, dockerfile, linting, best-practices]
 versions: "hadolint 2.16.0 (docs only), Docker 29.6.1"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # hadolint
@@ -56,6 +56,7 @@ hadolint Dockerfile
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker hadolint level 5` |
 | 6. Тесты | пока не создан — `/learn docker hadolint level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

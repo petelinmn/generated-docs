@@ -9,7 +9,7 @@ part: 2
 tags: [statefulset,secret,postgresql,readiness-probe,deployment,persistent-volume]
 versions: "Kubernetes 1.37, PostgreSQL 17"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Веб-приложение с БД: базовая теория
@@ -76,7 +76,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY app.py .
 USER 65534
-CMD ["gunicorn", "-b", "0.0.0.0:8000", "app:app"]
+CMD ["gunicorn", "-b", "0.0.0.0:8000", "--threads", "4", "app:app"]
 ```
 
 Образ собирается локально и загружается в кластер kind (в настоящем кластере образ публикуют в реестр):

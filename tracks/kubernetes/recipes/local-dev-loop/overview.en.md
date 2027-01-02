@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kind,local-development,image-pull-policy,port-forward,skaffold,tilt]
 versions: "Kubernetes 1.37, kind"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # A fast development loop
@@ -63,6 +63,7 @@ deployed dev-<hash>
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes recipes/local-dev-loop level 5` |
 | 6. Tests | not created yet — `/learn kubernetes recipes/local-dev-loop level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

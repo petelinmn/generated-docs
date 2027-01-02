@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [canary,blue-green,service,deployment,traffic-splitting,rollback]
 versions: "Kubernetes 1.37"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Canary и blue-green
@@ -69,6 +69,7 @@ $ kubectl -n learn-rcan exec client -- sh -c 'for i in $(seq 1 200); do wget -qO
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes recipes/canary-deployment level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes recipes/canary-deployment level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

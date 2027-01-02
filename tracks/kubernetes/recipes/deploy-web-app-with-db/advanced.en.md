@@ -9,7 +9,7 @@ part: 2
 tags: [statefulset,secret,postgresql,readiness-probe,deployment,persistent-volume]
 versions: "Kubernetes 1.37, PostgreSQL 17"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Web application with a database: advanced theory
@@ -59,7 +59,7 @@ $ kubectl -n learn-rdb wait --for=condition=available deployment/web --timeout=1
 deployment.apps/web condition met
 ```
 
-This is a deliberate choice: if liveness checked the database, the kubelet would restart all application pods during a database outage and make it worse.
+This is a deliberate choice: if liveness checked the database, the kubelet would restart all application pods during a database outage and make it worse. Separate probes alone are not enough: the application needs a free thread for `/healthz`. With a single thread gunicorn waits for the database in `/readyz`, liveness gets no answer, and the kubelet restarts the pods. That is why the Dockerfile sets `--threads 4`.
 
 ## Volumes
 

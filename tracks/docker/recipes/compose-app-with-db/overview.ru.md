@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [docker,docker-compose,postgresql,healthcheck,depends-on,volumes,flask]
 versions: "Docker 29.6 and Compose v5, postgres:17-alpine, python:3.12-slim, Flask 3, psycopg 3"
 status: draft
-updated: 2026-12-05
+updated: 2027-01-02
 ---
 
 # Приложение с базой данных в Compose
@@ -153,6 +153,7 @@ $ curl -s localhost:18111/
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn docker compose-app-with-db level 5` |
 | 6. Тесты | пока не создан — `/learn docker compose-app-with-db level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 
