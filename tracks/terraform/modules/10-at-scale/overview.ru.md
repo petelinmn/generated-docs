@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [terraform, state-splitting, performance, provider-upgrades]
 versions: "Terraform 1.17"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Большие конфигурации
@@ -49,6 +49,7 @@ terraform plan -replace=terraform_data.reports
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn terraform 10-at-scale level 5` |
 | 6. Тесты | ещё не создан — `/learn terraform 10-at-scale level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

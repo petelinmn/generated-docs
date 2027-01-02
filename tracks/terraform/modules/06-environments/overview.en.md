@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [terraform, environments, workspaces, state-isolation]
 versions: "Terraform 1.17"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Environments
@@ -48,6 +48,7 @@ terraform workspace new prod
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn terraform 06-environments level 5` |
 | 6. Tests | not generated yet — `/learn terraform 06-environments level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

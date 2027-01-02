@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [terraform, state, remote-backend, state-locking, secrets]
 versions: "Terraform 1.17"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # State
@@ -49,6 +49,7 @@ terraform state show random_password.db
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn terraform 04-state level 5` |
 | 6. Tests | not generated yet — `/learn terraform 04-state level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

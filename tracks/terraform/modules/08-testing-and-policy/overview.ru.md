@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [terraform, testing, validation, policy-as-code, linting]
 versions: "Terraform 1.17"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Тесты и политики
@@ -51,6 +51,7 @@ terraform test
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | ещё не создан — `/learn terraform 08-testing-and-policy level 5` |
 | 6. Тесты | ещё не создан — `/learn terraform 08-testing-and-policy level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

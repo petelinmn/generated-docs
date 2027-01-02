@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [terraform, ci-cd, plan-review, oidc, automation]
 versions: "Terraform 1.17"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Terraform in CI/CD
@@ -50,6 +50,7 @@ terraform apply tfplan
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not generated yet — `/learn terraform 09-ci-cd level 5` |
 | 6. Tests | not generated yet — `/learn terraform 09-ci-cd level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 
