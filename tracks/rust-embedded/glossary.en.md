@@ -166,3 +166,81 @@ Two limits instead of one: between them the state does not change. [More](module
 <!-- match: bouncing, bounces -->
 
 Repeated closing of contacts during one press. [More](modules/04-hal-and-gpio/advanced.en.md)
+
+## I2C
+
+<!-- match: =I2C, `I2c` -->
+
+A bus of two wires: the controller calls devices by addresses. [More](modules/06-timers-and-buses/basics.en.md)
+
+## SPI
+
+<!-- match: =SPI, `SpiDevice`, `SpiBus` -->
+
+A fast bus with a common clock and a separate select wire for every device. [More](modules/06-timers-and-buses/basics.en.md)
+
+## CRC
+
+<!-- match: =CRC -->
+
+A checksum: shows that data were damaged on the way. [More](modules/06-timers-and-buses/basics.en.md)
+
+## timer capture
+
+<!-- match: timer capture, `tasks_capture` -->
+
+A copy of the counter at the moment of an event: durations are measured this way without stopping the count. [More](modules/06-timers-and-buses/expert.en.md)
+
+## defmt
+
+<!-- match: defmt, `defmt` -->
+
+A log for controllers: numbers of messages go over the wire, the texts stay on the computer. [More](modules/07-debugging/basics.en.md)
+
+## HardFault
+
+<!-- match: =HardFault -->
+
+A processor crash: an instruction cannot be run. [More](modules/07-debugging/advanced.en.md)
+
+## RTT
+
+<!-- match: =RTT -->
+
+A buffer in RAM that a debugger reads without stopping the processor. [More](modules/07-debugging/basics.en.md)
+
+## watchdog
+
+<!-- match: watchdog, watchdog timer -->
+
+Restarts the chip if the program has not confirmed for a long time that it works. [More](modules/07-debugging/advanced.en.md)
+
+## probe-rs
+
+<!-- match: probe-rs, `probe-rs` -->
+
+A tool that flashes a chip, runs a program and shows the log. [More](modules/07-debugging/basics.en.md)
+
+## Embassy
+
+<!-- match: =Embassy -->
+
+A set of crates for `async` on controllers: an executor, time, channels, HALs. [More](modules/08-embassy/basics.en.md)
+
+## cooperative multitasking
+
+<!-- match: cooperative multitasking -->
+
+A task gives the processor away by itself; it cannot be taken away. [More](modules/08-embassy/basics.en.md)
+
+## Signal
+
+<!-- match: `Signal` -->
+
+An Embassy cell with one last value and waiting for a new one. [More](modules/08-embassy/advanced.en.md)
+
+## time driver
+
+<!-- match: time driver, time drivers -->
+
+Ties the Embassy clock to a timer of the chip. [More](modules/08-embassy/expert.en.md)

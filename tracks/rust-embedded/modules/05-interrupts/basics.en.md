@@ -204,7 +204,7 @@ The program falls asleep forever: the event is there, but the processor was not 
 - An interrupt must be allowed both in the device and in the NVIC.
 - Changing a common number is protected by a critical section.
 
-**Next:** the devices to talk to, UART, I2C and SPI, are in [module 06](../../overview.en.md#roadmap).
+**Next:** the devices to talk to, UART, I2C and SPI, are in [module 06](../06-timers-and-buses/overview.en.md).
 
 ## Related materials
 
