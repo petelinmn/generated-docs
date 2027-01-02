@@ -10,7 +10,7 @@ tags: [query-dsl, full-text-search, bool-query, relevance, bm25, pagination]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Search queries
@@ -46,6 +46,7 @@ client.search(index="shop", body={"query": {"bool": {
 | 4. Self-check | [quiz.en.md](quiz.en.md), [exercises.en.md](exercises.en.md) | |
 | 5. Runnable examples | — | `/learn opensearch 03-search-queries level 5` |
 | 6. Tests | — | `/learn opensearch 03-search-queries level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup | |
 
 ## Related materials
 

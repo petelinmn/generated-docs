@@ -10,7 +10,7 @@ tags: [index-lifecycle, data-stream, ism, retention, rollover]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Жизненный цикл индексов
@@ -50,6 +50,7 @@ api("GET", "/_plugins/_ism/explain/logs-app")
 | 4. Самопроверка | [quiz.ru.md](quiz.ru.md), [exercises.ru.md](exercises.ru.md) | |
 | 5. Запускаемые примеры | — | `/learn opensearch 08-index-lifecycle level 5` |
 | 6. Тесты | — | `/learn opensearch 08-index-lifecycle level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки | |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ tags: [opensearch, index, document, shard, replica, refresh, bulk, optimistic-co
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Основы OpenSearch
@@ -57,6 +57,7 @@ print(client.search(index="products", body={"query": {"match": {"name": "mug"}}}
 | 4. Самопроверка | [quiz.ru.md](quiz.ru.md), [exercises.ru.md](exercises.ru.md) | |
 | 5. Запускаемые примеры | — | `/learn opensearch 01-opensearch-basics level 5` |
 | 6. Тесты | — | `/learn opensearch 01-opensearch-basics level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки | |
 
 ## Связанные материалы
 

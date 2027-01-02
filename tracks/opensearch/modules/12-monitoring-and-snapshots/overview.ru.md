@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, monitoring, snapshots, backup, slow-log]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Мониторинг и резервные копии
@@ -59,6 +59,7 @@ PUT /_snapshot/local/snap-1?wait_for_completion=true
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn opensearch 12-monitoring-and-snapshots level 5` |
 | 6. Тесты | пока не создан — `/learn opensearch 12-monitoring-and-snapshots level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ tags: [relevance, bm25, boosting, function-score, synonyms]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Релевантность
@@ -52,6 +52,7 @@ client.search(index="art", body={"query": {"function_score": {
 | 4. Самопроверка | [quiz.ru.md](quiz.ru.md), [exercises.ru.md](exercises.ru.md) | |
 | 5. Запускаемые примеры | — | `/learn opensearch 06-relevance-tuning level 5` |
 | 6. Тесты | — | `/learn opensearch 06-relevance-tuning level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки | |
 
 ## Связанные материалы
 

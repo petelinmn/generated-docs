@@ -10,7 +10,7 @@ tags: [bulk, index-template, alias, reindex, rollover]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Индексация в большом объёме
@@ -53,6 +53,7 @@ client.indices.update_aliases(body={"actions": [
 | 4. Самопроверка | [quiz.ru.md](quiz.ru.md), [exercises.ru.md](exercises.ru.md) | |
 | 5. Запускаемые примеры | — | `/learn opensearch 05-indexing-at-scale level 5` |
 | 6. Тесты | — | `/learn opensearch 05-indexing-at-scale level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки | |
 
 ## Связанные материалы
 

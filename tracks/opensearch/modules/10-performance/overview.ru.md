@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [opensearch, performance, query-profiling, caching, pagination]
 versions: "OpenSearch 3.10.1"
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Производительность
@@ -58,6 +58,7 @@ GET /events/_search
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn opensearch 10-performance level 5` |
 | 6. Тесты | пока не создан — `/learn opensearch 10-performance level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

@@ -10,7 +10,7 @@ tags: [vector-search, knn, embeddings, hybrid-search, hnsw]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Vector and hybrid search
@@ -50,6 +50,7 @@ Search by meaning, similar items, RAG. If users look up part numbers and exact n
 | 4. Self-check | [quiz.en.md](quiz.en.md), [exercises.en.md](exercises.en.md) | |
 | 5. Runnable examples | — | `/learn opensearch 09-vector-search level 5` |
 | 6. Tests | — | `/learn opensearch 09-vector-search level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup | |
 
 ## Related materials
 

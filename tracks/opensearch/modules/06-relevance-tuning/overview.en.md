@@ -10,7 +10,7 @@ tags: [relevance, bm25, boosting, function-score, synonyms]
 versions: "OpenSearch 3.10.1; opensearch-py 3.2.0"
 levels: [1, 2, 3, 4]
 status: draft
-updated: 2026-12-07
+updated: 2027-01-02
 ---
 
 # Relevance
@@ -52,6 +52,7 @@ When results are "technically right but unhelpful". Do not turn knobs without a 
 | 4. Self-check | [quiz.en.md](quiz.en.md), [exercises.en.md](exercises.en.md) | |
 | 5. Runnable examples | — | `/learn opensearch 06-relevance-tuning level 5` |
 | 6. Tests | — | `/learn opensearch 06-relevance-tuning level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup | |
 
 ## Related materials
 
