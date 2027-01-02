@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubernetes, operator, rbac, security, pod-security]
 versions: "Go 1.27, controller-runtime 0.25, Kubernetes 1.38"
 status: draft
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # 08 · Права и безопасность
@@ -69,6 +69,7 @@ patch teashops.shop.example.com --subresource=status     yes
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes-operators 08-rbac-and-security level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes-operators 08-rbac-and-security level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

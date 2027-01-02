@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubernetes, crd, openapi-schema, cel, api-versioning]
 versions: "Kubernetes 1.38"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 03 · Custom resources
@@ -121,6 +121,7 @@ teashop.shop.example.com/main created
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes-operators 03-custom-resources level 5` |
 | 6. Tests | not created yet — `/learn kubernetes-operators 03-custom-resources level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 

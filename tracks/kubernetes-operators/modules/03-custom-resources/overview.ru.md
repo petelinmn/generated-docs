@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubernetes, crd, openapi-schema, cel, api-versioning]
 versions: "Kubernetes 1.38"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 03 · Свои ресурсы
@@ -121,6 +121,7 @@ teashop.shop.example.com/main created
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes-operators 03-custom-resources level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes-operators 03-custom-resources level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

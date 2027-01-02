@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubernetes, operator, controller, reconciliation, kubernetes-api]
 versions: "Kubernetes 1.38, Go 1.27"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 01 · API и цикл согласования
@@ -90,6 +90,7 @@ No resources found in default namespace.
 | [4. Самопроверка](quiz.ru.md) | квиз и [упражнения](exercises.ru.md) |
 | 5. Запускаемые примеры | пока не создан — `/learn kubernetes-operators 01-api-and-controllers level 5` |
 | 6. Тесты | пока не создан — `/learn kubernetes-operators 01-api-and-controllers level 6` |
+| [Практикум](practice.ru.md) | все команды подряд: от пустого терминала до очистки |
 
 ## Связанные материалы
 

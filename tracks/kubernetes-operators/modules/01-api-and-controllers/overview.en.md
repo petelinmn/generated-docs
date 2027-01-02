@@ -10,7 +10,7 @@ levels: [1, 2, 3, 4]
 tags: [kubernetes, operator, controller, reconciliation, kubernetes-api]
 versions: "Kubernetes 1.38, Go 1.27"
 status: draft
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 01 · The API and the reconciliation loop
@@ -90,6 +90,7 @@ The object is stored, but there are no pods: no controllers run on this server.
 | [4. Self-check](quiz.en.md) | quiz and [exercises](exercises.en.md) |
 | 5. Runnable examples | not created yet — `/learn kubernetes-operators 01-api-and-controllers level 5` |
 | 6. Tests | not created yet — `/learn kubernetes-operators 01-api-and-controllers level 6` |
+| [Practicum](practice.en.md) | all commands in order: from an empty terminal to cleanup |
 
 ## Related materials
 
